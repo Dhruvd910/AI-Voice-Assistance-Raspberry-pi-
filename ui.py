@@ -44,6 +44,8 @@ from state import (audio_queue, kg_ask_cancel, kg_ask_event,
 import camera
 import kg_content
 import kg_workbook
+import dashboard
+import kg_story_stage
 import media
 import profiles
 import chatlog
@@ -960,7 +962,8 @@ def _same_thing(a, b):
     return key(a) == key(b)
 
 
-class TutorUI(kg_workbook.WorkbookScreens):
+class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
+              kg_story_stage.StoryStage):
     def __init__(self, root):
         self.root = root
         self.root.title("Liza")
@@ -6594,7 +6597,7 @@ class TutorUI(kg_workbook.WorkbookScreens):
             # Top left, opposite Close. This is the only way in for a student
             # past KG: they never see the KG home screen, where the other one
             # is.
-            self._overlay_button(20, 20, 172, 56, "Progress", self.show_progress,
+            self._overlay_button(20, 20, 172, 56, "Dashboard", self.show_progress,
                                  fill="#E6E9F5", text_colour=COL_TEXT, size=10)
 
     def choose_profile(self, profile):
@@ -6638,7 +6641,15 @@ class TutorUI(kg_workbook.WorkbookScreens):
     }
 
     def show_progress(self):
+        """The Progress / My progress buttons open the dashboard now; the
+        list below is one tap further in, as "Recent activity"."""
+        self.show_dashboard()
+
+    def show_progress_list(self, user_id=None):
         profile = profiles.active_profile() or {}
+        if user_id and user_id != profile.get("user_id"):
+            profile = next((p for p in profiles.list_profiles()
+                            if p.get("user_id") == user_id), profile)
         name = profile.get("name") or "this student"
         user_id = profile.get("user_id")
         try:
@@ -6704,8 +6715,10 @@ class TutorUI(kg_workbook.WorkbookScreens):
             self._overlay_text(750, y, self._when(row.get("created_at")), 9,
                                fill=COL_TEXT_DIM, anchor="e")
 
-        self._overlay_button(UI_W / 2 - 110, 406, UI_W / 2 + 110, 452, "Done",
-                             self.dismiss_overlay, fill=COL_INDIGO, size=13)
+        self._overlay_button(UI_W / 2 - 110, 406, UI_W / 2 + 110, 452,
+                             "Back to dashboard",
+                             lambda: self.show_dashboard(user_id),
+                             fill=COL_INDIGO, size=13)
 
     def _progress_note(self, row):
         """The small line under a summary card, or "" when it would only
@@ -7323,7 +7336,7 @@ class TutorUI(kg_workbook.WorkbookScreens):
         # Between the test and Switch user, because that is the order somebody
         # sitting with the child reaches for them: try something, see how it
         # went, hand the device to the next one.
-        self._overlay_button(446, row_y, 606, row_y + 50, "My progress",
+        self._overlay_button(446, row_y, 606, row_y + 50, "My dashboard",
                              self.show_progress, fill="#4F46E5", size=11)
         self._overlay_button(622, row_y, 770, row_y + 50, "Switch user",
                              self.show_profile_picker, fill="#E6E9F5",
@@ -8917,6 +8930,22 @@ class TutorUI(kg_workbook.WorkbookScreens):
     # Sizes are 4pt down from that card, because the board is 394px wide and
     # not 720 -- and none goes below 14pt bold, which is where AA stops asking
     # 4.5:1 of them and starts asking 3:1.
+    # The same voices as ink on the caption card under the board: the warm
+    # chalks become amber, the cool ones blue, plain chalk becomes slate. All
+    # three are over 4.5:1 on the card's cream.
+    KG_CARD_TONE = {
+        "excited":     ("#B45309", 17),
+        "amazed":      ("#B45309", 16),
+        "proud":       ("#B45309", 16),
+        "encouraging": ("#B45309", 15),
+        "curious":     ("#1D4ED8", 15),
+        "storyteller": ("#1E293B", 15),
+        "warm":        ("#B45309", 15),
+        "gentle":      ("#1E293B", 14),
+        "sad":         ("#1D4ED8", 14),
+        "mysterious":  ("#4338CA", 14),
+    }
+
     KG_CHALK_TONE = {
         "excited":     (CHALK_YELLOW, 17),
         "amazed":      (CHALK_YELLOW, 16),
@@ -8966,6 +8995,9 @@ class TutorUI(kg_workbook.WorkbookScreens):
         assistant.interrupt_playback()
         self._kg_caption = audio.caption_begin()
         self._kg_narrate_at = time.time()
+        # The characters back in their places for a fresh telling. See
+        # kg_story_stage: each line is acted out while it is being read.
+        self._stage_reset(story)
         # The QUESTION goes in the same response as the story, as its last line.
         #
         # It used to be spoken separately, once the story was judged to have
@@ -9034,16 +9066,9 @@ class TutorUI(kg_workbook.WorkbookScreens):
         segments = self._kg_story["segments"]
         asked = self._kg_story_asked
 
-        # The story is written on the blackboard, one line at a time, which is
-        # where a story being read to a class is written. It used to be a white
-        # card filling the screen, and that card was the right answer while the
-        # screen behind it was a blank tint -- here it would have hidden the
-        # room the lesson is happening in.
-        #
-        # The board is 394px wide against the card's 720, so the caption is
-        # 15pt rather than 19pt and the longest beat in the bank wraps to three
-        # lines instead of two. Measured, not guessed: 84px of text in the 124px
-        # the board has under its heading.
+        # The title is chalked on the board; under it the characters act the
+        # line out, and the line itself is on a card on the wall below. The
+        # question, when it comes, goes back on the board in chalk.
         subtitle = "What do you think?" if asked else "Listen to the story"
         self._kg_class_screen("kg_story", self._kg_story["title"], subtitle)
 
@@ -9059,33 +9084,40 @@ class TutorUI(kg_workbook.WorkbookScreens):
                                  lambda: self._kg_answer(False),
                                  fill="#BE123C", size=20, radius=20)
         else:
+            # The board is the STAGE now: the characters act out the line
+            # being read (kg_story_stage). The words moved down to a card on
+            # the wall under the board, where they can be big without hiding
+            # the picture -- the adult reads them, the child watches.
+            self._stage_show(beat, getattr(self, "_kg_caption", None))
+            self._round_rect(214, 280, 608, 386, 16, fill="#C9B98F",
+                             outline="", tags=self.OVERLAY_TAG)
+            self._round_rect(212, 276, 606, 382, 16, fill="#FFFDF5",
+                             outline="#E7D9B0", width=2, tags=self.OVERLAY_TAG)
             # The line just gone, small and faded, so the story has somewhere to
             # have come from and the current line is unmistakably the current
-            # one. ONE line of it, cut short if it will not fit: the board has
-            # room for the beat being read or for the whole of the beat before
-            # it, and it is not a difficult choice between those two.
+            # one. ONE line of it, cut short if it will not fit.
             previous, _tone = self._kg_caption_at(beat - 1)
             if previous:
-                self._overlay_text(BOARD_MID, 138, previous, 9, fill=CHALK_DIM,
-                                   width=356, max_lines=1)
+                self._overlay_text(BOARD_MID, 292, previous, 9, fill="#94A3B8",
+                                   width=370, max_lines=1)
 
             text, tone = self._kg_caption_at(beat)
             if text is None:
                 text, tone = self._kg_story["title"], "storyteller"
-            colour, size = self.KG_CHALK_TONE.get(tone, (CHALK, 15))
-            self._overlay_text(BOARD_MID, 196, text, size, bold=True, fill=colour,
-                               width=366)
+            colour, size = self.KG_CARD_TONE.get(tone, ("#1E293B", 15))
+            self._overlay_text(BOARD_MID, 328, text, size - 1, bold=True,
+                               fill=colour, width=372)
 
             # One dot per beat, filled as far as she has read. A pre-reader
             # cannot read "beat 4 of 10", but they can see four lit dots.
             if segments:
-                gap = min(20, 360 / max(len(segments), 1))
+                gap = min(12, 360 / max(len(segments), 1))
                 x = BOARD_MID - gap * (len(segments) - 1) / 2
                 for index in range(len(segments)):
                     done = index <= beat
-                    r = 5 if done else 3
-                    self.canvas.create_oval(x - r, 246 - r, x + r, 246 + r,
-                                            fill=CHALK_WARM if done else "#A8BFA4",
+                    r = 3.5 if done else 2.5
+                    self.canvas.create_oval(x - r, 370 - r, x + r, 370 + r,
+                                            fill="#F59E0B" if done else "#E2D6B5",
                                             outline="", tags=self.OVERLAY_TAG)
                     x += gap
 

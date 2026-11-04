@@ -159,6 +159,20 @@ def caption_now(session):
         return shown, text
 
 
+def caption_timeline(session):
+    """(clock start, [cue offsets]) for `session`, or (None, []).
+
+    What the story stage animates against: cue n is on the speaker from
+    start + offsets[n] until start + offsets[n + 1], so an animation timed off
+    these lands on the line it belongs to, however fast or slow she reads.
+    Offsets arrive as each line is generated, so the last known cue may not
+    have an end yet."""
+    with caption_lock:
+        if session != caption_state["session"] or not caption_state["start"]:
+            return None, []
+        return caption_state["start"], [o for o, _ in caption_state["cues"]]
+
+
 # Every line of the response now playing, in the order it was queued -- the
 # same order its caption cues are stamped in, so the index caption_now() gives
 # is an index into this. Read by unspoken_lines() when barge-in cuts a reply.

@@ -494,6 +494,47 @@ def progress_topics(user_id, kind, limit=12):
                   reverse=True)[:limit]
 
 
+def daily_activity(user_id, days=35):
+    """{date: {kind: count}} for the last `days` days, today included.
+
+    What the dashboard's week chart, calendar and streak are drawn from. Days
+    with nothing done are simply absent; the screen fills the gaps. Local
+    dates, because "yesterday" means the child's yesterday, not UTC's.
+    """
+    if not user_id:
+        return {}
+    from datetime import timedelta
+    since = (datetime.now() - timedelta(days=days - 1)).date()
+    rows = query(
+        """SELECT created_at::date AS day, kind,
+                  COUNT(*) AS n
+             FROM activities
+            WHERE user_id = %s
+              AND created_at::date >= %s
+            GROUP BY 1, 2""",
+        (user_id, since))
+    out = {}
+    if rows is not None:
+        for row in rows:
+            day = row["day"]
+            out.setdefault(day, {})[row["kind"]] = int(row["n"])
+        return out
+    for row in _read_progress_file(user_id):
+        try:
+            when = datetime.fromisoformat(row.get("created_at") or "")
+        except ValueError:
+            continue
+        if when.tzinfo is not None:
+            when = when.astimezone()
+        day = when.date()
+        if day < since:
+            continue
+        kind = row.get("kind") or "lesson"
+        out.setdefault(day, {})
+        out[day][kind] = out[day].get(kind, 0) + 1
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Recognising which concept a question is about
 # ---------------------------------------------------------------------------

@@ -786,6 +786,68 @@ def spoken_word(word):
     """The word as it should be SAID. Same as the word, nearly always."""
     return SPOKEN_WORDS.get(word, word)
 
+
+# More than one word per letter, for the workbook. With only the chart's one
+# word each, the matching page could only ever show the same 26 pictures, so a
+# child learned "the dog card" rather than D. Now M can be monkey, mango, moon
+# or mouse, and each page picks one at random. The chart's own word (and its
+# drawing) comes first and stays in the mix.
+#
+# Every word is one a KG child already says, and every picture is a plain
+# object they would name the same way. Nothing whose emoji could be read as a
+# different word (a "bug" that is really a ladybird, a "cup" that is a mug).
+ALPHABET_WORDS = {
+    "A": [("Ant", "\U0001F41C"), ("Avocado", "\U0001F951"),
+          ("Aeroplane", "✈️"), ("Alligator", "\U0001F40A")],
+    "B": [("Banana", "\U0001F34C"), ("Bear", "\U0001F43B"), ("Bus", "\U0001F68C"),
+          ("Bee", "\U0001F41D"), ("Book", "\U0001F4D6")],
+    "C": [("Car", "\U0001F697"), ("Cake", "\U0001F382"), ("Cow", "\U0001F404"),
+          ("Carrot", "\U0001F955"), ("Crab", "\U0001F980")],
+    "D": [("Duck", "\U0001F986"), ("Drum", "\U0001F941"), ("Dolphin", "\U0001F42C"),
+          ("Dinosaur", "\U0001F995")],
+    "E": [("Egg", "\U0001F95A"), ("Eagle", "\U0001F985"), ("Ear", "\U0001F442")],
+    "F": [("Frog", "\U0001F438"), ("Flower", "\U0001F338"), ("Fox", "\U0001F98A"),
+          ("Fire", "\U0001F525")],
+    "G": [("Giraffe", "\U0001F992"), ("Goat", "\U0001F410"), ("Guitar", "\U0001F3B8"),
+          ("Gift", "\U0001F381")],
+    "H": [("Horse", "\U0001F434"), ("House", "\U0001F3E0"), ("Heart", "❤️"),
+          ("Hen", "\U0001F414")],
+    "I": [("Ice", "\U0001F9CA"), ("Island", "\U0001F3DD️")],
+    "J": [("Jeep", "\U0001F699"), ("Jacket", "\U0001F9E5"), ("Jar", "\U0001FAD9")],
+    "K": [("Kangaroo", "\U0001F998"), ("Key", "\U0001F511"), ("King", "\U0001F934"),
+          ("Koala", "\U0001F428")],
+    "L": [("Lemon", "\U0001F34B"), ("Leaf", "\U0001F343"), ("Lollipop", "\U0001F36D"),
+          ("Lips", "\U0001F444")],
+    "M": [("Mango", "\U0001F96D"), ("Moon", "\U0001F319"), ("Mouse", "\U0001F42D"),
+          ("Milk", "\U0001F95B"), ("Mushroom", "\U0001F344")],
+    "N": [("Nose", "\U0001F443"), ("Nut", "\U0001F95C"), ("Noodles", "\U0001F35C")],
+    "O": [("Owl", "\U0001F989"), ("Octopus", "\U0001F419"), ("Onion", "\U0001F9C5")],
+    "P": [("Penguin", "\U0001F427"), ("Pig", "\U0001F437"), ("Pizza", "\U0001F355"),
+          ("Pear", "\U0001F350"), ("Pineapple", "\U0001F34D")],
+    "Q": [],
+    "R": [("Rainbow", "\U0001F308"), ("Rocket", "\U0001F680"), ("Rose", "\U0001F339"),
+          ("Ring", "\U0001F48D"), ("Robot", "\U0001F916")],
+    "S": [("Star", "⭐"), ("Snake", "\U0001F40D"), ("Strawberry", "\U0001F353"),
+          ("Ship", "\U0001F6A2"), ("Snail", "\U0001F40C")],
+    "T": [("Tree", "\U0001F333"), ("Train", "\U0001F682"), ("Tomato", "\U0001F345"),
+          ("Turtle", "\U0001F422"), ("Tent", "⛺")],
+    "U": [("Unicorn", "\U0001F984")],
+    "V": [("Violin", "\U0001F3BB"), ("Volcano", "\U0001F30B")],
+    "W": [("Whale", "\U0001F433"), ("Watermelon", "\U0001F349"), ("Wolf", "\U0001F43A")],
+    "X": [],
+    "Y": [("Yarn", "\U0001F9F6"), ("Yo-yo", "\U0001FA80")],
+    "Z": [],
+}
+
+
+def words_for_letter(letter):
+    """Every (word, picture) a letter can be matched with: the chart's own
+    word first, then the extra ones."""
+    letter = letter.upper()
+    chart = [(word, picture) for l, word, picture in ENGLISH_ALPHABET
+             if l == letter]
+    return chart + list(ALPHABET_WORDS.get(letter, []))
+
 # स्वर -- the vowels, taught first.
 HINDI_VOWELS = [
     ("अ", "अनार", "a", "anar.png"),    ("आ", "आम", "aa", "\U0001F96D"),
