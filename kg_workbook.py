@@ -539,7 +539,7 @@ class WorkbookScreens:
 
     # ----- the page every screen is written on -----
     def _wbk_page(self, name, title, subtitle=None, accent=None, badge=None,
-                  progress=None):
+                  progress=None, plain=False):
         """The classroom, with a workbook page held up over it.
 
         `accent` and `badge` are the page's colour and picture from the cover,
@@ -555,15 +555,23 @@ class WorkbookScreens:
         # from an exercise book rather than as another card. The rules are
         # fainter than they were: they are texture, and at full strength they
         # ran straight through every card and made the page look busy.
-        self._round_rect(24, 16, 784, 388, 22, fill="#B8A57A", outline="",
-                         tags=tag)
-        self._round_rect(18, 10, 778, 382, 22, fill=PAPER, outline=PAPER_EDGE,
-                         width=3, tags=tag)
-        for y in range(110, 380, 34):
+        if plain:
+            # The games (Dec 2026): a clean clay board in the game's colour, no
+            # ruled lines -- the question's picture needs the room.
+            self._round_rect(18, 18, 778, 390, 26, fill=_shade(accent or INK, .45), outline="", tags=tag)
+            self._round_rect(18, 10, 778, 382, 26, fill="#FFFFFF", outline=_shade(accent or INK, -.55),
+                             width=4, tags=tag)
+            self.canvas.create_line(34, 76, 762, 76, fill=_shade(accent or INK, -.7), width=3, tags=tag)
+        else:
+            self._round_rect(24, 16, 784, 388, 22, fill="#B8A57A", outline="",
+                             tags=tag)
+            self._round_rect(18, 10, 778, 382, 22, fill=PAPER, outline=PAPER_EDGE,
+                             width=3, tags=tag)
+        for y in ([] if plain else range(110, 380, 34)):
             self.canvas.create_line(30, y, 766, y, fill="#F6EFDC", tags=tag)
         self.canvas.create_line(30, 78, 766, 78, fill=PAPER_EDGE, width=2,
                                 tags=tag)
-        for x in range(60, 760, 70):
+        for x in ([] if plain else range(60, 760, 70)):
             # The spiral binding along the top edge.
             self.canvas.create_oval(x - 5, 4, x + 5, 16, fill="#94A3B8",
                                     outline="#64748B", tags=tag)
@@ -1750,3 +1758,11 @@ class WorkbookScreens:
         state["wrong_here"] = 0
         self._draw_wbk_spell()
         self._wbk_spell_ask()
+
+
+def _shade(colour, t):
+    """#rrggbb darker (t > 0, toward black) or lighter (t < 0, toward white)."""
+    c = colour.lstrip("#")
+    rgb = [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+    target = 0 if t > 0 else 255
+    return "#" + "".join(f"{round(v + (target - v) * abs(t)):02x}" for v in rgb)

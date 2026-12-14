@@ -975,7 +975,7 @@ BOARD_READ_PAUSE_S = float(os.getenv("BOARD_READ_PAUSE_S", "1.0"))
 # The model that does that reading. It has to SEE, so it is the one she answers
 # with only when that one is set; a text-only default would read nothing.
 BOARD_READ_MODEL = (os.getenv("BOARD_READ_MODEL", "")
-                    or os.getenv("LLM_MODEL", "") or "google/gemini-2.5-flash")
+                    or os.getenv("LLM_MODEL", "") or "google/gemini-3.7-flash")
 # Which of OpenRouter's hosts for the model to try first. Left to itself
 # OpenRouter sent gemini-2.5-flash to Google Vertex, and that was the lag of
 # 2026-10-14: a board reading timed out, a reply ran past its 25s and came back
@@ -1008,3 +1008,8 @@ BOARD_MAX_TOKENS = int(os.getenv("BOARD_MAX_TOKENS", "2400"))
 # How many pictures of the page she was sent are kept in pictures/board/, so a
 # strange answer can be checked against what she saw.
 BOARD_KEEP_SKETCHES = int(os.getenv("BOARD_KEEP_SKETCHES", "5"))
+
+# The least thinking the model allows. gemini-2.5-flash let reasoning be
+# switched off ({"enabled": False}); gemini-3.7-flash (Dec 2026) refuses that
+# with a 400, so "off" everywhere means this.
+REASONING_OFF = {"effort": "minimal", "exclude": True}

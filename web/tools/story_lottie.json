@@ -1,0 +1,100 @@
+{
+  "_comment": "Which LottieFiles animation plays each story character on the story stage, chosen by eye from search results (query, then the result's position). Re-run web/tools/fetch_story_lottie.py after changing this. Characters not listed keep their picture.",
+  "crow": [
+    "crow",
+    0
+  ],
+  "tortoise": [
+    "cartoon tortoise walking",
+    1
+  ],
+  "hare": [
+    "rabbit running",
+    3
+  ],
+  "rabbit": [
+    "rabbit running",
+    3
+  ],
+  "lion": [
+    "lion walking",
+    3
+  ],
+  "mouse": [
+    "cartoon mouse",
+    7
+  ],
+  "wolf": [
+    "wolf",
+    7
+  ],
+  "boy": [
+    "boy walking",
+    4
+  ],
+  "sons": [
+    "boy walking",
+    4
+  ],
+  "villagers": [
+    "boy walking",
+    5
+  ],
+  "hen": [
+    "hen",
+    0,
+    {
+      "drop": [
+        "ground",
+        "left tree",
+        "right tree",
+        "sky"
+      ]
+    }
+  ],
+  "cat": [
+    "cat walking",
+    3
+  ],
+  "cat2": [
+    "cat walking",
+    3
+  ],
+  "dog": [
+    "dog walking",
+    6
+  ],
+  "duck": [
+    "duck",
+    11
+  ],
+  "elephant": [
+    "elephant walking",
+    0
+  ],
+  "frog": [
+    "frog",
+    11
+  ],
+  "father": [
+    "old man walking",
+    4
+  ],
+  "farmer": [
+    "boy walking",
+    5
+  ],
+  "ant": [
+    "ant",
+    5
+  ],
+  "grasshopper": [
+    "grasshopper",
+    0,
+    {
+      "drop": [
+        "Layer 1"
+      ]
+    }
+  ]
+}

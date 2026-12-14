@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "model_id": "milky_way_v1",
+ "topic_id": "galaxy",
+ "title": "The Milky Way Galaxy",
+ "title_hi": "आकाशगंगा (मिल्की वे)",
+ "subject": "space science",
+ "topic": "galaxies",
+ "summary": "Our galaxy: a huge spinning disk of 100 to 400 billion stars with gas and dust, about 100,000 light years across. The Sun is one of its stars.",
+ "aliases": [
+  "galaxy",
+  "galaxies",
+  "milky way",
+  "the milky way",
+  "our galaxy",
+  "milky way galaxy",
+  "spiral galaxy",
+  "आकाशगंगा",
+  "akashganga",
+  "मंदाकिनी"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Schematic model based on maps of the Milky Way. Nobody can photograph our galaxy from outside, so this is how astronomers picture it; it shows a few thousand dots for hundreds of billions of stars.",
+ "scale_note": "Distances follow the real galaxy (1 unit = 5,000 light years); the stars are drawn far bigger than they are.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "galaxy"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NASA/JPL-Caltech Milky Way map; NASA Science: Galaxies (science.nasa.gov/universe/galaxies)",
+ "components": [
+  {
+   "id": "central_bulge",
+   "label": "Central bulge",
+   "label_hi": "",
+   "mesh_names": [
+    "central_bulge"
+   ],
+   "description": "A crowded ball of mostly old, yellowish stars at the centre of the galaxy.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "bulge",
+    "centre",
+    "center",
+    "galactic centre"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "central_bar",
+   "label": "Central bar",
+   "label_hi": "",
+   "mesh_names": [
+    "central_bar"
+   ],
+   "description": "The Milky Way is a barred spiral galaxy: a long bar of stars crosses its middle.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "barred spiral"
+   ],
+   "aliases": [
+    "bar"
+   ],
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "spiral_arms",
+   "label": "Spiral arms",
+   "label_hi": "",
+   "mesh_names": [
+    "spiral_arms"
+   ],
+   "description": "Curved arms where gas is squeezed together and new, hot blue stars are born. The pink spots are glowing clouds of gas (nebulae) where stars form.",
+   "function": "Where most new stars are born.",
+   "facts": [
+    "The two biggest arms are called Scutum–Centaurus and Perseus."
+   ],
+   "terms": [
+    "nebula"
+   ],
+   "aliases": [
+    "arms",
+    "spiral arm",
+    "arm"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "sagittarius_a",
+   "label": "Sagittarius A* (central black hole)",
+   "label_hi": "",
+   "mesh_names": [
+    "sagittarius_a"
+   ],
+   "description": "A supermassive black hole at the very centre, about 4 million times the mass of the Sun.",
+   "function": "",
+   "facts": [
+    "Its first image was released in 2022 by the Event Horizon Telescope."
+   ],
+   "terms": [],
+   "aliases": [
+    "sagittarius a",
+    "sagittarius a star",
+    "sgr a",
+    "centre black hole",
+    "central black hole"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "sun",
+   "label": "The Sun (you are here)",
+   "label_hi": "सूर्य (हम यहाँ हैं)",
+   "mesh_names": [
+    "sun"
+   ],
+   "description": "Our Sun, about 26,000 light years from the centre, in a small arm called the Orion Spur. It takes about 230 million years to go once round the galaxy.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "light year",
+    "galactic year"
+   ],
+   "aliases": [
+    "our sun",
+    "solar system",
+    "earth",
+    "you are here",
+    "सूर्य"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "halo",
+   "label": "Halo",
+   "label_hi": "",
+   "mesh_names": [
+    "halo"
+   ],
+   "description": "A faint sphere around the disk with about 150 globular clusters, round balls of very old stars. Most of the galaxy's mass is invisible dark matter, spread through the halo.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "globular cluster",
+    "dark matter"
+   ],
+   "aliases": [
+    "globular clusters",
+    "dark matter"
+   ],
+   "major": false,
+   "outer": true
+  }
+ ],
+ "groups": {},
+ "cutaway": {},
+ "explode": false,
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is our home galaxy, the Milky Way, seen from outside."
+  },
+  {
+   "component_id": "central_bulge",
+   "say": "At the centre is a crowded bulge of old stars..."
+  },
+  {
+   "component_id": "sagittarius_a",
+   "say": "...with a giant black hole, four million times heavier than the Sun, in the very middle."
+  },
+  {
+   "component_id": "spiral_arms",
+   "say": "New stars are born in the spiral arms."
+  },
+  {
+   "component_id": "sun",
+   "say": "And here, between two arms, is our Sun. We are about 26,000 light years from the centre."
+  },
+  {
+   "component_id": "halo",
+   "say": "All around is a faint halo of old star clusters and invisible dark matter."
+  }
+ ],
+ "view": {
+  "up": "y",
+  "from": "above"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

@@ -1,0 +1,268 @@
+{
+  "id": "biology.anatomy.urinary_system",
+  "name": "Human Excretory (Urinary) System",
+  "domain": "biology",
+  "subject": "anatomy",
+  "kind": "asset",
+  "asset": {
+    "file": "runtime/urinary_system.glb",
+    "format": "glb",
+    "units": "mm",
+    "lods": {
+      "high": "runtime/urinary_system.glb",
+      "low": "runtime/urinary_system_low.glb"
+    },
+    "origin_offset_mm": [
+      1.404,
+      -120.35,
+      949.549
+    ],
+    "cells": {
+      "high": 15294,
+      "low": 15294
+    },
+    "thumbnail": "metadata/thumbnail.png"
+  },
+  "source": {
+    "provider": "BodyParts3D",
+    "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+    "source_id": "FMA7159 (+8 related FMA concepts)",
+    "creator": "The Database Center for Life Science (DBCLS)",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "download_date": "2026-10-15",
+    "modification_status": "extracted+converted+decimated"
+  },
+  "source_detail": {
+    "database_license_page": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+    "concepts": {
+      "FMA10951": "inferior vena cava",
+      "FMA15571": "right ureter",
+      "FMA15572": "left ureter",
+      "FMA15900": "urinary bladder",
+      "FMA19667": "urethra",
+      "FMA3789": "abdominal aorta",
+      "FMA7159": "urinary system",
+      "FMA7204": "right kidney",
+      "FMA7205": "left kidney"
+    },
+    "processing": [
+      "element meshes merged per part (first claim wins; see biology/anatomy.py)",
+      "triangulated, cleaned, normals computed",
+      "centred on the origin (origin_offset_mm recovers source coordinates)",
+      "low LOD: decimate_pro keeping 100% of triangles"
+    ]
+  },
+  "educational": {
+    "grades": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "topics": [
+      "excretory system",
+      "excretion",
+      "kidneys"
+    ],
+    "scale_level": "organ",
+    "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention."
+  },
+  "aliases": [
+    "excretion",
+    "excretory system",
+    "human excretory system",
+    "kidneys and bladder",
+    "urinary system",
+    "उत्सर्जन तंत्र"
+  ],
+  "parts": {
+    "right_kidney": {
+      "name": "Right kidney",
+      "description": "A bean-shaped organ that filters the blood, removing waste and extra water as urine. Each kidney has about a million tiny filters called nephrons.",
+      "color": "#a8504a",
+      "aliases": [
+        "kidney",
+        "kidneys",
+        "nephron",
+        "गुर्दा",
+        "वृक्क"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7204"
+      ],
+      "source_elements": [
+        "FJ3147"
+      ]
+    },
+    "left_kidney": {
+      "name": "Left kidney",
+      "description": "The left kidney sits a little higher than the right one, which is pushed down by the liver.",
+      "color": "#a8504a",
+      "aliases": [],
+      "available": true,
+      "source_concepts": [
+        "FMA7205"
+      ],
+      "source_elements": [
+        "FJ3145"
+      ]
+    },
+    "ureters": {
+      "name": "Ureters",
+      "description": "Two thin tubes that carry urine from the kidneys down to the bladder.",
+      "color": "#e6c35c",
+      "aliases": [
+        "ureter",
+        "मूत्रवाहिनी"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA15571",
+        "FMA15572"
+      ],
+      "source_elements": [
+        "FJ3144",
+        "FJ3146"
+      ]
+    },
+    "bladder": {
+      "name": "Urinary bladder",
+      "description": "A stretchy muscular bag that stores urine until it is passed out.",
+      "color": "#e8d070",
+      "aliases": [
+        "urinary bladder",
+        "मूत्राशय"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA15900"
+      ],
+      "source_elements": [
+        "FJ3149"
+      ]
+    },
+    "urethra": {
+      "name": "Urethra",
+      "description": "The tube through which urine leaves the body.",
+      "color": "#d9b64e",
+      "aliases": [
+        "मूत्रमार्ग"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA19667"
+      ],
+      "source_elements": [
+        "FJ3148"
+      ]
+    },
+    "aorta": {
+      "name": "Abdominal aorta",
+      "description": "The main artery bringing blood to the kidneys to be cleaned.",
+      "color": "#d13b36",
+      "aliases": [
+        "aorta"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA3789"
+      ],
+      "source_elements": [
+        "FJ1932"
+      ]
+    },
+    "vena_cava": {
+      "name": "Inferior vena cava",
+      "description": "The large vein carrying cleaned blood away from the kidneys back to the heart.",
+      "color": "#3f5fc0",
+      "aliases": [
+        "vena cava",
+        "inferior vena cava"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA10951"
+      ],
+      "source_elements": [
+        "FJ3441",
+        "FJ3659"
+      ]
+    }
+  },
+  "groups": {
+    "kidneys": [
+      "right_kidney",
+      "left_kidney"
+    ],
+    "blood_vessels": [
+      "aorta",
+      "vena_cava"
+    ]
+  },
+  "group_aliases": {
+    "kidneys": [
+      "kidneys",
+      "गुर्दे"
+    ]
+  },
+  "relationships": {
+    "parent": "biology.anatomy.human_body"
+  },
+  "capabilities": [
+    "rotate",
+    "zoom",
+    "hide",
+    "show",
+    "highlight",
+    "transparent",
+    "clip",
+    "explode",
+    "focus",
+    "label",
+    "measure",
+    "animate"
+  ],
+  "animations": [],
+  "view": {
+    "azimuth": 0.0,
+    "elevation": 0.0,
+    "up": "z",
+    "front": "-y"
+  },
+  "notes": [
+    "Colours are a teaching convention: red artery, blue vein."
+  ],
+  "default_labels": [
+    "right_kidney",
+    "left_kidney",
+    "ureters",
+    "bladder"
+  ],
+  "generated_on": "2026-10-15",
+  "files": {
+    "metadata/thumbnail.png": "db5d3f0658306eb8de3c36644a86724d38d1118955368406a6d408bae65186b0",
+    "original/bodyparts3d/FJ1932.obj": "cbdbe976943f977c48b9dbdfa2efdd9eb025f935d3f921a3fb8479df2090d25d",
+    "original/bodyparts3d/FJ3144.obj": "1235a492a66c738eceafaafa512def0ed82785741367a29835aae2fdb706d59a",
+    "original/bodyparts3d/FJ3145.obj": "b52066a987f767ad9e5c3092958bf5dd760d9f05f1497d1fc7f7ff11539bdfd2",
+    "original/bodyparts3d/FJ3146.obj": "780889608ce700962d98be95432f94d58ca121b240099adeb83d8278ca8a779d",
+    "original/bodyparts3d/FJ3147.obj": "e21e2ebd5224b1cbf8caabbf4fa788d894819a328a006dcdb2eb8aa6eee5875a",
+    "original/bodyparts3d/FJ3148.obj": "9a973d2cfe578e9030f33763f34bf2056e3fe84aeb57a40dae3c2a5cb3a8feb2",
+    "original/bodyparts3d/FJ3149.obj": "b49f40d01bf28550094a7d17901e33e7066039f3a0fb8cf44d79fff2472f9926",
+    "original/bodyparts3d/FJ3441.obj": "749081b95f406bd38edea220d216f84aa17e019b91c117e7cfd5f3e546ea1163",
+    "original/bodyparts3d/FJ3659.obj": "a2ff79789ca4d74a0ed2382f347918bc630710f92fab40146ba7353b98bc2b02",
+    "processed/aorta.vtp": "eb306592ae31b6de29bcc79fb6efa3466adb014be548df091248a5318999c54b",
+    "processed/bladder.vtp": "415e33a5c02d4ba9045a64f99160f6b9f03425a79bbb7bf5f598fd7478d680b5",
+    "processed/left_kidney.vtp": "557773f5cf5b2bb9852ecc35b46871dbec05f067d4b91b3f0d59ea13f1b2668b",
+    "processed/right_kidney.vtp": "7d9ec30fae2f205eee9ed382b79eec1a8a0ae56218e505c3e19dafbf3e928a63",
+    "processed/ureters.vtp": "a58b8a2d16321a553a80533d16d52b7bcad4324c41b8508ef0adab2c31f32e88",
+    "processed/urethra.vtp": "9e1fe8eeb3fa3bf5ce700fcb7a384e25e92bc2904ea51802be68d76266c18fb4",
+    "processed/vena_cava.vtp": "5df55845f6ccc8318f5365859eb6ffc3e72a16e0bdf10fec59f24573f08d90fd",
+    "runtime/urinary_system.glb": "3573935cfb79dc94facf75621c0493d9a44288548d8e303e35a22733c656576f",
+    "runtime/urinary_system_low.glb": "3573935cfb79dc94facf75621c0493d9a44288548d8e303e35a22733c656576f"
+  }
+}

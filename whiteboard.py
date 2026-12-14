@@ -40,6 +40,7 @@ import time
 
 from PIL import Image, ImageDraw
 
+from config import REASONING_OFF
 from config import (BOARD_ENABLED, BOARD_KEEP_SKETCHES, BOARD_READ_MODEL,
                     BOARD_SEND_MAX, LLM_PROVIDER)
 
@@ -688,7 +689,7 @@ def read(image):
                           {"type": "image_url", "image_url": {"url": url}},
                           {"type": "text", "text": "What is on the board?"}]}],
             max_tokens=260, temperature=0,
-            extra_body={"reasoning": {"enabled": False}, **LLM_PROVIDER})
+            extra_body={"reasoning": REASONING_OFF, **LLM_PROVIDER})
     except Exception as exc:
         status = getattr(exc, "status_code", None)
         if status in (400, 404) and "image" in str(exc).lower():

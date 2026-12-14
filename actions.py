@@ -33,11 +33,14 @@ import solution
 import store
 import visuals
 import whiteboard
-from config import LLM_PROVIDER, MPV_AUDIO_DEVICE
+from config import LLM_PROVIDER, MPV_AUDIO_DEVICE, REASONING_OFF
 from media import _die_with_parent, stop_media_playback
 from state import (device_state_lock, get_device_state, media_active,
                    note_media_started, set_playing_state, subprocess_lock)
 from uibridge import ui_call, ui_invoke
+# The trial 3D Explorer (holo/, Three.js in Chromium). Every join to it goes
+# through holo/bridge.py; HOLO_ENABLED=0 turns each one into a no-op.
+from holo import bridge as holo_bridge
 
 CLOSED_FILE_ACKS = {"en": "Closed.", "hi": "बंद कर दिया।", "hinglish": "बंद कर दिया।"}
 # A 3D-model command done by the engine. Its own reply ("I've cut it open
@@ -1089,7 +1092,7 @@ def phrase_action_result(asked_for, raw, language="en"):
                        f"The device returned:\n{raw}\n\n"
                        f"Say what this tells them, briefly."}],
             max_tokens=160, temperature=0.3,
-            extra_body={"reasoning": {"enabled": False}, **LLM_PROVIDER})
+            extra_body={"reasoning": REASONING_OFF, **LLM_PROVIDER})
         spoken = (done.choices[0].message.content or "").strip()
         return spoken or raw
     except Exception as exc:
@@ -1324,6 +1327,7 @@ def make_offer(kind, payload, hindi=False, settings=()):
 
 def set_offers(offers):
     """Put these buttons up -- replacing whatever was offered before."""
+    offers = holo_bridge.keep_offer(list(offers))
     state.current_offers = list(offers)
     ui_invoke("show_offers", list(offers))
 
@@ -1436,6 +1440,8 @@ def run_offer(offer):
     """Show what a button offered, as if she had tagged show_visual for it.
     Any thread but Tk's: a reaction is drawn by matplotlib, a molecule may be
     looked up, a simulation is built in its worker and then told its numbers."""
+    if offer.get("kind") == holo_bridge.KIND:
+        return holo_bridge.run_offer(offer)
     reason, detail = show_visual_action(f"{offer['kind']} | {offer['payload']}")
     if reason not in ("ok", "already", "model3d_picture"):
         print(f"[OFFER] Could not show {offer['kind']}: {reason} {detail}", flush=True)
@@ -1464,6 +1470,7 @@ _FILL = {"me", "it", "that", "this", "the", "a", "do", "dena", "दो", "दे
          "lets", "us", "one", "wala", "वाला", "वो", "ये", "मुझे", "करो", "please", "just",
          "first", "second", "third", "1st", "2nd", "3rd", "pehla", "dusra", "पहला", "दूसरा"}
 _WHICH = {"model3d": ("3d", "model", "simulation", "simulate", "सिमुलेशन"),
+          holo_bridge.KIND: ("visualize", "visualise", "explore", "explorer", "hologram", "3d"),
           "graph": ("graph", "plot", "ग्राफ"),
           "reaction": ("reaction", "chemical", "equation", "अभिक्रिया"),
           "molecule": ("molecule", "structure", "अणु"), "picture": ("picture", "photo", "image", "तस्वीर"),
@@ -1523,6 +1530,10 @@ def _show_model3d(payload):
     PubChem for a name the school table does not have. The screen gets plain
     data and hands it to viewer3d's worker; see TutorUI.show_model3d.
     """
+    # The trial 3D Explorer has this one (the heart, a cell, the solar
+    # system): it opens instead, so there is one 3D window, not two.
+    if holo_bridge.show_instead_of_model3d(payload):
+        return "ok", ""
     try:
         import importlib.util
         import viewer3d
@@ -1592,6 +1603,12 @@ def model3d_do_action(param):
     instruction = (param or "").strip()
     if not instruction:
         return "already", ""
+    if holo_bridge.is_open():
+        # The 3D Explorer is what is on screen: her "focus on the skull" is
+        # for it, not for the engine's view behind it.
+        reply = holo_bridge.try_command(instruction, holo_bridge.language())
+        print(f"[3D] model3d_do -> 3D Explorer: {instruction!r} -> {reply!r}", flush=True)
+        return ("ok", "") if reply else ("already", "")
     if not engine_on_board():
         # She meant well but nothing of the engine's is up; the state block
         # already says so, and a spoken complaint would only repeat it.
@@ -1694,6 +1711,10 @@ def geometry_line():
 
 def on_board_line():
     """What the student is looking at, for the model to explain or move off."""
+    if holo_bridge.is_open():
+        line = holo_bridge.board_line()
+        if line:
+            return line
     visual = getattr(state, "current_visual", None)
     if not visual:
         return "None (the board is empty)"

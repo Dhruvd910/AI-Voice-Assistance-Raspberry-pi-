@@ -1,0 +1,288 @@
+{
+ "schema": 1,
+ "model_id": "digestive_bp3d_v1",
+ "topic_id": "digestive_system",
+ "title": "Human Digestive System",
+ "title_hi": "पाचन तंत्र",
+ "subject": "biology",
+ "topic": "digestive system",
+ "aliases": [
+  "alimentary canal",
+  "digestion",
+  "digestive system",
+  "how is food digested",
+  "human digestive system",
+  "intestines",
+  "stomach and intestines",
+  "पाचन तंत्र"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/digestive_system/runtime/digestive_system_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA7152 (+14 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "esophagus",
+   "label": "Oesophagus (food pipe)",
+   "mesh_names": [
+    "esophagus"
+   ],
+   "description": "A muscular tube that pushes swallowed food down to the stomach by waves of squeezing (peristalsis).",
+   "aliases": [
+    "oesophagus",
+    "food pipe",
+    "gullet",
+    "ग्रासनली",
+    "भोजन नली"
+   ],
+   "color": "#d9a07a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "stomach",
+   "label": "Stomach",
+   "mesh_names": [
+    "stomach"
+   ],
+   "description": "A muscular bag that churns food with acid and enzymes, turning it into a thick liquid.",
+   "aliases": [
+    "आमाशय",
+    "पेट",
+    "tummy",
+    "pet"
+   ],
+   "color": "#e08a6a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "liver",
+   "label": "Liver",
+   "mesh_names": [
+    "liver"
+   ],
+   "description": "The largest gland in the body. It makes bile, which helps digest fats, and stores and cleans many substances in the blood.",
+   "aliases": [
+    "यकृत",
+    "जिगर"
+   ],
+   "color": "#8f3b2e",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "gallbladder",
+   "label": "Gall bladder",
+   "mesh_names": [
+    "gallbladder"
+   ],
+   "description": "A small bag under the liver that stores bile and squeezes it into the small intestine.",
+   "aliases": [
+    "gall bladder",
+    "पित्ताशय"
+   ],
+   "color": "#5f9e4a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pancreas",
+   "label": "Pancreas",
+   "mesh_names": [
+    "pancreas"
+   ],
+   "description": "Makes digestive juice for the small intestine, and the hormone insulin that controls blood sugar.",
+   "aliases": [
+    "अग्न्याशय"
+   ],
+   "color": "#e6c27a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "cecum",
+   "label": "Caecum",
+   "mesh_names": [
+    "cecum"
+   ],
+   "description": "A pouch where the small intestine joins the large intestine.",
+   "aliases": [
+    "caecum"
+   ],
+   "color": "#b98a6a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "appendix",
+   "label": "Appendix",
+   "mesh_names": [
+    "appendix"
+   ],
+   "description": "A small finger-shaped tube on the caecum. In humans it has no major role in digestion.",
+   "aliases": [],
+   "color": "#a8705a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "duodenum",
+   "label": "Duodenum",
+   "mesh_names": [
+    "duodenum"
+   ],
+   "description": "The first part of the small intestine, where bile and pancreatic juice join the food.",
+   "aliases": [],
+   "color": "#e9b48c",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "jejunum",
+   "label": "Jejunum",
+   "mesh_names": [
+    "jejunum"
+   ],
+   "description": "The middle part of the small intestine, where most digested food is absorbed into the blood.",
+   "aliases": [
+    "small intestine",
+    "छोटी आंत"
+   ],
+   "color": "#f0c09a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "ileum",
+   "label": "Ileum",
+   "mesh_names": [
+    "ileum"
+   ],
+   "description": "The last part of the small intestine. Finger-like villi on its inner wall absorb nutrients.",
+   "aliases": [
+    "villi"
+   ],
+   "color": "#e8b090",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "colon",
+   "label": "Colon (large intestine)",
+   "mesh_names": [
+    "colon"
+   ],
+   "description": "The large intestine absorbs water and salts from what is left, forming solid waste.",
+   "aliases": [
+    "large intestine",
+    "big intestine",
+    "बड़ी आंत"
+   ],
+   "color": "#c49a76",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "rectum",
+   "label": "Rectum",
+   "mesh_names": [
+    "rectum"
+   ],
+   "description": "Stores waste until it leaves the body through the anus.",
+   "aliases": [
+    "मलाशय"
+   ],
+   "color": "#a87f60",
+   "outer": false,
+   "major": false
+  }
+ ],
+ "groups": {
+  "small_intestine": [
+   "duodenum",
+   "jejunum",
+   "ileum"
+  ],
+  "large_intestine": [
+   "cecum",
+   "appendix",
+   "colon",
+   "rectum"
+  ],
+  "glands": [
+   "liver",
+   "gallbladder",
+   "pancreas"
+  ]
+ },
+ "group_aliases": {
+  "small_intestine": [
+   "small intestine",
+   "छोटी आंत"
+  ],
+  "large_intestine": [
+   "large intestine"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is the human digestive system. Let's follow your food."
+  },
+  {
+   "component_id": "esophagus",
+   "say": "Food goes down the food pipe..."
+  },
+  {
+   "component_id": "stomach",
+   "say": "...into the stomach, where acid and churning break it up."
+  },
+  {
+   "component_id": "liver",
+   "say": "The liver makes bile, which the gall bladder stores, to digest fats."
+  },
+  {
+   "component_id": "pancreas",
+   "say": "The pancreas adds more digestive juice."
+  },
+  {
+   "component_id": "jejunum",
+   "say": "In the small intestine, digested food is absorbed into the blood."
+  },
+  {
+   "component_id": "colon",
+   "say": "The large intestine takes back water."
+  },
+  {
+   "component_id": "rectum",
+   "say": "What is left is stored in the rectum until it leaves the body."
+  }
+ ],
+ "cutaway": {
+  "type": "transparent_outer"
+ },
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "three_quarter"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "mouth"
+ }
+}

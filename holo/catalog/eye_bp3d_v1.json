@@ -1,0 +1,197 @@
+{
+ "schema": 1,
+ "model_id": "eye_bp3d_v1",
+ "topic_id": "human_eye",
+ "title": "Human Eye",
+ "title_hi": "मानव नेत्र",
+ "subject": "biology",
+ "topic": "human eye",
+ "aliases": [
+  "aankh",
+  "eye",
+  "eyeball",
+  "how do we see",
+  "human eye",
+  "parts of the eye",
+  "structure of the eye",
+  "the eye",
+  "आँख",
+  "नेत्र"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/eye/runtime/eye_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA12514 (+7 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "cornea",
+   "label": "Cornea",
+   "mesh_names": [
+    "cornea"
+   ],
+   "description": "The clear dome at the front of the eye. It bends (refracts) light more than any other part.",
+   "aliases": [
+    "कॉर्निया",
+    "स्वच्छमंडल"
+   ],
+   "color": "#bfe6ff",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "iris",
+   "label": "Iris",
+   "mesh_names": [
+    "iris"
+   ],
+   "description": "The coloured ring. Its muscles make the hole in the middle (the pupil) smaller in bright light and bigger in dim light.",
+   "aliases": [
+    "pupil",
+    "परितारिका",
+    "आइरिस",
+    "pupil",
+    "coloured part",
+    "colored part"
+   ],
+   "color": "#6b4a2b",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "lens",
+   "label": "Lens",
+   "mesh_names": [
+    "lens"
+   ],
+   "description": "A clear, flexible lens behind the iris. It changes shape to focus near or far objects onto the retina.",
+   "aliases": [
+    "eye lens",
+    "लेंस",
+    "नेत्र लेंस"
+   ],
+   "color": "#f2e6a6",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "suspensory_ligament",
+   "label": "Suspensory ligaments",
+   "mesh_names": [
+    "suspensory_ligament"
+   ],
+   "description": "Fine fibres that hold the lens in place and pull on it to change its shape.",
+   "aliases": [
+    "ciliary zonule",
+    "zonules"
+   ],
+   "color": "#e0c896",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "vitreous_body",
+   "label": "Vitreous humour",
+   "mesh_names": [
+    "vitreous_body"
+   ],
+   "description": "The clear jelly filling the eyeball, keeping its round shape.",
+   "aliases": [
+    "vitreous humor",
+    "vitreous",
+    "काचाभ द्रव"
+   ],
+   "color": "#d9f0f0",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "choroid",
+   "label": "Choroid",
+   "mesh_names": [
+    "choroid"
+   ],
+   "description": "A dark layer full of blood vessels that feeds the eye. Behind it the retina (not modelled here) turns light into nerve signals.",
+   "aliases": [
+    "रक्तक पटल"
+   ],
+   "color": "#7a3040",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "sclera",
+   "label": "Sclera",
+   "mesh_names": [
+    "sclera"
+   ],
+   "description": "The tough white outer coat that protects the eyeball.",
+   "aliases": [
+    "white of the eye",
+    "श्वेतपटल",
+    "white part"
+   ],
+   "color": "#f4f1ea",
+   "outer": true,
+   "major": true
+  }
+ ],
+ "groups": {
+  "outer_layer": [
+   "sclera",
+   "cornea"
+  ],
+  "focusing_parts": [
+   "cornea",
+   "lens"
+  ]
+ },
+ "group_aliases": {},
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is a real human eye. Let's follow the light in."
+  },
+  {
+   "component_id": "cornea",
+   "say": "Light passes through the clear cornea, which bends it."
+  },
+  {
+   "component_id": "iris",
+   "say": "The iris controls how much light gets in through the pupil."
+  },
+  {
+   "component_id": "lens",
+   "say": "The lens fine-tunes the focus..."
+  },
+  {
+   "component_id": "vitreous_body",
+   "say": "...through the clear jelly, onto the back of the eye, where the retina sends signals to the brain."
+  }
+ ],
+ "cutaway": {
+  "type": "transparent_outer"
+ },
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "three_quarter"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "retina, optic_nerve"
+ }
+}

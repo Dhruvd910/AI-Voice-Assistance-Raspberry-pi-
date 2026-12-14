@@ -1,0 +1,423 @@
+{
+ "schema": 1,
+ "model_id": "heart_bp3d_v1",
+ "topic_id": "human_heart",
+ "title": "Human Heart",
+ "title_hi": "मानव हृदय",
+ "subject": "biology",
+ "topic": "human heart",
+ "aliases": [
+  "cardiac organ",
+  "circulatory system",
+  "dil",
+  "double circulation",
+  "heart",
+  "heart chambers",
+  "hriday",
+  "human heart",
+  "my heart",
+  "the heart",
+  "दिल",
+  "हृदय"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/heart/runtime/heart_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA7088 (+25 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "aortic_valve",
+   "label": "Aortic valve",
+   "mesh_names": [
+    "aortic_valve"
+   ],
+   "description": "Semilunar valve with three cusps between the left ventricle and the aorta. It opens when the left ventricle contracts and closes to stop blood flowing back.",
+   "aliases": [
+    "aortic valves"
+   ],
+   "color": "#f0e2a8",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pulmonary_valve",
+   "label": "Pulmonary valve",
+   "mesh_names": [
+    "pulmonary_valve"
+   ],
+   "description": "Semilunar valve with three cusps between the right ventricle and the pulmonary trunk.",
+   "aliases": [
+    "pulmonic valve",
+    "pulmonary valves"
+   ],
+   "color": "#f0e2a8",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "tricuspid_valve",
+   "label": "Tricuspid valve",
+   "mesh_names": [
+    "tricuspid_valve"
+   ],
+   "description": "Valve with three leaflets between the right atrium and right ventricle. It closes when the ventricle contracts, so blood cannot flow back into the atrium.",
+   "aliases": [
+    "right atrioventricular valve"
+   ],
+   "color": "#f0e2a8",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "mitral_valve",
+   "label": "Mitral valve",
+   "mesh_names": [
+    "mitral_valve"
+   ],
+   "description": "Valve with two leaflets (the bicuspid valve) between the left atrium and left ventricle. Shown with its fibrous ring.",
+   "aliases": [
+    "bicuspid valve",
+    "left atrioventricular valve",
+    "mitral valves"
+   ],
+   "color": "#f0e2a8",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "right_atrium",
+   "label": "Right atrium",
+   "mesh_names": [
+    "right_atrium"
+   ],
+   "description": "Receives deoxygenated blood from the body through the superior and inferior venae cavae, and passes it to the right ventricle.",
+   "aliases": [
+    "right auricle",
+    "RA",
+    "right atrial"
+   ],
+   "color": "#5b7fd6",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "left_atrium",
+   "label": "Left atrium",
+   "mesh_names": [
+    "left_atrium"
+   ],
+   "description": "Receives oxygenated blood from the lungs through the pulmonary veins, and passes it to the left ventricle.",
+   "aliases": [
+    "LA",
+    "left auricle",
+    "left atrial"
+   ],
+   "color": "#d65f5a",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "right_ventricle",
+   "label": "Right ventricle",
+   "mesh_names": [
+    "right_ventricle"
+   ],
+   "description": "Pumps deoxygenated blood through the pulmonary valve into the pulmonary trunk, on its way to the lungs.",
+   "aliases": [
+    "RV",
+    "right ventricular",
+    "right ventricular wall"
+   ],
+   "color": "#5b7fd6",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "left_ventricle",
+   "label": "Left ventricle",
+   "mesh_names": [
+    "left_ventricle"
+   ],
+   "description": "Pumps oxygenated blood through the aortic valve into the aorta and out to the whole body. It has the thickest muscular wall of the four chambers.",
+   "aliases": [
+    "LV",
+    "heart muscle of the left ventricle",
+    "left ventricular",
+    "left ventricular wall",
+    "wall of the left ventricle",
+    "left side pump"
+   ],
+   "color": "#d65f5a",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "aorta",
+   "label": "Aorta",
+   "mesh_names": [
+    "aorta"
+   ],
+   "description": "The largest artery, carrying oxygenated blood from the left ventricle to the body. Shown: the ascending aorta and the aortic arch.",
+   "aliases": [
+    "ascending aorta",
+    "aortic arch",
+    "arch of aorta",
+    "main artery"
+   ],
+   "color": "#dc3f3a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pulmonary_artery",
+   "label": "Pulmonary trunk",
+   "mesh_names": [
+    "pulmonary_artery"
+   ],
+   "description": "Carries deoxygenated blood from the right ventricle towards the lungs, where it divides into the right and left pulmonary arteries (not shown).",
+   "aliases": [
+    "pulmonary artery",
+    "pulmonary arteries",
+    "pulmonary trunk"
+   ],
+   "color": "#3f5fc0",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "superior_vena_cava",
+   "label": "Superior vena cava",
+   "mesh_names": [
+    "superior_vena_cava"
+   ],
+   "description": "Returns deoxygenated blood from the head, neck and arms to the right atrium.",
+   "aliases": [
+    "SVC",
+    "superior venacava"
+   ],
+   "color": "#3f5fc0",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "inferior_vena_cava",
+   "label": "Inferior vena cava",
+   "mesh_names": [
+    "inferior_vena_cava"
+   ],
+   "description": "Returns deoxygenated blood from the lower body to the right atrium. Shown: its last few centimetres before the heart.",
+   "aliases": [
+    "IVC",
+    "inferior venacava"
+   ],
+   "color": "#3f5fc0",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pulmonary_veins",
+   "label": "Pulmonary veins",
+   "mesh_names": [
+    "pulmonary_veins"
+   ],
+   "description": "Carry oxygenated blood from the lungs into the left atrium; usually four, two from each lung. Shown: the parts outside the lungs.",
+   "aliases": [
+    "pulmonary vein"
+   ],
+   "color": "#dc3f3a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "coronary_arteries",
+   "label": "Coronary arteries",
+   "mesh_names": [
+    "coronary_arteries"
+   ],
+   "description": "The right and left coronary arteries and their branches, which supply the heart muscle itself with oxygenated blood.",
+   "aliases": [
+    "coronary artery",
+    "right coronary artery",
+    "left coronary artery"
+   ],
+   "color": "#e8963d",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "cardiac_veins",
+   "label": "Cardiac veins",
+   "mesh_names": [
+    "cardiac_veins"
+   ],
+   "description": "Veins that drain the heart muscle, mostly into the coronary sinus, which empties into the right atrium.",
+   "aliases": [
+    "coronary sinus",
+    "cardiac vein",
+    "coronary veins"
+   ],
+   "color": "#8a5ab8",
+   "outer": false,
+   "major": false
+  }
+ ],
+ "groups": {
+  "chambers": [
+   "right_atrium",
+   "right_ventricle",
+   "left_atrium",
+   "left_ventricle"
+  ],
+  "atria": [
+   "right_atrium",
+   "left_atrium"
+  ],
+  "ventricles": [
+   "right_ventricle",
+   "left_ventricle"
+  ],
+  "valves": [
+   "tricuspid_valve",
+   "mitral_valve",
+   "pulmonary_valve",
+   "aortic_valve"
+  ],
+  "great_vessels": [
+   "aorta",
+   "pulmonary_artery",
+   "superior_vena_cava",
+   "inferior_vena_cava",
+   "pulmonary_veins"
+  ],
+  "arteries": [
+   "aorta",
+   "pulmonary_artery",
+   "coronary_arteries"
+  ],
+  "veins": [
+   "superior_vena_cava",
+   "inferior_vena_cava",
+   "pulmonary_veins",
+   "cardiac_veins"
+  ],
+  "right_side": [
+   "right_atrium",
+   "right_ventricle",
+   "tricuspid_valve",
+   "pulmonary_valve"
+  ],
+  "left_side": [
+   "left_atrium",
+   "left_ventricle",
+   "mitral_valve",
+   "aortic_valve"
+  ],
+  "coronary_circulation": [
+   "coronary_arteries",
+   "cardiac_veins"
+  ]
+ },
+ "group_aliases": {
+  "chambers": [
+   "four chambers",
+   "the four chambers",
+   "heart chambers",
+   "cavities"
+  ],
+  "great_vessels": [
+   "blood vessels",
+   "vessels",
+   "big vessels",
+   "major vessels"
+  ],
+  "valves": [
+   "heart valves",
+   "four valves"
+  ],
+  "coronary_circulation": [
+   "coronary vessels",
+   "coronaries",
+   "blood supply of the heart"
+  ],
+  "right_side": [
+   "right heart",
+   "right side of the heart"
+  ],
+  "left_side": [
+   "left heart",
+   "left side of the heart"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is a real human heart, measured from a body. Let's follow the blood through it."
+  },
+  {
+   "component_id": "superior_vena_cava",
+   "say": "Blood from the body comes back through the big veins into..."
+  },
+  {
+   "component_id": "right_atrium",
+   "say": "...the right atrium, the first room."
+  },
+  {
+   "component_id": "tricuspid_valve",
+   "say": "It passes the tricuspid valve, a one-way door."
+  },
+  {
+   "component_id": "right_ventricle",
+   "say": "The right ventricle pumps it out to the lungs..."
+  },
+  {
+   "component_id": "pulmonary_artery",
+   "say": "...through the pulmonary artery."
+  },
+  {
+   "component_id": "pulmonary_veins",
+   "say": "Fresh blood full of oxygen comes back through the pulmonary veins..."
+  },
+  {
+   "component_id": "left_atrium",
+   "say": "...into the left atrium."
+  },
+  {
+   "component_id": "mitral_valve",
+   "say": "Through the mitral valve..."
+  },
+  {
+   "component_id": "left_ventricle",
+   "say": "...to the left ventricle, the strongest chamber. Its wall is the thickest."
+  },
+  {
+   "component_id": "aorta",
+   "say": "It pumps blood into the aorta, out to the whole body. That is double circulation!"
+  }
+ ],
+ "cutaway": {
+  "type": "transparent_outer"
+ },
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "three_quarter"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "interventricular_septum"
+ }
+}

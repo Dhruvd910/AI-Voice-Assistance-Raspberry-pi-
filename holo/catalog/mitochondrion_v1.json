@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "model_id": "mitochondrion_v1",
+ "topic_id": "mitochondrion",
+ "title": "Mitochondrion",
+ "title_hi": "माइटोकॉन्ड्रिया",
+ "subject": "biology",
+ "topic": "the cell",
+ "summary": "The organelle that releases energy from food. Its folded inner membrane gives lots of room for the energy-making machinery.",
+ "aliases": [
+  "mitochondrion",
+  "inside the mitochondria",
+  "inside a mitochondrion",
+  "inside of a mitochondrion",
+  "mitochondria structure"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Schematic model, cut open. Real mitochondria are about 1-2 micrometres long and change shape.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "mitochondrion"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 9 Science, Ch. 5; Class 11 Biology, Ch. 8 'Cell: The Unit of Life'",
+ "components": [
+  {
+   "id": "outer_membrane",
+   "label": "Outer membrane",
+   "label_hi": "",
+   "mesh_names": [
+    "outer_membrane"
+   ],
+   "description": "The smooth outer skin of the mitochondrion.",
+   "function": "Encloses the organelle.",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#E69F45",
+   "parent_id": null,
+   "major": true,
+   "outer": true
+  },
+  {
+   "id": "inner_membrane",
+   "label": "Inner membrane (cristae)",
+   "label_hi": "",
+   "mesh_names": [
+    "inner_membrane"
+   ],
+   "description": "A second membrane folded into ridges called cristae. The folds give a large surface for making ATP.",
+   "function": "Where most ATP is made.",
+   "facts": [
+    "Folding packs much more membrane into a small space."
+   ],
+   "terms": [
+    "cristae",
+    "ATP"
+   ],
+   "aliases": [
+    "cristae",
+    "crista"
+   ],
+   "color": "#F4C27A",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "intermembrane_space",
+   "label": "Intermembrane space",
+   "label_hi": "",
+   "mesh_names": [
+    "intermembrane_space"
+   ],
+   "description": "The narrow gap between the two membranes.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#FBE3BE",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "matrix",
+   "label": "Matrix",
+   "label_hi": "",
+   "mesh_names": [
+    "matrix"
+   ],
+   "description": "The thick fluid inside the inner membrane, where food molecules are broken down.",
+   "function": "Breaks down food molecules (Krebs cycle).",
+   "facts": [],
+   "terms": [
+    "Krebs cycle"
+   ],
+   "aliases": [],
+   "color": "#C77A2A",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "mito_dna",
+   "label": "Mitochondrial DNA",
+   "label_hi": "",
+   "mesh_names": [
+    "mito_dna"
+   ],
+   "description": "A small ring of DNA. Mitochondria carry some of their own genes.",
+   "function": "",
+   "facts": [
+    "You inherit your mitochondrial DNA from your mother."
+   ],
+   "terms": [],
+   "aliases": [
+    "dna"
+   ],
+   "color": "#3A5BC7",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "mito_ribosomes",
+   "label": "Ribosomes",
+   "label_hi": "",
+   "mesh_names": [
+    "mito_ribosomes"
+   ],
+   "description": "Tiny protein-builders inside the matrix.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "ribosomes"
+   ],
+   "color": "#6B4E9B",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  }
+ ],
+ "groups": {},
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "We are inside one mitochondrion now."
+  },
+  {
+   "component_id": "outer_membrane",
+   "say": "It has a smooth outer membrane..."
+  },
+  {
+   "component_id": "inner_membrane",
+   "say": "...and a folded inner membrane, the cristae, where most energy is made."
+  },
+  {
+   "component_id": "matrix",
+   "say": "The matrix in the middle breaks food down."
+  }
+ ],
+ "cutaway": {
+  "type": "clip_plane"
+ },
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

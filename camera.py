@@ -433,13 +433,36 @@ def look(asked):
     return photo, ""
 
 
+def touch():
+    """Somebody is in front of it: not idle, though nobody has asked anything."""
+    _live["used_at"] = time.time()
+
+
+def glance():
+    """One small picture of this moment for watching.py, or None. Unlike look()
+    it never turns the camera on, flashes the frame or keeps a file."""
+    stream = _live["stream"]
+    frames = stream.latest() if stream is not None and stream.running() else None
+    if not frames or time.time() < stream.first_at + CAMERA_SETTLE_S:
+        return None
+    try:
+        image = Image.open(io.BytesIO(max(reversed(frames), key=lambda f: sharpness(f[1]))[1]))
+        image.draft("RGB", (1024, 1024))
+        image = image.convert("RGB")
+        image.thumbnail((1024, 1024))
+        return image
+    except Exception:
+        return None
+
+
 def state_line():
     """CAMERA: for the device state block, so she knows whether she can see."""
     if not CAMERA_ENABLED:
         return "turned off on this device (you cannot see)"
     if live():
         return ("ON, live on the board. What it sees right now comes with their "
-                "message -- see section M")
+                "message -- see section M"
+                + (f". You have been watching: {state.watching}" if state.watching else ""))
     # Not "off": told the camera was off, she said so and asked whether to
     # turn it on, instead of turning it on -- which the tag does by itself.
     return ("ready -- you see the moment you tag [ACTION: look], which turns it "

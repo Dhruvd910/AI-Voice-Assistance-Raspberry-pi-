@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "model_id": "mammoth_si_v1",
+ "topic_id": "woolly_mammoth",
+ "title": "Woolly Mammoth Skeleton",
+ "title_hi": "ऊनी मैमथ",
+ "subject": "life science",
+ "topic": "fossils and extinction",
+ "summary": "A relative of elephants that lived in cold Ice Age grasslands and died out about 4,000 years ago. This is a real fossil skeleton scanned by the Smithsonian.",
+ "aliases": [
+  "mammoth",
+  "woolly mammoth",
+  "ice age animal",
+  "मैमथ"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://3d-api.si.edu/content/document/3d_package:341c96cd-f967-4540-8ed1-d3fc56d31f12/woolly-mammoth-150k-1024-low.glb",
+  "size_bytes": 986452,
+  "sha256": "95363e8c70b19eb9b3e9be2b80a35b12b2b2f616f768295f17c1280b80e2464b",
+  "draco": true
+ },
+ "license": {
+  "id": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Smithsonian Institution (NMNH Paleobiology), Open Access, CC0. Record ld1-1643414619536-1643414649864-0.",
+  "source": "Smithsonian 3D (Open Access)",
+  "source_url": "https://3d.si.edu/"
+ },
+ "reference": "Smithsonian Open Access record ld1-1643414619536-1643414649864-0",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "Open Access record ld1-1643414619536-1643414649864-0: usage CC0"
+ },
+ "fidelity_note": "A 3D scan of the real museum object (Smithsonian). It is one piece: turn and zoom it to look closely.",
+ "view": {
+  "up": "z",
+  "from": "side"
+ }
+}

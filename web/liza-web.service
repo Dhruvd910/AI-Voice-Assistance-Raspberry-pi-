@@ -1,0 +1,26 @@
+# Liza's website backend on the Pi, started at boot.
+#
+#   sudo cp ~/liza/web/liza-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now liza-web
+#
+# It listens on localhost only; Tailscale Funnel is what makes it reachable
+# from the internet (sudo tailscale funnel --bg 8090). Logs:
+#   journalctl -u liza-web -f
+[Unit]
+Description=Liza website backend
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=pi1
+WorkingDirectory=/home/pi1/liza/web/backend
+# The Vercel and Firebase pages call this backend from other sites; only they may.
+Environment=ALLOWED_ORIGINS=https://liza-three-weld.vercel.app,https://liza-tutor-web.web.app,https://liza-tutor-web.firebaseapp.com
+ExecStart=/home/pi1/liza/web/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8090 --workers 2
+Restart=always
+RestartSec=3
+# The device app comes first: keep the website from starving it.
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

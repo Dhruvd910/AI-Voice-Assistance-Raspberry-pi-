@@ -20,7 +20,10 @@ StoryStage, that TutorUI inherits and that draws the plan on the canvas. Its
 methods are prefixed _stage_.
 """
 
+import glob
+import json
 import math
+import os
 import random
 import re
 import sys
@@ -340,6 +343,57 @@ STAGE_Y0, STAGE_Y1 = 126, 262
 ACTOR_PX = 58
 FRAME_MS = 50
 
+# Animated characters: the website's LottieFiles animations (web/tools/
+# story_lottie.json), pre-rendered to PNG frames by build_lottie_frames, since
+# Tk cannot play Lottie. A character with no frames keeps its emoji.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+LOTTIE_SRC = os.path.join(_HERE, "web", "frontend", "assets", "lottie")
+LOTTIE_CACHE_DIR = os.path.join(_HERE, "Animations", "story-2026-11")
+LOTTIE_PX = 84            # how tall an animated character stands
+# Which way each animation faces as drawn (storystage.js LOTTIE_FACES); it is
+# mirrored to face where it is going. Not listed: faces the child, never turns.
+LOTTIE_FACES = {"crow": "right", "tortoise": "right", "hare": "right",
+                "rabbit": "right", "mouse": "left", "boy": "right",
+                "sons": "right", "hen": "left", "cat": "right",
+                "cat2": "right", "dog": "right", "duck": "right",
+                "elephant": "right", "father": "right", "ant": "left"}
+# Actions where the character's own animation plays; otherwise it holds still.
+MOVING = {"walk", "run", "fly", "hop", "happy", "eat", "drink", "drop",
+          "shake", "together", "look", "talk", "rise", "sparkle"}
+
+
+def build_lottie_frames():
+    """Render every animation in LOTTIE_SRC to LOTTIE_CACHE_DIR/<key>/NNN.png:
+    one frame per FRAME_MS, cropped to its drawn area (crops.json), LOTTIE_PX
+    tall. Skips characters already rendered."""
+    from rlottie_python import LottieAnimation
+    with open(os.path.join(LOTTIE_SRC, "crops.json")) as f:
+        crops = json.load(f)
+    for key, (cx, cy, cw, ch) in crops.items():
+        out = os.path.join(LOTTIE_CACHE_DIR, key)
+        if glob.glob(os.path.join(out, "*.png")):
+            continue
+        anim = LottieAnimation.from_file(os.path.join(LOTTIE_SRC, key + ".json"))
+        w, h = anim.lottie_animation_get_size()
+        fps = anim.lottie_animation_get_framerate()
+        total = anim.lottie_animation_get_totalframe()
+        s = LOTTIE_PX / ch
+        box = (round(cx * s), round(cy * s), round((cx + cw) * s),
+               round((cy + ch) * s))
+        tmp = out + ".part"
+        os.makedirs(tmp, exist_ok=True)
+        count = max(1, int(total / fps * 1000 / FRAME_MS))
+        kept = 0
+        for i in range(count):
+            frame = min(total - 1, round(i * FRAME_MS / 1000 * fps))
+            image = anim.render_pillow_frame(frame_num=frame, width=round(w * s),
+                                             height=round(h * s)).crop(box)
+            if image.getbbox():     # some start blank (the hare's first frame)
+                image.save(os.path.join(tmp, "%03d.png" % kept))
+                kept += 1
+        os.replace(tmp, out)
+        print(key, kept, "frames")
+
 
 class StoryStage:
     """The animated board, mixed into TutorUI."""
@@ -359,6 +413,8 @@ class StoryStage:
                                 if k not in self._stage_cast.get("hidden", [])}
         self._stage_token = getattr(self, "_stage_token", 0) + 1
         self._stage_images = {}
+        self._stage_facing = {}     # animated characters: which way they face
+        self._stage_step = {}       # and how far into their animation
         # The crow's pot starts nearly empty and fills stone by stone.
         self._stage_water = self._stage_water_base = 0.15
 
@@ -378,6 +434,20 @@ class StoryStage:
                     image = ImageOps.mirror(image)
                 self._stage_images[key] = ImageTk.PhotoImage(image)
         return self._stage_images[key]
+
+    def _stage_lottie(self, key, mirror=False):
+        """The PhotoImage frames of `key`'s animation, or None if it has none."""
+        cache = ("lottie", key, mirror)
+        if cache not in self._stage_images:
+            from PIL import Image, ImageOps, ImageTk
+            frames = []
+            for path in sorted(glob.glob(os.path.join(LOTTIE_CACHE_DIR, key,
+                                                      "*.png"))):
+                image = Image.open(path)
+                frames.append(ImageTk.PhotoImage(
+                    ImageOps.mirror(image) if mirror else image))
+            self._stage_images[cache] = frames or None
+        return self._stage_images[cache]
 
     def _stage_put(self, picture, x, y, px, mirror=False):
         photo = self._stage_image(picture, px, mirror)
@@ -453,8 +523,15 @@ class StoryStage:
             if key not in self._stage_seen:
                 continue
             x = self._stage_x.get(key, _home)
-            item = self._stage_put(picture, x, GROUND_Y - ACTOR_PX / 2,
-                                   ACTOR_PX)
+            frames = self._stage_lottie(key)
+            if frames:
+                # Placed and given its frame by the first tick, just below.
+                item = self.canvas.create_image(x, GROUND_Y + 4,
+                                                image=frames[0], anchor="s",
+                                                tags=tag)
+            else:
+                item = self._stage_put(picture, x, GROUND_Y - ACTOR_PX / 2,
+                                       ACTOR_PX)
             if item is not None:
                 actors[key] = (item, picture)
         start = self._stage_beat_start(beat, caption_session)
@@ -563,7 +640,11 @@ class StoryStage:
     # ----- one frame -----
     def _stage_tick(self, state):
         if (getattr(self, "_stage_token", None) != state["token"]
-                or self.overlay != "kg_story"):
+                or self.overlay != "kg_story"
+                # The question screen is drawn without a stage: nothing left
+                # to move, so stop rather than tick on at 20 fps until the
+                # child leaves the screen.
+                or not self.canvas.find_withtag("stage")):
             return
         p, elapsed = self._stage_progress(state)
         cast = self._stage_cast
@@ -573,6 +654,20 @@ class StoryStage:
             x, dy, facing = self._stage_motion(key, action, state, x0, p,
                                                elapsed)
             self._stage_x[key] = x
+            if self._stage_lottie(key):
+                if facing:
+                    self._stage_facing[key] = facing
+                drawn = LOTTIE_FACES.get(key)
+                frames = self._stage_lottie(
+                    key, bool(drawn) and self._stage_facing.get(key, drawn) != drawn)
+                if (key == state["actor"] and action in MOVING
+                        and key not in self._stage_asleep):
+                    self._stage_step[key] = self._stage_step.get(key, 0) + (
+                        1.7 if action == "run" else 1)
+                step = int(self._stage_step.get(key, 0)) % len(frames)
+                self.canvas.coords(item, x, GROUND_Y + 4 + dy)
+                self.canvas.itemconfigure(item, image=frames[step])
+                continue
             y = GROUND_Y - ACTOR_PX / 2 + dy
             self.canvas.coords(item, x, y)
             if picture in SIDE_ON and facing and facing != state[
@@ -767,3 +862,7 @@ class StoryStage:
                     self.canvas.coords(item, xx, yy, xx - 3, yy + 9)
                 else:
                     self.canvas.coords(item, xx - 2, yy - 2, xx + 2, yy + 2)
+
+
+if __name__ == "__main__":
+    build_lottie_frames()

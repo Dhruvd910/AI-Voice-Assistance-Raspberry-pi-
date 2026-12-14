@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "model_id": "shark_si_v1",
+ "topic_id": "shark",
+ "title": "Bignose Shark",
+ "title_hi": "शार्क",
+ "subject": "life science",
+ "topic": "fish",
+ "summary": "A shark species (Carcharhinus altimus) from warm deep waters. Sharks are fish whose skeletons are made of cartilage, not bone.",
+ "aliases": [
+  "shark",
+  "sharks",
+  "शार्क"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://3d-api.si.edu/content/document/3d_package:d490078d-f538-4bbc-ba7f-977dcd69cd86/USNM_112589-150k-1024-low.glb",
+  "size_bytes": 1166916,
+  "sha256": "935db19bc922542c85c2f7f456326a8cc7d1b3811a4957bc8045f543793d0746",
+  "draco": true
+ },
+ "license": {
+  "id": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Smithsonian Institution (NMNH Fishes), Open Access, CC0. Record ld1-1643413286797-1643413288177-1.",
+  "source": "Smithsonian 3D (Open Access)",
+  "source_url": "https://3d.si.edu/"
+ },
+ "reference": "Smithsonian Open Access record ld1-1643413286797-1643413288177-1",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "Open Access record ld1-1643413286797-1643413288177-1: usage CC0"
+ },
+ "fidelity_note": "A 3D scan of the real museum object (Smithsonian). It is one piece: turn and zoom it to look closely."
+}

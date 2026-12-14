@@ -1,0 +1,236 @@
+{
+ "schema": 1,
+ "model_id": "respiratory_bp3d_v1",
+ "topic_id": "respiratory_system",
+ "title": "Human Respiratory System",
+ "title_hi": "श्वसन तंत्र",
+ "subject": "biology",
+ "topic": "respiratory system",
+ "aliases": [
+  "breathing system",
+  "fefde",
+  "how do we breathe",
+  "human lungs",
+  "lungs",
+  "respiratory system",
+  "the lungs",
+  "फेफड़े",
+  "श्वसन तंत्र"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/respiratory_system/runtime/respiratory_system_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA7158 (+9 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "trachea",
+   "label": "Trachea (windpipe)",
+   "mesh_names": [
+    "trachea"
+   ],
+   "description": "The windpipe: a tube held open by C-shaped rings of cartilage. It carries air from the throat down into the chest.",
+   "aliases": [
+    "windpipe",
+    "wind pipe",
+    "श्वासनली",
+    "throat tube"
+   ],
+   "color": "#e9d9b4",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "bronchi",
+   "label": "Bronchi",
+   "mesh_names": [
+    "bronchi"
+   ],
+   "description": "The trachea splits into two bronchi, one for each lung. Inside the lungs they keep branching into smaller and smaller tubes (bronchioles).",
+   "aliases": [
+    "bronchus",
+    "main bronchi",
+    "bronchial tubes",
+    "श्वसनी"
+   ],
+   "color": "#e9d9b4",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "right_upper_lobe",
+   "label": "Right lung: upper lobe",
+   "mesh_names": [
+    "right_upper_lobe"
+   ],
+   "description": "The right lung has three lobes. This is the top one.",
+   "aliases": [
+    "right upper lobe",
+    "right lung"
+   ],
+   "color": "#e8a0a8",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "right_middle_lobe",
+   "label": "Right lung: middle lobe",
+   "mesh_names": [
+    "right_middle_lobe"
+   ],
+   "description": "Only the right lung has a middle lobe.",
+   "aliases": [
+    "middle lobe",
+    "right middle lobe"
+   ],
+   "color": "#f0b4ba",
+   "outer": true,
+   "major": false
+  },
+  {
+   "id": "right_lower_lobe",
+   "label": "Right lung: lower lobe",
+   "mesh_names": [
+    "right_lower_lobe"
+   ],
+   "description": "The bottom lobe of the right lung, resting on the diaphragm.",
+   "aliases": [
+    "right lower lobe"
+   ],
+   "color": "#e8a0a8",
+   "outer": true,
+   "major": false
+  },
+  {
+   "id": "left_upper_lobe",
+   "label": "Left lung: upper lobe",
+   "mesh_names": [
+    "left_upper_lobe"
+   ],
+   "description": "The left lung has only two lobes, leaving room for the heart. This is the upper one.",
+   "aliases": [
+    "left upper lobe",
+    "left lung"
+   ],
+   "color": "#d98a94",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "left_lower_lobe",
+   "label": "Left lung: lower lobe",
+   "mesh_names": [
+    "left_lower_lobe"
+   ],
+   "description": "The lower lobe of the left lung.",
+   "aliases": [
+    "left lower lobe"
+   ],
+   "color": "#d98a94",
+   "outer": true,
+   "major": false
+  },
+  {
+   "id": "diaphragm",
+   "label": "Diaphragm",
+   "mesh_names": [
+    "diaphragm"
+   ],
+   "description": "A dome-shaped sheet of muscle under the lungs. When it contracts and flattens, the chest gets bigger and air is pulled in; when it relaxes, air is pushed out.",
+   "aliases": [
+    "diaphram",
+    "डायाफ्राम",
+    "मध्यपट"
+   ],
+   "color": "#b5524a",
+   "outer": false,
+   "major": true
+  }
+ ],
+ "groups": {
+  "lungs": [
+   "right_upper_lobe",
+   "right_middle_lobe",
+   "right_lower_lobe",
+   "left_upper_lobe",
+   "left_lower_lobe"
+  ],
+  "right_lung": [
+   "right_upper_lobe",
+   "right_middle_lobe",
+   "right_lower_lobe"
+  ],
+  "left_lung": [
+   "left_upper_lobe",
+   "left_lower_lobe"
+  ],
+  "airways": [
+   "trachea",
+   "bronchi"
+  ]
+ },
+ "group_aliases": {
+  "lungs": [
+   "lung",
+   "the lungs",
+   "फेफड़े"
+  ],
+  "right_lung": [
+   "right lung"
+  ],
+  "left_lung": [
+   "left lung"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "These are real human lungs and airways. Let's follow a breath of air."
+  },
+  {
+   "component_id": "trachea",
+   "say": "Air goes down the windpipe, the trachea."
+  },
+  {
+   "component_id": "bronchi",
+   "say": "It splits into two bronchi, one for each lung."
+  },
+  {
+   "component_id": "right_upper_lobe",
+   "say": "The right lung has three lobes..."
+  },
+  {
+   "component_id": "left_upper_lobe",
+   "say": "...and the left lung has two, leaving room for the heart."
+  },
+  {
+   "component_id": "diaphragm",
+   "say": "The diaphragm pulls down to breathe in, and relaxes to breathe out."
+  }
+ ],
+ "cutaway": {
+  "type": "transparent_outer"
+ },
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "three_quarter"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "alveoli"
+ }
+}

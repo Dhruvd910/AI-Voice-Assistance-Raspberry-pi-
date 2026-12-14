@@ -111,11 +111,177 @@ class DashboardScreens:
         else:
             self._dash_calendar(daily)
 
+        import games
+        from kg_games import tricky_book
+        book = tricky_book(user_id)
+        limit = int(book.get("limit") or 0)
+        used = games.time_used(book, date.today().isoformat())
+        self._overlay_button(124, 428, 284, 462, f"Daily time: {limit} min" if limit else "Daily time: no limit",
+                             lambda: self._time_cycle(user_id, name), fill="#FEF3C7", text_colour="#92400E", size=10,
+                             sub=f"{used} min used today", sub_frac=0.78, label_frac=0.34)
+        self._overlay_button(296, 428, 458, 462, "Report for parents",
+                             lambda: self._dash_report(user_id, name),
+                             fill="#DCFCE7", text_colour="#166534", size=10)
         self._overlay_button(470, 428, 620, 462, "Recent activity",
                              lambda: self.show_progress_list(user_id),
                              fill="#E6E9F5", text_colour=INK, size=10)
         self._overlay_button(632, 428, 766, 462, "Done", self.dismiss_overlay,
                              fill=ACCENT, size=11)
+
+    def _dash_report(self, user_id, name):
+        """Today's report for a parent (games.parent_report), with a QR code
+        that opens WhatsApp on their phone with it written in. Without the
+        qrcode package the text alone shows.
+        Needs the qrcode package in .venv (installed 2026-12-10)."""
+        import re
+        import games
+        from kg_games import tricky_book
+        today = date.today()
+        try:
+            rows = store.recent_activities(user_id, limit=300) if user_id else []
+        except Exception:
+            rows = []
+        def local(at):      # the JSON fallback keeps UTC; the report counts by the day here
+            try:
+                at = datetime.fromisoformat(at) if isinstance(at, str) else at
+                return (at.astimezone() if at.tzinfo else at).isoformat()
+            except (TypeError, ValueError):
+                return str(at or "")
+        rows = [dict(r, created_at=local(r.get("created_at"))) for r in rows]
+        text = games.parent_report(name, rows, tricky_book(user_id), today.isoformat(),
+                                   today.strftime("%a %-d %b"))
+        tags = (self.OVERLAY_TAG, "dash_report")
+        self.canvas.delete("dash_report")
+        self._round_rect(40, 40, 760, 418, 22, fill=CARD, outline=ACCENT, width=3, tags=tags)
+        plain = [re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B50\uFE0F\u2705]", "", line).strip()
+                 for line in text.split("\n")]
+        qr = None
+        try:
+            import qrcode
+            from PIL import ImageTk
+            # Whole pixels per square (3 px, ~273 px across): a stretched code blurs and phones miss it.
+            qr = qrcode.make(games.whatsapp_link(text), box_size=3, border=1).get_image().convert("RGB")
+        except Exception:
+            pass
+        width = 400 if qr else 680
+        self._overlay_text(64, 70, plain[0], 15, bold=True, fill=INK, anchor="w", tags=tags)
+        y = 108
+        for line in plain[1:]:
+            self._overlay_text(64, y, line, 10, fill=INK, anchor="nw", width=width, justify="left", tags=tags)
+            y += 22 * (1 + len(line) // (56 if qr else 96)) + 6
+        if qr:
+            photo = ImageTk.PhotoImage(qr)
+            self._overlay_photos.append(photo)
+            self.canvas.create_image(618, 196, image=photo, tags=tags)
+            self._overlay_text(560, 352, "Scan with your phone to\nsend it on WhatsApp", 9, bold=True,
+                               fill="#166534", tags=tags)
+        def close():
+            self.canvas.delete("dash_report")
+        tag = self._overlay_button(632, 372, 744, 404, "Close", close, fill=ACCENT, size=10)
+        if tag:
+            self.canvas.addtag_withtag("dash_report", tag)
+        print(f"[DASHBOARD] Parent report:\n{text}", flush=True)
+
+    # ----- the daily time limit a parent sets (games.time_*) -----
+    # A minute counts when someone tapped or spoke in the last two; at the
+    # limit she says goodnight and goes to sleep, and stays asleep for the
+    # day unless a grown-up holds the button for ten more minutes.
+    TIME_IDLE_S = 120
+
+    def _time_cycle(self, user_id, name):
+        import games
+        from kg_games import save_tricky, tricky_book
+        book = tricky_book(user_id)
+        book["limit"] = games.time_next_limit(book)
+        save_tricky(user_id, book)
+        self.show_dashboard(user_id)
+
+    def _time_uid(self):
+        return (profiles.active_profile() or {}).get("user_id")
+
+    def _time_seen(self, event=None):
+        import time
+        self._time_last = time.time()
+        if getattr(self, "_time_over", False) and (not self.canvas.find_withtag("time_up") or not self.asleep):
+            self.root.after(300, self._time_enforce)
+
+    def _time_tick(self):
+        import time
+        import games
+        from kg_games import save_tricky, tricky_book
+        self.root.after(60000, self._time_tick)
+        uid = self._time_uid()
+        if not uid:
+            return
+        today = date.today().isoformat()
+        try:
+            book = tricky_book(uid)
+            if time.time() - getattr(self, "_time_last", 0) < self.TIME_IDLE_S and not self.asleep:
+                book = games.time_add(book, today)
+                save_tricky(uid, book)
+            left = games.time_left(book, today)
+        except Exception as exc:
+            print(f"[TIME] Could not count the minute ({exc}).", flush=True)
+            return
+        self._time_over = left is not None and left <= 0
+        if self._time_over and (not self.asleep or not self.canvas.find_withtag("time_up")):
+            self._time_enforce()
+
+    def _time_enforce(self):
+        import random
+        import games
+        from kg_games import _say
+        if self.canvas.find_withtag("time_up"):      # woken behind the card (a tap, "Hey Liza"): back to sleep
+            if not self.asleep:
+                _say([(random.choice(games.TIME_UP_LINES), "gentle")])
+                self._time_sleep_job = self.root.after(4000, self.go_to_sleep)
+            return
+        print("[TIME] Daily time is up; Liza goes to sleep.", flush=True)
+        try:
+            from kg_games import stop_game
+            stop_game(self)
+        except Exception:
+            pass
+        self._clear_overlay()
+        _say([(random.choice(games.TIME_UP_LINES), "gentle")])
+        tags = ("time_up",)
+        c = self.canvas
+        c.create_rectangle(0, 0, 800, 480, fill="#1E1B4B", stipple="gray50", outline="", tags=tags)
+        self._round_rect(150, 90, 650, 390, 28, fill="#FFFFFF", outline="#A78BFA", width=4, tags=tags)
+        face = self._place_emoji("\U0001F634", 400, 150, 56)
+        if face:
+            c.addtag_withtag("time_up", face)
+        self._overlay_text(400, 210, "Liza is sleepy!", 22, bold=True, fill=INK, tags=tags)
+        self._overlay_text(400, 250, "That's our playing time for today. See you tomorrow!", 12, fill=INK_SOFT,
+                           tags=tags)
+        self._round_rect(240, 300, 560, 350, 22, fill="#EDE9FE", outline="#A78BFA", width=2, tags=tags + ("time_hold",))
+        label = self._overlay_text(400, 325, "Grown-ups: hold here for 10 more minutes", 10, bold=True,
+                                   fill="#5B21B6", tags=tags + ("time_hold",))
+        holding = {}
+
+        def press(_e):
+            holding["job"] = self.root.after(2000, give)
+            return "break"
+
+        def release(_e):
+            if holding.get("job"):
+                self.root.after_cancel(holding.pop("job"))
+            return "break"
+
+        def give():
+            from kg_games import save_tricky, tricky_book
+            uid = self._time_uid()
+            save_tricky(uid, games.time_give_extra(tricky_book(uid), date.today().isoformat()))
+            self._time_over = False
+            if getattr(self, "_time_sleep_job", None):
+                self.root.after_cancel(self._time_sleep_job)
+                self._time_sleep_job = None
+            c.delete("time_up")
+            _say([("Yay, ten more minutes!", "excited")])
+            self.wake_up()
+        c.tag_bind("time_hold", "<ButtonPress-1>", press)
+        c.tag_bind("time_hold", "<ButtonRelease-1>", release)
+        self._time_sleep_job = self.root.after(5000, self.go_to_sleep)
 
     # ----- pieces -----
     def _dash_card(self, x0, y0, x1, y1, title):

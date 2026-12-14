@@ -1,0 +1,32 @@
+# The whole website on one server: Caddy (pages, media, HTTPS), the API, and
+# its own Postgres. Secrets come from .env, written by deploy_aws.sh.
+services:
+  api:
+    build: .
+    restart: always
+    env_file: .env
+    environment:
+      WEB_DATABASE_URL: postgresql://liza:${DB_PASSWORD}@db:5432/liza_web
+    depends_on: [db]
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: liza
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: liza_web
+    volumes: [pgdata:/var/lib/postgresql/data]
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

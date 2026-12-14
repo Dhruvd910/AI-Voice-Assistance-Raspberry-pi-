@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "model_id": "water_cycle_v1",
+ "topic_id": "water_cycle",
+ "title": "The Water Cycle",
+ "title_hi": "जल चक्र",
+ "subject": "geography",
+ "topic": "the water cycle",
+ "summary": "Water keeps moving between the sea, the air and the land, powered by the Sun.",
+ "aliases": [
+  "water cycle",
+  "hydrological cycle",
+  "evaporation",
+  "condensation",
+  "precipitation",
+  "जल चक्र"
+ ],
+ "visualization_type": "animated_diagram",
+ "fidelity_note": "Animated diagram: a simplified landscape, not to scale.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "water_cycle"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 6/7 Science; Class 9 Geography",
+ "components": [
+  {
+   "id": "sun",
+   "label": "Sun",
+   "label_hi": "",
+   "mesh_names": [
+    "sun"
+   ],
+   "description": "The Sun's heat powers the whole cycle.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#FDB813",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "ocean",
+   "label": "Ocean",
+   "label_hi": "",
+   "mesh_names": [
+    "ocean"
+   ],
+   "description": "Most of Earth's water is in the oceans.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#2B6CB0",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "evaporation",
+   "label": "Evaporation",
+   "label_hi": "",
+   "mesh_names": [
+    "evaporation"
+   ],
+   "description": "The Sun warms water, which turns into invisible water vapour and rises.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "water vapour"
+   ],
+   "aliases": [],
+   "color": "#90CDF4",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "transpiration",
+   "label": "Transpiration",
+   "label_hi": "",
+   "mesh_names": [
+    "transpiration"
+   ],
+   "description": "Plants give off water vapour from their leaves.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#68D391",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "condensation",
+   "label": "Condensation",
+   "label_hi": "",
+   "mesh_names": [
+    "condensation"
+   ],
+   "description": "High up it is cold, so vapour turns into tiny droplets that form clouds.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "clouds",
+    "cloud"
+   ],
+   "color": "#E2E8F0",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "precipitation",
+   "label": "Precipitation",
+   "label_hi": "",
+   "mesh_names": [
+    "precipitation"
+   ],
+   "description": "When droplets grow heavy they fall as rain, snow or hail.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "rain",
+    "rainfall"
+   ],
+   "color": "#4299E1",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "collection",
+   "label": "Collection (runoff)",
+   "label_hi": "",
+   "mesh_names": [
+    "collection"
+   ],
+   "description": "Rain flows over land into rivers and lakes and back to the sea; some soaks in as groundwater.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "runoff",
+    "river",
+    "groundwater"
+   ],
+   "color": "#3182CE",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  }
+ ],
+ "groups": {},
+ "guided": [
+  {
+   "component_id": "sun",
+   "say": "The Sun heats the ocean."
+  },
+  {
+   "component_id": "evaporation",
+   "say": "Water evaporates and rises as vapour."
+  },
+  {
+   "component_id": "condensation",
+   "say": "It cools and condenses into clouds."
+  },
+  {
+   "component_id": "precipitation",
+   "say": "It falls as rain."
+  },
+  {
+   "component_id": "collection",
+   "say": "Rivers carry it back to the sea, and the cycle repeats."
+  }
+ ],
+ "cutaway": {},
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

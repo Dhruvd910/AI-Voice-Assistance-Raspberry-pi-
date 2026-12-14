@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "model_id": "atom_carbon_v1",
+ "topic_id": "atom",
+ "title": "Carbon Atom (Bohr model)",
+ "title_hi": "कार्बन परमाणु (बोर मॉडल)",
+ "subject": "chemistry",
+ "topic": "structure of the atom",
+ "summary": "A carbon atom: 6 protons and 6 neutrons in the nucleus, and 6 electrons arranged 2 and 4 in shells.",
+ "aliases": [
+  "atom",
+  "structure of atom",
+  "structure of an atom",
+  "carbon atom",
+  "bohr model",
+  "electrons",
+  "protons",
+  "neutrons",
+  "परमाणु"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "The Bohr model is a simplified picture. Electrons do not really travel on neat circular paths; quantum physics describes them as clouds of probability. Sizes are hugely exaggerated: a real nucleus is about 100,000 times smaller than the atom.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "atom_carbon"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 9 Science, Ch. 4 'Structure of the Atom'",
+ "components": [
+  {
+   "id": "nucleus",
+   "label": "Nucleus",
+   "label_hi": "",
+   "mesh_names": [
+    "nucleus"
+   ],
+   "description": "The tiny, heavy centre of the atom, made of protons and neutrons.",
+   "function": "Holds almost all of the atom's mass.",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "atomic nucleus"
+   ],
+   "color": "#E8E8E8",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "protons",
+   "label": "Protons (6)",
+   "label_hi": "",
+   "mesh_names": [
+    "protons"
+   ],
+   "description": "Positively charged particles in the nucleus. Their number, 6, is what makes this atom carbon.",
+   "function": "Atomic number = number of protons.",
+   "facts": [],
+   "terms": [
+    "atomic number"
+   ],
+   "aliases": [
+    "proton"
+   ],
+   "color": "#E5484D",
+   "parent_id": "nucleus",
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "neutrons",
+   "label": "Neutrons (6)",
+   "label_hi": "",
+   "mesh_names": [
+    "neutrons"
+   ],
+   "description": "Particles with no charge in the nucleus. 6 protons + 6 neutrons = mass number 12.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "mass number",
+    "isotope"
+   ],
+   "aliases": [
+    "neutron"
+   ],
+   "color": "#9AA4B2",
+   "parent_id": "nucleus",
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "shell_k",
+   "label": "K shell (2 electrons)",
+   "label_hi": "",
+   "mesh_names": [
+    "shell_k"
+   ],
+   "description": "The first shell, closest to the nucleus. It is full with 2 electrons.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "shell",
+    "energy level"
+   ],
+   "aliases": [
+    "first shell",
+    "k shell"
+   ],
+   "color": "#5B7BD5",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "shell_l",
+   "label": "L shell (4 electrons)",
+   "label_hi": "",
+   "mesh_names": [
+    "shell_l"
+   ],
+   "description": "The second shell. Carbon has 4 electrons here, its valence electrons, so it forms 4 bonds.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "valency"
+   ],
+   "aliases": [
+    "second shell",
+    "l shell",
+    "valence shell"
+   ],
+   "color": "#5BC0D5",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "electrons",
+   "label": "Electrons (6)",
+   "label_hi": "",
+   "mesh_names": [
+    "electrons"
+   ],
+   "description": "Very light, negatively charged particles around the nucleus.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "electron"
+   ],
+   "color": "#3DDCFF",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  }
+ ],
+ "groups": {},
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is a model of a carbon atom."
+  },
+  {
+   "component_id": "nucleus",
+   "say": "In the centre is the nucleus."
+  },
+  {
+   "component_id": "protons",
+   "say": "Six protons make it carbon."
+  },
+  {
+   "component_id": "neutrons",
+   "say": "Six neutrons add mass."
+  },
+  {
+   "component_id": "shell_l",
+   "say": "Four outer electrons let carbon make four bonds."
+  }
+ ],
+ "cutaway": {},
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

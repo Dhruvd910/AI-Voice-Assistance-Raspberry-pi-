@@ -64,6 +64,11 @@ def decimate(mesh: pv.PolyData, fraction_kept: float) -> pv.PolyData:
         return mesh
     # decimate_pro with preserve_topology: thin valve leaflets and small
     # vessels survive, where plain quadric decimation can punch holes in them.
+    # Some source parts (the eye's) carry a few non-triangle cells; the
+    # decimator refuses those, so make everything triangles first.
+    if not mesh.is_all_triangles:
+        # triangulate() leaves stray line and vertex cells alone; keep faces only.
+        mesh = pv.PolyData(mesh.points, mesh.triangulate().faces).clean()
     out = mesh.decimate_pro(1.0 - fraction_kept, preserve_topology=True)
     return clean(out) if out.n_cells else mesh
 
@@ -129,6 +134,13 @@ def build_bodyparts3d_model(recipe: ModelRecipe, source: BodyParts3DAdapter, mod
     for part in recipe.parts:
         if part.keep_z_above is not None:
             parts[part.id] = trim_below(parts[part.id], heart_zmin - part.keep_z_above)
+
+    if recipe.crop_to:
+        ref, margin = recipe.crop_to
+        b = parts[ref].bounds
+        box = (b[0] - margin, b[1] + margin, b[2] - margin, b[3] + margin, b[4] - margin, b[5] + margin)
+        for pid in parts:
+            parts[pid] = clean(parts[pid].clip_box(box, invert=False).extract_surface().triangulate())
 
     # Centre on the origin; keep the offset so source coordinates can be recovered.
     everything = pv.merge(list(parts.values()))

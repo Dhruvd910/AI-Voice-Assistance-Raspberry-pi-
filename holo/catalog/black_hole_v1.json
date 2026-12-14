@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "model_id": "black_hole_v1",
+ "topic_id": "black_hole",
+ "title": "Black Hole",
+ "title_hi": "ब्लैक होल",
+ "subject": "space science",
+ "topic": "stars and black holes",
+ "summary": "A place where so much mass is squeezed into so small a space that gravity lets nothing escape, not even light. Many form when a very big star runs out of fuel and collapses.",
+ "aliases": [
+  "black hole",
+  "black holes",
+  "blackhole",
+  "event horizon",
+  "supermassive black hole",
+  "ब्लैक होल",
+  "कृष्ण विवर",
+  "krishna vivar"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Schematic model: a black hole itself cannot be seen. This shows how scientists picture one and the glowing gas around it; sizes and colours are illustrative.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "black_hole"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NASA Science: Black Holes (science.nasa.gov/universe/black-holes); Event Horizon Telescope images of M87* (2019) and Sgr A* (2022)",
+ "components": [
+  {
+   "id": "event_horizon",
+   "label": "Event horizon",
+   "label_hi": "घटना क्षितिज",
+   "mesh_names": [
+    "event_horizon"
+   ],
+   "description": "The edge of the black hole. Anything that crosses it, even light, can never get back out. It is not a solid surface; it is a point of no return.",
+   "function": "Marks the boundary nothing escapes from.",
+   "facts": [
+    "A black hole with the Sun's mass would have an event horizon only about 6 km across."
+   ],
+   "terms": [
+    "escape velocity",
+    "singularity"
+   ],
+   "aliases": [
+    "horizon",
+    "the black part",
+    "shadow"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "photon_sphere",
+   "label": "Photon sphere",
+   "label_hi": "",
+   "mesh_names": [
+    "photon_sphere"
+   ],
+   "description": "At one and a half times the horizon's size, gravity is so strong that light itself can travel in a circle around the black hole.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "photon"
+   ],
+   "aliases": [
+    "photon ring",
+    "light ring"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "accretion_disk",
+   "label": "Accretion disk",
+   "label_hi": "अभिवृद्धि डिस्क",
+   "mesh_names": [
+    "accretion_disk"
+   ],
+   "description": "Gas and dust spiralling inwards. Rubbing and squeezing heat it to millions of degrees, so it glows brightly, mostly in X-rays. Gas closer in orbits faster.",
+   "function": "Feeds the black hole, and is what we actually see.",
+   "facts": [
+    "Gas can orbit steadily only down to about 3 times the horizon's radius; closer than that it plunges in."
+   ],
+   "terms": [
+    "X-rays",
+    "orbit"
+   ],
+   "aliases": [
+    "disk",
+    "disc",
+    "accretion disc",
+    "gas disk"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "lensed_light",
+   "label": "Bent light (lensing)",
+   "label_hi": "",
+   "mesh_names": [
+    "lensed_light"
+   ],
+   "description": "Gravity bends light. Light from the far side of the disk is bent over the top and under the bottom of the black hole, so we see the back of the disk as a glowing ring.",
+   "function": "",
+   "facts": [
+    "The first photo of a black hole (M87*, 2019) shows exactly this: a bright ring around a dark shadow."
+   ],
+   "terms": [
+    "gravitational lensing"
+   ],
+   "aliases": [
+    "gravitational lensing",
+    "lensing",
+    "ring of light",
+    "glowing ring"
+   ],
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "jets",
+   "label": "Jets",
+   "label_hi": "",
+   "mesh_names": [
+    "jets"
+   ],
+   "description": "Some black holes shoot two narrow beams of particles out from their poles at nearly the speed of light. The jets can stretch for thousands of light years.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "light year"
+   ],
+   "aliases": [
+    "jet",
+    "beams",
+    "relativistic jets"
+   ],
+   "major": false,
+   "outer": false
+  }
+ ],
+ "groups": {},
+ "cutaway": {},
+ "explode": false,
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is a model of a black hole, the strongest gravity in the universe."
+  },
+  {
+   "component_id": "accretion_disk",
+   "say": "Gas swirls round it in a disk, so hot that it glows."
+  },
+  {
+   "component_id": "photon_sphere",
+   "say": "Closer in, gravity is strong enough to bend light into a circle."
+  },
+  {
+   "component_id": "event_horizon",
+   "say": "And this black ball is the event horizon. Nothing that crosses it, not even light, comes back."
+  },
+  {
+   "component_id": "lensed_light",
+   "say": "Gravity bends the light from behind, making this glowing ring. Real telescope photos show it too."
+  },
+  {
+   "component_id": "jets",
+   "say": "Some black holes also shoot out jets at nearly the speed of light."
+  }
+ ],
+ "view": {
+  "up": "y",
+  "from": "front"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

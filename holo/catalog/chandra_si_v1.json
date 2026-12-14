@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "model_id": "chandra_si_v1",
+ "topic_id": "chandra",
+ "title": "Chandra X-ray Observatory",
+ "title_hi": "चंद्रा एक्स-रे वेधशाला",
+ "subject": "space science",
+ "topic": "telescopes",
+ "summary": "A space telescope that sees X-rays from very hot places such as exploding stars and matter falling into black holes. It is named after the Indian-American scientist Subrahmanyan Chandrasekhar.",
+ "aliases": [
+  "chandra",
+  "chandra telescope",
+  "x-ray telescope",
+  "chandra x-ray observatory"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://3d-api.si.edu/content/document/3d_package:571330ee-71f5-4f81-b09e-ebb1ff0236d0/chandra-150k-low.glb",
+  "size_bytes": 4368076,
+  "sha256": "d187eb4e2c96981607a3e1286fee18274cd04a4fb6183fb9d618f00ede1f58cb",
+  "draco": true
+ },
+ "license": {
+  "id": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Smithsonian Institution (Smithsonian Astrophysical Observatory), Open Access, CC0. Record con-1620124231687-1620137436899-0.",
+  "source": "Smithsonian 3D (Open Access)",
+  "source_url": "https://3d.si.edu/"
+ },
+ "reference": "Smithsonian Open Access record con-1620124231687-1620137436899-0",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "Open Access record con-1620124231687-1620137436899-0: usage CC0"
+ },
+ "fidelity_note": "A 3D scan of the real museum object (Smithsonian). It is one piece: turn and zoom it to look closely."
+}

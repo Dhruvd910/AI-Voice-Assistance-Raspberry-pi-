@@ -236,7 +236,7 @@ def get_active_profile(path=None):
     return None
 
 
-def create_profile(name, class_value, board=None, path=None, activate=True):
+def create_profile(name, class_value, board=None, path=None, activate=True, language=None):
     """Add a profile and (by default) make it the active one."""
     normalised = normalise_class(class_value)
     if normalised is None:
@@ -246,6 +246,7 @@ def create_profile(name, class_value, board=None, path=None, activate=True):
         "name": (name or "").strip() or "Student",
         "class": normalised,
         "board": (board or None),
+        "language": language or None,   # home language, languages.py; None = Hindi
         "created_at": _now(),
         "last_active": _now(),
     }
@@ -271,7 +272,7 @@ def set_active_profile(user_id, path=None):
     return None
 
 
-def update_profile(user_id, name=None, class_value=None, board=None, path=None):
+def update_profile(user_id, name=None, class_value=None, board=None, path=None, language=None):
     with _lock:
         data = load_store(path)
         for profile in data.get("profiles", []):
@@ -286,6 +287,8 @@ def update_profile(user_id, name=None, class_value=None, board=None, path=None):
                 profile["class"] = normalised
             if board is not None:
                 profile["board"] = board or None
+            if language is not None:
+                profile["language"] = language
             profile["last_active"] = _now()
             save_store(data, path)
             return profile

@@ -49,7 +49,10 @@ def set_speaker_volume():
 
 
 def cartesia_voice_id(language):
-    voice_id = VOICE_IDS.get(language) or CARTESIA_VOICE_ID
+    # The other Indian languages borrow the Hindi voice (Cartesia's voices
+    # are multilingual; checked in all eight).
+    voice_id = (VOICE_IDS.get(language) or (VOICE_IDS.get("hi") if language != "en" else None)
+                or CARTESIA_VOICE_ID)
     if not voice_id:
         raise RuntimeError("No Cartesia voice configured. Set CARTESIA_VOICE_ID in .env "
                            "(run `python assist.py --list-voices` to pick one).")
@@ -270,11 +273,11 @@ def audio_player_worker():
             def speak_sentence(sentence, config=None):
                 # Last resort: neither voice can read Urdu or other Indic scripts, and
                 # sending it anyway produces noise rather than speech.
-                if assistant.RE_UNREADABLE_SCRIPT.search(sentence):
+                language = assistant.detect_tts_language(sentence)
+                if (assistant.RE_UNREADABLE_SCRIPT.search(sentence)
+                        and language != assistant.home_language()):
                     print(f"[TTS] Skipping unreadable script: {sentence}", flush=True)
                     return
-
-                language = assistant.detect_tts_language(sentence)
 
                 # `with` so a barge-in releases the HTTP connection instead of leaking it.
                 with cartesia_client.tts.generate_sse(
@@ -383,7 +386,10 @@ def audio_player_worker():
         except Exception as e:
             print(f"TTS Error: {e}", flush=True)
         finally:
-            ui_call(lambda: state.ui_instance.set_state("idle"))
+            # Runs whenever Tk gets to it, which on a busy screen is after ai_loop
+            # has already moved on to "listening"; then it must not overwrite that.
+            ui_call(lambda: state.ui_instance.current_state == "listening"
+                    or state.ui_instance.set_state("idle"))
             state.active_subprocesses.clear()
             # Re-stamped at the true end of playback, so the echo window is
             # measured from when sound actually stopped.

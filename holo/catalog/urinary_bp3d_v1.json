@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "model_id": "urinary_bp3d_v1",
+ "topic_id": "excretory_system",
+ "title": "Human Excretory (Urinary) System",
+ "title_hi": "उत्सर्जन तंत्र",
+ "subject": "biology",
+ "topic": "excretory system",
+ "aliases": [
+  "excretion",
+  "excretory system",
+  "how do kidneys work",
+  "human excretory system",
+  "kidney",
+  "kidneys",
+  "kidneys and bladder",
+  "urinary system",
+  "उत्सर्जन तंत्र",
+  "किडनी",
+  "गुर्दा",
+  "गुर्दे"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/urinary_system/runtime/urinary_system_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA7159 (+8 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "right_kidney",
+   "label": "Right kidney",
+   "mesh_names": [
+    "right_kidney"
+   ],
+   "description": "A bean-shaped organ that filters the blood, removing waste and extra water as urine. Each kidney has about a million tiny filters called nephrons.",
+   "aliases": [
+    "kidney",
+    "kidneys",
+    "nephron",
+    "गुर्दा",
+    "वृक्क"
+   ],
+   "color": "#a8504a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "left_kidney",
+   "label": "Left kidney",
+   "mesh_names": [
+    "left_kidney"
+   ],
+   "description": "The left kidney sits a little higher than the right one, which is pushed down by the liver.",
+   "aliases": [],
+   "color": "#a8504a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "ureters",
+   "label": "Ureters",
+   "mesh_names": [
+    "ureters"
+   ],
+   "description": "Two thin tubes that carry urine from the kidneys down to the bladder.",
+   "aliases": [
+    "ureter",
+    "मूत्रवाहिनी"
+   ],
+   "color": "#e6c35c",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "bladder",
+   "label": "Urinary bladder",
+   "mesh_names": [
+    "bladder"
+   ],
+   "description": "A stretchy muscular bag that stores urine until it is passed out.",
+   "aliases": [
+    "urinary bladder",
+    "मूत्राशय"
+   ],
+   "color": "#e8d070",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "urethra",
+   "label": "Urethra",
+   "mesh_names": [
+    "urethra"
+   ],
+   "description": "The tube through which urine leaves the body.",
+   "aliases": [
+    "मूत्रमार्ग"
+   ],
+   "color": "#d9b64e",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "aorta",
+   "label": "Abdominal aorta",
+   "mesh_names": [
+    "aorta"
+   ],
+   "description": "The main artery bringing blood to the kidneys to be cleaned.",
+   "aliases": [
+    "aorta"
+   ],
+   "color": "#d13b36",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "vena_cava",
+   "label": "Inferior vena cava",
+   "mesh_names": [
+    "vena_cava"
+   ],
+   "description": "The large vein carrying cleaned blood away from the kidneys back to the heart.",
+   "aliases": [
+    "vena cava",
+    "inferior vena cava"
+   ],
+   "color": "#3f5fc0",
+   "outer": false,
+   "major": false
+  }
+ ],
+ "groups": {
+  "kidneys": [
+   "right_kidney",
+   "left_kidney"
+  ],
+  "blood_vessels": [
+   "aorta",
+   "vena_cava"
+  ]
+ },
+ "group_aliases": {
+  "kidneys": [
+   "kidneys",
+   "गुर्दे"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is the excretory system, which cleans your blood."
+  },
+  {
+   "component_id": "aorta",
+   "say": "Blood comes to the kidneys through big arteries..."
+  },
+  {
+   "component_id": "right_kidney",
+   "say": "...and the kidneys filter out waste and extra water as urine."
+  },
+  {
+   "component_id": "ureters",
+   "say": "Urine flows down the ureters..."
+  },
+  {
+   "component_id": "bladder",
+   "say": "...and is stored in the bladder..."
+  },
+  {
+   "component_id": "urethra",
+   "say": "...until it leaves through the urethra."
+  }
+ ],
+ "cutaway": {},
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "three_quarter"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "none"
+ }
+}

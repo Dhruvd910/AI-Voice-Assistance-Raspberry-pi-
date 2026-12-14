@@ -1,0 +1,319 @@
+<title>Liza Tech Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a field guide. One loop strip on top, then one tree per part of Liza, then the whiteboard pipeline, then a cheat sheet. */
+:root {
+  --bg: #f5f7f6;
+  --panel: #ffffff;
+  --ink: #17221f;
+  --muted: #5a6964;
+  --line: #d3dcd8;
+  --accent: #c27c0e;      /* marigold */
+  --accent-soft: #fbefd9;
+  --teal: #1f6f66;
+  --teal-soft: #e1efec;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816; --panel: #1a2220; --ink: #e6edea; --muted: #9aaaa4; --line: #2e3a37;
+    --accent: #f0a93a; --accent-soft: #3a2c14; --teal: #6cc4b8; --teal-soft: #1d302d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816; --panel: #1a2220; --ink: #e6edea; --muted: #9aaaa4; --line: #2e3a37;
+  --accent: #f0a93a; --accent-soft: #3a2c14; --teal: #6cc4b8; --teal-soft: #1d302d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.55 var(--body);
+  padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 1.1rem; }
+.eyebrow { font: 600 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+header { display: grid; gap: 12px; }
+.hw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { font: .8rem/1 var(--mono); padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--panel); }
+section { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head p { color: var(--muted); max-width: 65ch; }
+
+/* the loop */
+.loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 4px; position: relative; }
+.stage .what { font: 600 .72rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stage .tech { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+.stage .note { font-size: .88rem; color: var(--muted); }
+.stage.key { border-color: var(--accent); background: var(--accent-soft); }
+
+/* trees */
+.trees { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; align-items: start; }
+.tree { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 14px; display: grid; gap: 10px; min-width: 0; }
+.tree h3 { display: flex; gap: 8px; align-items: baseline; }
+.tree h3 .n { font: 600 .8rem var(--mono); color: var(--accent); }
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul ul { margin-left: 10px; padding-left: 14px; border-left: 1px solid var(--line); }
+.tree li { position: relative; padding: 5px 0 5px 14px; }
+.tree li::before { content: ""; position: absolute; left: 0; top: 16px; width: 9px; border-top: 1px solid var(--line); }
+.tree > ul > li { padding-left: 0; }
+.tree > ul > li::before { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.job { font-size: .95rem; }
+.tech-tag { font: .8rem/1.3 var(--mono); color: var(--teal); background: var(--teal-soft); padding: 2px 7px; border-radius: 5px; }
+.tech-tag.ai { color: var(--accent); background: var(--accent-soft); }
+.sub { display: block; font-size: .85rem; color: var(--muted); margin-top: 2px; }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); align-items: center; }
+
+/* whiteboard pipeline */
+.pipe { display: grid; gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 18px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step .num { font: 700 1.3rem/1 var(--display); color: var(--accent); }
+.step .body { display: grid; gap: 6px; min-width: 0; }
+.step .body p { color: var(--muted); }
+pre.json { margin: 0; font: .82rem/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; color: var(--ink); }
+.offers { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .75rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td code, .mono { font-family: var(--mono); font-size: .85rem; }
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; max-width: 70ch; }
+
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+.sheet table th:first-child, .sheet table td:first-child { padding-left: 18px; }
+.sheet tr:last-child td { border-bottom: 0; }
+footer { color: var(--muted); font-size: .85rem; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">How Liza works</span>
+  <h1>Liza Tech Map</h1>
+  <p class="lede">Liza is a voice tutor that runs on a Raspberry Pi with a touchscreen. This page shows each part of her and the technology behind it, so you can explain the system part by part.</p>
+  <div class="hw">
+    <span class="chip">Raspberry Pi 5 · 8 GB</span>
+    <span class="chip">Touchscreen</span>
+    <span class="chip">USB mic + USB speaker</span>
+    <span class="chip">Pi camera v1.3</span>
+    <span class="chip">Python · Tkinter UI</span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">One conversation turn</span>
+    <h2>Hear, think, speak</h2>
+    <p>Every question follows the same path, from the microphone to the speaker.</p>
+  </div>
+  <div class="loop">
+    <div class="stage"><span class="what">Listen</span><span class="tech">webrtcvad</span><span class="note">Tells speech apart from room noise</span></div>
+    <div class="stage"><span class="what">Wake word</span><span class="tech">Whisper turbo</span><span class="note">On Groq, hears "Liza"</span></div>
+    <div class="stage"><span class="what">Speech → text</span><span class="tech">Whisper large-v3</span><span class="note">On Groq, Hindi or English</span></div>
+    <div class="stage key"><span class="what">Think</span><span class="tech">Gemini 2.5 Flash</span><span class="note">Through OpenRouter</span></div>
+    <div class="stage"><span class="what">Text → speech</span><span class="tech">Cartesia Sonic-3.5</span><span class="note">One voice for both languages</span></div>
+    <div class="stage"><span class="what">Show</span><span class="tech">Tkinter screen</span><span class="note">Board, graph, 3D, video</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">The full tree</span>
+    <h2>Every part, and what runs it</h2>
+    <div class="legend">
+      <span><span class="tech-tag ai">orange</span> cloud AI service</span>
+      <span><span class="tech-tag">teal</span> library or tool that runs on the Pi</span>
+    </div>
+  </div>
+
+  <div class="trees">
+
+    <div class="tree">
+      <h3><span class="n">01</span>Ears: listening</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Microphone capture</span><span class="tech-tag">PyAudio</span><span class="tech-tag">speech_recognition</span></div></li>
+          <li><div class="row"><span class="job">Speech or noise?</span><span class="tech-tag">webrtcvad</span></div><span class="sub">Checks every 30 ms of sound</span></li>
+          <li><div class="row"><span class="job">Wake word "Liza"</span><span class="tech-tag ai">Groq · Whisper large-v3-turbo</span></div><span class="sub">Plus our own list of spellings Whisper writes for the name</span></li>
+          <li><div class="row"><span class="job">Speech → text</span><span class="tech-tag ai">Groq · Whisper large-v3</span></div><span class="sub">Detects Hindi or English by itself</span></li>
+          <li><div class="row"><span class="job">Interrupting her</span><span class="tech-tag">barge-in on the voice detector</span></div></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">02</span>Brain: thinking</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Language model</span><span class="tech-tag ai">Gemini 2.5 Flash via OpenRouter</span></div><span class="sub">Pinned to Google AI Studio, which answers faster</span></li>
+          <li><div class="row"><span class="job">Personality</span><span class="tech-tag">prompts.py</span></div><span class="sub">A friend, not an assistant; she uses तुम</span></li>
+          <li><div class="row"><span class="job">Turn-by-turn control</span><span class="tech-tag">ai_loop state machine</span></div></li>
+          <li><div class="row"><span class="job">Textbook answers</span><span class="tech-tag">pdftotext</span><span class="tech-tag">PostgreSQL full-text search</span></div><span class="sub">CBSE / ICSE books, searched before every answer</span></li>
+          <li><div class="row"><span class="job">Knowledge graph</span><span class="tech-tag">PostgreSQL · WITH RECURSIVE</span></div><span class="sub">Which topic must come before which</span></li>
+          <li><div class="row"><span class="job">Progress and memory</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">JSON notebook per student</span></div></li>
+          <li><div class="row"><span class="job">Web lookup</span><span class="tech-tag">DuckDuckGo (ddgs)</span></div></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">03</span>Mouth and face</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Text → speech</span><span class="tech-tag ai">Cartesia Sonic-3.5</span></div><span class="sub">Switches language sentence by sentence</span></li>
+          <li><div class="row"><span class="job">Saying maths aloud</span><span class="tech-tag">spoken.py</span></div><span class="sub">"x²" becomes "x squared", H₂O becomes "H two O"</span></li>
+          <li><div class="row"><span class="job">Whole screen</span><span class="tech-tag">Python Tkinter</span></div></li>
+          <li><div class="row"><span class="job">Hindi text</span><span class="tech-tag">Pillow + Lohit font</span></div><span class="sub">Tk cannot join Hindi letters by itself</span></li>
+          <li><div class="row"><span class="job">Mascot</span><span class="tech-tag">7 animation clips</span></div><span class="sub">Idle, talking, sleep, wake and more</span></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">04</span>Whiteboard</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Writing with a finger</span><span class="tech-tag">Tk canvas</span></div></li>
+          <li><div class="row"><span class="job">Picture of the page</span><span class="tech-tag">Pillow</span></div><span class="sub">Cropped to the ink, small writing zoomed</span></li>
+          <li><div class="row"><span class="job">Reading the handwriting</span><span class="tech-tag ai">Gemini 2.5 Flash vision</span></div></li>
+          <li><div class="row"><span class="job">Buttons under the writing</span><span class="tech-tag">Python rules, no AI</span></div></li>
+          <li><div class="row"><span class="job">Step-by-step working</span><span class="tech-tag">solution.py</span></div></li>
+          <li><div class="row"><span class="job">Measuring a drawn shape</span><span class="tech-tag">geometry.py</span></div><span class="sub">Our own maths: corners, sides, angles</span></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">05</span>Visuals on the board</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Equations</span><span class="tech-tag">LaTeX · matplotlib mathtext</span></div></li>
+          <li><div class="row"><span class="job">Graphs</span><span class="tech-tag">matplotlib</span></div></li>
+          <li><div class="row"><span class="job">Live graph with sliders</span><span class="tech-tag">our own parser (Python ast)</span></div><span class="sub">Redrawn on every drag of a slider</span></li>
+          <li><div class="row"><span class="job">Reactions, circuits, forces</span><span class="tech-tag">science.py · Pillow</span></div></li>
+          <li><div class="row"><span class="job">Generated pictures</span><span class="tech-tag ai">fal.ai · Seedream v4</span></div></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">06</span>3D models and simulations</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Molecules</span><span class="tech-tag">RDKit</span><span class="tech-tag">PubChem data</span></div></li>
+          <li><div class="row"><span class="job">Solids, physics, biology</span><span class="tech-tag">NumPy, built in code</span></div></li>
+          <li><div class="row"><span class="job">Real anatomy</span><span class="tech-tag">BodyParts3D · Z-Anatomy · NIH 3D</span></div><span class="sub">Heart, eye, kidney, digestive, respiratory</span></li>
+          <li><div class="row"><span class="job">Proteins</span><span class="tech-tag">RCSB PDB</span></div></li>
+          <li><div class="row"><span class="job">29 physics simulations</span><span class="tech-tag">NumPy · SciPy</span></div><span class="sub">Projectile, pendulum, lenses, orbits, waves…</span></li>
+          <li><div class="row"><span class="job">Drawing the 3D view</span><span class="tech-tag">PyVista (VTK)</span></div><span class="sub">Off-screen on the Pi GPU, separate worker, about 24 fps</span></li>
+          <li><div class="row"><span class="job">3D Explorer (trial)</span><span class="tech-tag">Chromium + Three.js</span></div></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">07</span>Eyes, music and more</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Live camera</span><span class="tech-tag">rpicam-vid</span></div></li>
+          <li><div class="row"><span class="job">"What is this?" / read my page</span><span class="tech-tag ai">Gemini 2.5 Flash vision</span></div></li>
+          <li><div class="row"><span class="job">Find a song or video</span><span class="tech-tag">DuckDuckGo</span><span class="tech-tag">yt-dlp</span></div></li>
+          <li><div class="row"><span class="job">Play it</span><span class="tech-tag">mpv</span></div></li>
+          <li><div class="row"><span class="job">Weather</span><span class="tech-tag ai">OpenWeatherMap</span></div></li>
+          <li><div class="row"><span class="job">Kindergarten mode</span><span class="tech-tag">kg.py · kg_workbook.py</span></div><span class="sub">Alphabets, words, stories, colouring</span></li>
+        </ul>
+      </li></ul>
+    </div>
+
+    <div class="tree">
+      <h3><span class="n">08</span>Liza on the web</h3>
+      <ul><li>
+        <ul>
+          <li><div class="row"><span class="job">Backend</span><span class="tech-tag">FastAPI</span></div><span class="sub">Shares her prompts, speech rules and lessons with the Pi</span></li>
+          <li><div class="row"><span class="job">Copy 1</span><span class="tech-tag">Vercel + Tailscale</span></div><span class="sub">Website in front, the Pi does the work</span></li>
+          <li><div class="row"><span class="job">Copy 2</span><span class="tech-tag">Firebase + AWS</span></div><span class="sub">Fully in the cloud, at mynobi.in</span></li>
+        </ul>
+      </li></ul>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Close-up</span>
+    <h2>How the whiteboard understands writing</h2>
+    <p>The student writes on the board and Liza offers a graph, a solution or a 3D simulation. These are the steps.</p>
+  </div>
+  <div class="pipe">
+    <div class="step"><span class="num">1</span><div class="body"><h3>The student writes</h3><p>Each finger stroke is saved as a list of points on a Tk canvas.</p></div></div>
+    <div class="step"><span class="num">2</span><div class="body"><h3>A picture is made when the writing pauses</h3><p>Pillow draws the strokes onto a white image, crops it to the ink and zooms small writing up to 3×, so a lone "7" is easy to read.</p></div></div>
+    <div class="step"><span class="num">3</span><div class="body"><h3>Gemini reads the picture</h3><p>The image goes to Gemini 2.5 Flash through OpenRouter. It answers in a fixed JSON shape that says what is written and what kind of thing it is:</p>
+<pre class="json">{ "read": "y = x² - 4",       ← shown in the chip: "I read: …"
+  "plot": ["y = x^2 - 4"],     ← something to graph
+  "solve": "",                 ← an equation to solve
+  "solid": "", "shape": "",    ← a 3D solid or a 2D figure
+  "reaction": "", "molecule": "",
+  "simulation": "" }           ← e.g. "pendulum"</pre></div></div>
+    <div class="step"><span class="num">4</span><div class="body"><h3>Python rules turn it into buttons</h3><p>No AI is used here, so the buttons appear the moment the reading arrives. Each button is tested first, so one that would fail is never shown.</p>
+      <div class="offers"><table>
+        <thead><tr><th>Gemini found</th><th>Button</th><th>What opens</th></tr></thead>
+        <tbody>
+          <tr><td>a function, <code>y = …</code></td><td>Plot it</td><td>Live graph with sliders</td></tr>
+          <tr><td>an equation</td><td>Solve it</td><td>Working written beside theirs</td></tr>
+          <tr><td>a chemical equation</td><td>Balance it</td><td>Reaction drawing</td></tr>
+          <tr><td>a cube, cone, prism…</td><td>See it in 3D</td><td>PyVista model + geometry lab</td></tr>
+          <tr><td>a hand-drawn figure</td><td>Measure it · Explore it</td><td>Angles and sides, corners to drag</td></tr>
+          <tr><td>a molecule</td><td>See it in 3D</td><td>RDKit ball-and-stick model</td></tr>
+          <tr><td>"pendulum", "projectile"…</td><td>See it in 3D</td><td>Physics simulation</td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+    <div class="step"><span class="num">5</span><div class="body"><h3>A question gets a full answer</h3><p>"Ask Liza", "solve this" or "is this right?" sends a sharper picture of the page with the question. She speaks the answer, and solution.py writes each step beside the student's writing, lighting each one as she says it.</p></div></div>
+  </div>
+  <p class="callout">The AI only reads the page. The buttons, graphs, 3D models and simulations come from Liza's own code and open datasets. No 3D model is generated by an AI.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Cheat sheet</span>
+    <h2>One line per question people ask</h2>
+  </div>
+  <div class="sheet"><table>
+    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>How does she hear?</td><td>Groq Whisper (large-v3 for speech, turbo for the wake word)</td></tr>
+      <tr><td>What is her brain?</td><td>Google Gemini 2.5 Flash, through OpenRouter</td></tr>
+      <tr><td>How does she speak?</td><td>Cartesia Sonic-3.5</td></tr>
+      <tr><td>How does she read handwriting?</td><td>Gemini 2.5 Flash vision, from a picture of the board</td></tr>
+      <tr><td>How are 3D models made?</td><td>Built in code (NumPy, RDKit) or loaded from BodyParts3D, PubChem and PDB, then drawn with PyVista</td></tr>
+      <tr><td>How do simulations run?</td><td>NumPy and SciPy physics, drawn frame by frame with PyVista</td></tr>
+      <tr><td>How are equations and graphs drawn?</td><td>matplotlib (LaTeX), plus our own live graph</td></tr>
+      <tr><td>Where do answers from textbooks come from?</td><td>Book PDFs searched with PostgreSQL full-text search</td></tr>
+      <tr><td>How does she see?</td><td>Pi camera via rpicam-vid, frames read by Gemini</td></tr>
+      <tr><td>How does she play music and video?</td><td>DuckDuckGo + yt-dlp to find it, mpv to play it</td></tr>
+      <tr><td>What draws the screen?</td><td>Python Tkinter on the Pi touchscreen</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>Taken from the Liza code on the Pi, November 2026.</footer>
+
+</div>

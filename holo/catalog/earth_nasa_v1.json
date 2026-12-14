@@ -1,0 +1,67 @@
+{
+ "schema": 1,
+ "model_id": "earth_nasa_v1",
+ "topic_id": "earth",
+ "title": "Planet Earth",
+ "title_hi": "पृथ्वी",
+ "subject": "space science",
+ "topic": "the Solar System",
+ "summary": "Our home planet, the third from the Sun. About 71% of its surface is covered by water.",
+ "aliases": [
+  "earth",
+  "planet earth",
+  "the earth",
+  "globe",
+  "पृथ्वी",
+  "धरती",
+  "prithvi"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "jpg",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Earth%20%28A%29/Earth%20%28A%29.jpg",
+  "size_bytes": 1398329,
+  "sha256": "5e18afce2860f02a215c09954fff5d3d1ca140cafa26c368d24d7636dd6705a7",
+  "builder": "globe"
+ },
+ "license": {
+  "id": "NASA-media-usage (no copyright)",
+  "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "attribution": "Courtesy of NASA (NASA 3D Resources). NASA does not endorse this application.",
+  "source": "NASA 3D Resources",
+  "source_url": "https://github.com/nasa/NASA-3D-Resources"
+ },
+ "reference": "https://github.com/nasa/NASA-3D-Resources",
+ "components": [
+  {
+   "id": "earth",
+   "label": "Earth",
+   "label_hi": "पृथ्वी",
+   "mesh_names": [
+    "earth"
+   ],
+   "description": "Our home planet, the third from the Sun. About 71% of its surface is covered by water.",
+   "facts": [
+    "Its axis is tilted by about 23.4°, which gives us the seasons.",
+    "It spins once a day and goes round the Sun once a year."
+   ],
+   "major": true
+  }
+ ],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15"
+ },
+ "fidelity_note": "A real NASA map of the surface wrapped on a sphere. Tilt and spin speed are shown for teaching; sizes are not to scale with other bodies.",
+ "not_when": [
+  "layers of the earth",
+  "inside the earth",
+  "earth's core",
+  "earths core",
+  "crust",
+  "mantle",
+  "earthquake",
+  "earth and moon"
+ ]
+}

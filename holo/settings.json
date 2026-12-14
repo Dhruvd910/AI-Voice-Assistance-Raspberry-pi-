@@ -1,0 +1,7 @@
+{
+ "cache_limit_mb": 500,
+ "min_free_mb": 2048,
+ "download_timeout_s": 30,
+ "download_retries": 2,
+ "installed": []
+}

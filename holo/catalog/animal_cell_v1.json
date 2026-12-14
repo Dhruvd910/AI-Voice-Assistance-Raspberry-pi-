@@ -1,0 +1,346 @@
+{
+ "schema": 1,
+ "model_id": "animal_cell_v1",
+ "topic_id": "animal_cell",
+ "title": "Animal Cell",
+ "title_hi": "जंतु कोशिका",
+ "subject": "biology",
+ "topic": "the cell",
+ "summary": "The basic unit of life in animals. Each part inside, called an organelle, has its own job.",
+ "aliases": [
+  "animal cell",
+  "cell",
+  "human cell",
+  "parts of a cell",
+  "cell organelles",
+  "organelles",
+  "जंतु कोशिका",
+  "कोशिका"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Schematic model: shapes and colours are simplified and not to scale. Real cells vary a lot.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "animal_cell"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 9 Science, Ch. 5 'The Fundamental Unit of Life'",
+ "components": [
+  {
+   "id": "cell_membrane",
+   "label": "Cell membrane",
+   "label_hi": "कोशिका झिल्ली",
+   "mesh_names": [
+    "cell_membrane"
+   ],
+   "description": "A thin, flexible skin around the cell. It decides what goes in and out.",
+   "function": "Controls what enters and leaves the cell.",
+   "facts": [
+    "It is made of two layers of fat-like molecules (a lipid bilayer)."
+   ],
+   "terms": [
+    "selectively permeable"
+   ],
+   "aliases": [
+    "membrane",
+    "plasma membrane"
+   ],
+   "color": "#7FB3E8",
+   "parent_id": null,
+   "major": true,
+   "outer": true
+  },
+  {
+   "id": "cytoplasm",
+   "label": "Cytoplasm",
+   "label_hi": "कोशिका द्रव्य",
+   "mesh_names": [
+    "cytoplasm"
+   ],
+   "description": "The jelly-like fluid filling the cell, where the organelles float and many reactions happen.",
+   "function": "Holds the organelles; many chemical reactions happen here.",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "cytosol"
+   ],
+   "color": "#BFE3F2",
+   "parent_id": null,
+   "major": false,
+   "outer": true
+  },
+  {
+   "id": "nucleus",
+   "label": "Nucleus",
+   "label_hi": "केन्द्रक",
+   "mesh_names": [
+    "nucleus"
+   ],
+   "description": "The control centre. It holds most of the cell's DNA, the instructions for building and running the cell.",
+   "function": "Stores DNA and controls the cell's activities.",
+   "facts": [
+    "It is wrapped in a double membrane with pores."
+   ],
+   "terms": [
+    "DNA",
+    "chromosome"
+   ],
+   "aliases": [
+    "nuclei"
+   ],
+   "color": "#4A6FD8",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "nucleolus",
+   "label": "Nucleolus",
+   "label_hi": "केन्द्रिका",
+   "mesh_names": [
+    "nucleolus"
+   ],
+   "description": "A dense spot inside the nucleus where ribosomes start to be made.",
+   "function": "Makes ribosome parts.",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#22337A",
+   "parent_id": "nucleus",
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "mitochondria",
+   "label": "Mitochondria",
+   "label_hi": "माइटोकॉन्ड्रिया",
+   "mesh_names": [
+    "mitochondria"
+   ],
+   "description": "The powerhouses of the cell. They release energy from food (glucose) using oxygen, in cellular respiration.",
+   "function": "Release usable energy (ATP) from food.",
+   "facts": [
+    "They have their own small loop of DNA.",
+    "Muscle cells have many of them."
+   ],
+   "terms": [
+    "ATP",
+    "respiration"
+   ],
+   "aliases": [
+    "mitochondrion",
+    "powerhouse"
+   ],
+   "color": "#E69F45",
+   "parent_id": null,
+   "major": true,
+   "outer": false,
+   "nested_model": "mitochondrion_v1"
+  },
+  {
+   "id": "rough_er",
+   "label": "Rough endoplasmic reticulum",
+   "label_hi": "",
+   "mesh_names": [
+    "rough_er"
+   ],
+   "description": "Folded membranes dotted with ribosomes. Proteins are made and folded here.",
+   "function": "Makes and transports proteins.",
+   "facts": [],
+   "terms": [
+    "protein"
+   ],
+   "aliases": [
+    "rough er",
+    "endoplasmic reticulum",
+    "er"
+   ],
+   "color": "#5BBF8A",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "smooth_er",
+   "label": "Smooth endoplasmic reticulum",
+   "label_hi": "",
+   "mesh_names": [
+    "smooth_er"
+   ],
+   "description": "Tube-like membranes without ribosomes. They make fats (lipids) and help remove poisons.",
+   "function": "Makes lipids.",
+   "facts": [],
+   "terms": [
+    "lipid"
+   ],
+   "aliases": [
+    "smooth er"
+   ],
+   "color": "#9AD0A8",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "golgi",
+   "label": "Golgi apparatus",
+   "label_hi": "गॉल्जी काय",
+   "mesh_names": [
+    "golgi"
+   ],
+   "description": "A stack of flat sacs that packs proteins into little bubbles (vesicles) and sends them where they are needed.",
+   "function": "Packages and ships proteins.",
+   "facts": [],
+   "terms": [
+    "vesicle"
+   ],
+   "aliases": [
+    "golgi body",
+    "golgi complex"
+   ],
+   "color": "#E8C93A",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "ribosomes",
+   "label": "Ribosomes",
+   "label_hi": "राइबोसोम",
+   "mesh_names": [
+    "ribosomes"
+   ],
+   "description": "Tiny grains that read instructions from DNA's messages and build proteins.",
+   "function": "Build proteins.",
+   "facts": [],
+   "terms": [
+    "protein synthesis"
+   ],
+   "aliases": [
+    "ribosome"
+   ],
+   "color": "#6B4E9B",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "lysosomes",
+   "label": "Lysosomes",
+   "label_hi": "लयनकाय",
+   "mesh_names": [
+    "lysosomes"
+   ],
+   "description": "Small bags of digestive enzymes that break down waste and worn-out parts.",
+   "function": "Digest waste.",
+   "facts": [],
+   "terms": [
+    "enzyme"
+   ],
+   "aliases": [
+    "lysosome"
+   ],
+   "color": "#D9534F",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "centrosome",
+   "label": "Centrosome (centrioles)",
+   "label_hi": "",
+   "mesh_names": [
+    "centrosome"
+   ],
+   "description": "A pair of tiny tubes near the nucleus that help pull chromosomes apart when the cell divides.",
+   "function": "Helps in cell division.",
+   "facts": [],
+   "terms": [
+    "cell division"
+   ],
+   "aliases": [
+    "centriole",
+    "centrioles"
+   ],
+   "color": "#9A6B3D",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  }
+ ],
+ "groups": {
+  "organelles": [
+   "nucleus",
+   "mitochondria",
+   "rough_er",
+   "smooth_er",
+   "golgi",
+   "ribosomes",
+   "lysosomes",
+   "centrosome"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is an animal cell, opened up so we can see inside."
+  },
+  {
+   "component_id": "cell_membrane",
+   "say": "The cell membrane is its outer skin."
+  },
+  {
+   "component_id": "cytoplasm",
+   "say": "Inside is the cytoplasm, a jelly where everything floats."
+  },
+  {
+   "component_id": "nucleus",
+   "say": "The nucleus is the control centre, holding DNA."
+  },
+  {
+   "component_id": "mitochondria",
+   "say": "Mitochondria release energy from food."
+  },
+  {
+   "component_id": "golgi",
+   "say": "The Golgi packs and ships proteins."
+  },
+  {
+   "component_id": "whole",
+   "say": "Review: membrane, cytoplasm, nucleus, mitochondria and Golgi, all working together."
+  }
+ ],
+ "cutaway": {
+  "type": "clip_plane"
+ },
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ },
+ "explode": true,
+ "not_when": [
+  "plant cell",
+  "plant cells",
+  "nerve cell",
+  "nerve cells",
+  "neuron",
+  "bacteria",
+  "bacterial cell",
+  "cell wall",
+  "prokaryotic",
+  "cell division",
+  "mitosis",
+  "meiosis",
+  "guard cell",
+  "onion cell",
+  "cheek cell"
+ ]
+}

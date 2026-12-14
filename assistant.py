@@ -1,6 +1,7 @@
 import os
 import sys
 import math
+import base64
 import io
 import json
 import queue
@@ -22,9 +23,12 @@ import collections
 import itertools
 import contextlib
 from datetime import datetime
-from PIL import Image, ImageDraw, ImageFilter, ImageTk
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat, ImageTk
 
+import languages
+import netcheck
 import profiles
+import device_login
 import kg_content
 import store
 import httpx
@@ -75,6 +79,8 @@ from state import get_device_state, note_media_started, set_playing_state
 # that media.py and the action tags can reach the UI without importing the
 # assistant, which is what kept those seams two-way.
 from uibridge import ui_call, ui_invoke
+import game_bank
+from holo import bridge as holo_bridge   # the trial 3D Explorer; see holo/README.md
 # Music and video. media.py imports nothing of ours but state, config and
 # uibridge, so it is a leaf: this import only goes one way.
 from config import AUDIO_OUTPUT_DEVICE, MPV_AUDIO_DEVICE
@@ -111,11 +117,12 @@ from prompts import (AGENTIC_ACTIONS, ASSISTANT_SCOPE, EMOTION_PERSONA,
                      BOARD_LOOK_LINES, BOARD_NOTE, BOARD_OPEN_ACKS, BOARD_UNDONE_ACKS)
 # The camera: a leaf. ai_loop decides when to look; camera.py does the looking.
 import camera
+import watching
 # The board, full screen to write on: a leaf in the same shape as the camera.
 # ai_loop sends the page with the question; whiteboard.py draws it and reads it.
 import geometry
 import whiteboard
-from config import BOARD_MAX_TOKENS, BOARD_REASONING, LLM_PROVIDER
+from config import BOARD_MAX_TOKENS, BOARD_REASONING, LLM_PROVIDER, REASONING_OFF
 # The voice. audio.py reads two names back through this module at call time.
 # The Kindergarten flow. kg.py reads a few names back through this module at
 # call time; see its foot for which.
@@ -236,7 +243,7 @@ LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "off")
 # Sent with every reply request; see start_chat_stream(). "exclude" keeps the
 # chain of thought out of delta.content when thinking IS on -- everything that
 # arrives there is read aloud, so without it she recites her own thinking.
-LLM_TUNING = ({"extra_body": {"reasoning": {"enabled": False}, **LLM_PROVIDER}}
+LLM_TUNING = ({"extra_body": {"reasoning": REASONING_OFF, **LLM_PROVIDER}}
               if LLM_REASONING_EFFORT == "off" else
               {"reasoning_effort": LLM_REASONING_EFFORT,
                "extra_body": {"reasoning": {"exclude": True}, **LLM_PROVIDER}})
@@ -620,7 +627,9 @@ PAUSE_THRESHOLD_RETELL = float(os.getenv("PAUSE_THRESHOLD_RETELL", "1.6"))
 # just as fast when it does, and halves how often the capture device is cycled
 # during an active session.
 IDLE_LISTEN_TIMEOUT_S = 10
-STANDBY_AFTER_TIMEOUTS = 3   # -> ~30s of quiet before dropping back to standby
+# ~2 minutes of quiet before standby. It was 30s, which dropped a student who had
+# stopped to think. Longer also means more of the room's own talk gets answered.
+STANDBY_AFTER_TIMEOUTS = 12
 
 
 RE_ANSWER_PREFIX = re.compile(r'ANSWER:\s*')
@@ -1277,8 +1286,26 @@ def detect_user_language(text, stt_language=None):
     return "en"
 
 def detect_tts_language(text):
-    """Which Cartesia voice language a sentence should be spoken in."""
-    return "hi" if RE_DEVANAGARI.search(text) else "en"
+    """Which Cartesia voice language a sentence should be spoken in: by its
+    script, and Devanagari is Marathi for a Marathi speaker."""
+    return languages.language_of_text(text, home_language())
+
+
+def home_language():
+    """The active student's home language (languages.py); "hi" by default."""
+    return languages.code_of(profiles.active_profile())
+
+
+def reply_language_for(text, stt_language, user_language):
+    """user_language ("en"/"hi"/"hinglish", which every canned line is keyed
+    by), or the home language when they spoke it -- for the reply only."""
+    home = home_language()
+    if home == "hi" or _language_preference[0]:
+        return user_language
+    heard = (stt_language or "").strip().lower()
+    if heard in languages.whisper_names(home) or (home != "mr" and languages.script_re(home).search(text or "")):
+        return home
+    return user_language
 
 
 
@@ -1308,6 +1335,73 @@ def remember_about_them(text, chat_history):
                  if m.get("role") == "assistant"), "")
     last = RE_ANSWER_PREFIX.sub("", re.sub(r"EMOTION:.*\n?", "", last)).strip()
     friend_memory.learn_later(profile, text, last[:300], memory_completion)
+
+
+def live_language():
+    """"hi" or "en" for a line she starts herself: whatever she spoke last."""
+    return "hi" if re.search(r"[\u0900-\u097F]", (state.last_spoken_text or "")[-80:]) else "en"
+
+
+def watch_live(ui):
+    """The live call: while the camera is on, look every few seconds, and leave
+    a remark for ai_loop when watching.decide says a friend would speak.
+
+    Only while she is listening. A look taken during her own answer would have
+    her commenting on a face that was reacting to her."""
+    memory, last_frame, looked_at, wait = {}, None, 0.0, 0.0
+    while True:
+        time.sleep(1.0)
+        try:
+            if not camera.live():
+                if memory:
+                    memory, last_frame, wait, state.watching = {}, None, 0.0, ""
+                continue
+            now = time.time()
+            if (now - looked_at < wait or ui.current_state != "listening"
+                    or ui.current_mode == "RE-TELL" or state.pending_remark):
+                continue
+            image = camera.glance()
+            if image is None:
+                continue
+            small = image.convert("L").resize((32, 32))
+            if (last_frame is not None and now - looked_at < watching.STILL_S
+                    and ImageStat.Stat(ImageChops.difference(small, last_frame)).mean[0] < 3):
+                continue                    # nothing has moved since
+            last_frame, looked_at = small, now
+            profile = profiles.get_active_profile() or {}
+            language = live_language()
+            blob = io.BytesIO()
+            image.save(blob, "JPEG", quality=80)
+            url = "data:image/jpeg;base64," + base64.b64encode(blob.getvalue()).decode()
+            reply = openrouter_client.with_options(max_retries=0, timeout=12).chat.completions.create(
+                model=watching.CHECK_MODEL if watching.to_confirm(memory) else watching.MODEL,
+                max_tokens=600, temperature=0,
+                extra_body={"reasoning": REASONING_OFF, **LLM_PROVIDER},
+                messages=[{"role": "user", "content": [
+                    {"type": "image_url", "image_url": {"url": url}},
+                    {"type": "text", "text": watching.prompt(
+                        profile.get("name"), profile.get("class"), language, memory)}]}])
+            seen = watching.read(reply.choices[0].message.content)
+            if seen is None or not camera.live():
+                continue
+            if seen["person"] or seen["page"]:
+                camera.touch()
+            wait = watching.next_look(seen, memory)
+            if state.last_turn_at > now or ui.current_state != "listening":
+                continue                    # they have moved on while she was looking
+            memory, line, mood, studied = watching.decide(
+                seen, memory, now, language, profile.get("name") or "")
+            state.watching = watching.summary(memory, now)
+            print(f"[WATCH] {seen['mood']}{', ' + seen['topic'] if seen['topic'] else ''}"
+                  f"{', mistake' if seen['mistake'] else ''}{'' if seen['person'] else ', nobody in view'}.", flush=True)
+            if studied:
+                store.record_activity(profile.get("user_id"), "lesson", studied, detail="studied with the camera on")
+            if line:
+                state.pending_remark = (line, mood, time.time())
+        except Exception as exc:
+            wait = 30.0                     # a bad network is not worth a look every second
+            looked_at = time.time()
+            print(f"[WATCH] Could not look ({str(exc)[:120]}).", flush=True)
 
 
 def start_chat_stream(messages, attempts=3, max_tokens=None, tuning=None):
@@ -1736,6 +1830,7 @@ def ai_loop(ui, headless=False):
     session_active = False
     silence_counter = 0
     pending_question = pending_language = ""
+    opening = ""                # her greeting, until they answer it
     pending_media_kind = None   # set after asking "which song?", see below
     pending_file = None         # (path, name) offered but not yet confirmed
     look_requested = False      # she tagged [ACTION: look]; the question comes round again
@@ -1965,6 +2060,27 @@ def ai_loop(ui, headless=False):
             retell_buffer, retell_silence_from, retell_nudged = [], 0.0, False
             in_retell = ui.current_mode == "RE-TELL"
 
+        # used_since_start is left alone: if nobody answers, the standby that
+        # follows still asks for the full "Hey Liza", as on any unused device.
+        if state.just_greeted:
+            opening, state.just_greeted = state.just_greeted, ""
+            session_active = True
+            silence_counter = 0
+
+        # Something she noticed on the live camera. Dropped when it has gone
+        # stale: "you look sad" half a minute late is about another moment.
+        if (state.pending_remark and not playback_active.is_set() and audio_queue.empty()):
+            (line, mood, noticed_at), state.pending_remark = state.pending_remark, None
+            if time.time() - noticed_at < 20 and not in_retell and not sleep_event.is_set():
+                print(f"[WATCH] Says: {line}", flush=True)
+                ui_call(lambda m=mood: state.ui_instance.set_emotion(m))
+                audio_queue.put((line, emotion_delivery(mood)))
+                audio_queue.put("[END_OF_RESPONSE]")
+                opening = line              # what their next words answer
+                session_active = True
+                silence_counter = 0
+                wake_event.clear()
+
         # Sleep was tapped. The button itself stopped any speech and media that
         # were playing at the time; all that is left is to drop this loop into
         # standby, where it waits for the wake word or a Speak tap exactly as it
@@ -2039,7 +2155,8 @@ def ai_loop(ui, headless=False):
                 # is broken -- the Sleep-then-Speak complaint exactly.
                 def standby_interrupted():
                     return bool(wake_event.is_set() or kg_holds_microphone(ui)
-                                or state.pending_mode_intro or whiteboard.ask_waiting())
+                                or state.pending_mode_intro or whiteboard.ask_waiting()
+                                or state.pending_remark)
 
                 if WAKE_WORD_ENABLED:
                     print(f"[STATE] In {'Sleep' if ui.asleep else 'Standby'} Mode. "
@@ -2064,7 +2181,7 @@ def ai_loop(ui, headless=False):
                             break
                         # Ask Liza on the board: a question, and a tap, so no
                         # wake word is wanted.
-                        if whiteboard.ask_waiting():
+                        if whiteboard.ask_waiting() or state.pending_remark:
                             break
                         # THE WAKE BAR RISES ON A DEVICE NOBODY IS USING.
                         #
@@ -2118,7 +2235,7 @@ def ai_loop(ui, headless=False):
                         if state.pending_mode_intro:
                             mode_tapped = True
                             break
-                        if whiteboard.ask_waiting():
+                        if whiteboard.ask_waiting() or state.pending_remark:
                             break
                         time.sleep(0.1)
 
@@ -2644,7 +2761,8 @@ def ai_loop(ui, headless=False):
                                 cancel=lambda: (kg_holds_microphone(ui)
                                                 or sleep_event.is_set()
                                                 or bool(state.pending_mode_intro)
-                                                or whiteboard.ask_waiting()))
+                                                or whiteboard.ask_waiting()),
+                                give_way=lambda: bool(state.pending_remark))
                             if audio is None:
                                 # Raised rather than returned so that everything
                                 # below -- the RE-TELL nudge clock, the standby
@@ -2762,15 +2880,19 @@ def ai_loop(ui, headless=False):
                         # reading of it is wrong by definition. Devanagari in the
                         # text means the sounds really were Hindi, so that is the
                         # one worth forcing; otherwise fall back to English.
-                        if text and (stt_language or "").strip().lower() not in STT_ALLOWED_LANGUAGES:
+                        home = home_language()
+                        if text and (stt_language or "").strip().lower() not in (
+                                STT_ALLOWED_LANGUAGES | languages.whisper_names(home)):
                             print(f"[STT] Heard '{stt_language}', which this device does not "
                                   f"speak; reading it as English and as Hindi...", flush=True)
-                            text, stt_language = transcribe_either(wav_data, STT_SEED_PROMPT,
-                                                                   verify_prompt=True)
+                            text, stt_language = transcribe_either(
+                                wav_data, STT_SEED_PROMPT, verify_prompt=True,
+                                languages=tuple(dict.fromkeys(("en", "hi", home))))
 
                         # Hindi heard as Urdu (or any other Indic script): re-read the same audio
                         # forced to Hindi so we get Devanagari the voice can actually speak.
-                        if RE_UNREADABLE_SCRIPT.search(text):
+                        if (RE_UNREADABLE_SCRIPT.search(text)
+                                and not languages.script_re(home).search(text)):
                             print(f"[STT] Heard '{stt_language}' in an unreadable script, re-reading as Hindi...", flush=True)
                             text, stt_language = transcribe(wav_data, STT_SEED_PROMPT, language="hi",
                                                             verify_prompt=True)
@@ -2904,7 +3026,8 @@ def ai_loop(ui, headless=False):
                         # and before the RE-TELL clock below reads the same
                         # return as the student having stopped talking.
                         if (kg_holds_microphone(ui) or sleep_event.is_set()
-                                or state.pending_mode_intro or whiteboard.ask_waiting()):
+                                or state.pending_mode_intro or whiteboard.ask_waiting()
+                                or state.pending_remark):
                             continue
 
                         # --- RE-TELL: the examiner is holding the floor open ---
@@ -2936,7 +3059,9 @@ def ai_loop(ui, headless=False):
                                 continue
                         else:
                             silence_counter += 1
-                            if silence_counter >= STANDBY_AFTER_TIMEOUTS:
+                            # Never with the camera on: that is a call, and a
+                            # friend does not hang up because it went quiet.
+                            if silence_counter >= STANDBY_AFTER_TIMEOUTS and not camera.live():
                                 print(f"[STATE] No interaction for ~{STANDBY_AFTER_TIMEOUTS * IDLE_LISTEN_TIMEOUT_S}s. "
                                       f"Returning to Standby Mode...", flush=True)
                                 session_active = False
@@ -3009,6 +3134,14 @@ def ai_loop(ui, headless=False):
             silence_counter = 0
             pending_question = pending_language = ""
             retell_buffer, retell_silence_from, retell_nudged = [], 0.0, False
+            continue
+
+        # --- "Make a game about volcanoes": Liza writes one (kg_games.make_game) ---
+        # Before media playback, which would hear "play a game on..." as a song.
+        game_topic = None if is_retell_eval else game_bank.make_game_topic(text)
+        if game_topic:
+            print(f"[GAMES] Asked out loud for a game about {game_topic!r}", flush=True)
+            ui_invoke("make_game", game_topic)
             continue
 
         # --- MEDIA PLAYBACK: bypasses the LLM entirely, see start_media_playback() ---
@@ -3182,6 +3315,24 @@ def ai_loop(ui, headless=False):
                     print(f"[ACTION ERROR] {exc}", flush=True)
                     complaint = action_failure_sentence("unknown", "", ack_language)
                 reply = complaint or acks.get(ack_language, acks["en"])
+                audio_queue.put(reply)
+                audio_queue.put("[END_OF_RESPONSE]")
+                chat_history.append({"role": "user", "content": f"User: {text}"})
+                chat_history.append({"role": "assistant", "content": reply})
+                chat_history = trim_history(chat_history)
+                save_history(chat_history)
+                continue
+
+        # --- FAST PATH: the 3D Explorer (holo/) ---
+        # "visualize the heart", and while it is open "zoom in on the left
+        # ventricle", "hide the outer layer", "next", "close". A question about
+        # it ("what does this part do?") is not taken: it goes to the model,
+        # with the explorer described in ON_BOARD.
+        if not is_retell_eval and not media_kind:
+            reply_language = detect_user_language(text, stt_language)
+            reply = holo_bridge.try_command(text, reply_language)
+            if reply:
+                print(f"[FAST] 3D Explorer: {text!r} -> {reply!r}", flush=True)
                 audio_queue.put(reply)
                 audio_queue.put("[END_OF_RESPONSE]")
                 chat_history.append({"role": "user", "content": f"User: {text}"})
@@ -3495,7 +3646,7 @@ def ai_loop(ui, headless=False):
             # anything cacheable -- see the section-order note in prompts.py.
             textbook_context=textbook_block(text),
             domain_guidelines=mode_instruction,
-            language_guidelines=LANGUAGE_INSTRUCTIONS[user_language]
+            language_guidelines=LANGUAGE_INSTRUCTIONS[reply_language_for(text, stt_language, user_language)]
             + (LANGUAGE_ASKED_NOTE if language_preference() else ""),
             # Volatile, so it sits at the very bottom with the clock -- see the
             # section-order note above UNIVERSAL_SYSTEM_PROMPT.
@@ -3513,6 +3664,12 @@ def ai_loop(ui, headless=False):
         # The photo itself never goes into the history -- see camera.attach --
         # but the fact that one was shown does, so the turns after it know
         # what her answer was an answer to.
+        state.last_turn_at, state.pending_remark = time.time(), None
+        if opening:
+            # What they are answering. Only now, so that a greeting nobody
+            # answered never fills the history.
+            chat_history.append({"role": "assistant", "content": f"ANSWER: {opening}"})
+            opening = ""
         chat_history.append({"role": "user", "content":
                              "I have finished. Give me your verdict."
                              if is_retell_eval else f"User: {text}"
@@ -3911,6 +4068,13 @@ def ai_loop(ui, headless=False):
             print(f"[OFFER] A button for what they asked about: {offer['label']} "
                   f"({offer['kind']} | {offer['payload']})", flush=True)
             set_offers([offer])
+        # The 3D Explorer's "Visualize in 3D" button, when the question named
+        # something in its catalogue (holo/catalog).
+        if not (is_retell_eval or is_retell_followup):
+            try:
+                holo_bridge.after_reply(text, user_language)
+            except Exception as exc:
+                print(f"[HOLO] No explorer button ({exc}).", flush=True)
         # A verdict carries exactly one action: its report card. It is written
         # down in the progress log as well as put on the board, which is what
         # lets the next re-tell say whether the weak point has been fixed.
@@ -4028,20 +4192,28 @@ def main():
         # screen with their band already in the prompt. Scheduled through
         # root.after so it runs inside the mainloop, where the canvas is real.
         def open_first_screen():
-            profile = profiles.active_profile()
-            if profile is None:
-                print("[PROFILE] No student set up yet; opening the picker.", flush=True)
-                app_ui.show_profile_picker()
-            else:
-                profiles.touch_active()
-                print(f"[PROFILE] Active: {profile.get('name')} "
-                      f"(Class {profile.get('class')}).", flush=True)
-                app_ui.route_for_profile(profile)
+            # Sign-in first (device_login.py). A sign-in has its own children,
+            # and Liza reopens as the one used last; another family signs out. A saved phone sign-in is re-checked in the background:
+            # only the service REFUSING it asks again -- no internet must never
+            # lock a child out.
+            if not device_login.current():
+                print("[AUTH] Nobody signed in on this device; opening sign-in.", flush=True)
+                app_ui.show_signin()
+                return
+            def recheck():
+                netcheck.online(wait=True)   # so the first screen knows
+                result = device_login.check()
+                print(f"[AUTH] Saved sign-in: {result}.", flush=True)
+                if result == "invalid":
+                    root.after(0, app_ui.show_signin)
+            threading.Thread(target=recheck, daemon=True).start()
+            app_ui.open_for_account()
         root.after(600, open_first_screen)
         if WEATHER_API_KEY:
             threading.Thread(target=weather_worker, daemon=True).start()
         ai_thread = threading.Thread(target=ai_loop, args=(app_ui,), daemon=True)
         ai_thread.start()
+        threading.Thread(target=watch_live, args=(app_ui,), daemon=True).start()
         # Logged because this process has exited silently more than once with no
         # trace of why: mainloop returning and a torn-down window look identical
         # from outside, and a Tk error would otherwise vanish with the process.

@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "model_id": "apollo_lm_nasa_v1",
+ "topic_id": "moon_landing",
+ "title": "Apollo Lunar Module",
+ "title_hi": "अपोलो लूनर मॉड्यूल",
+ "subject": "space science",
+ "topic": "the Moon landings",
+ "summary": "The spacecraft that landed astronauts on the Moon between 1969 and 1972. Its bottom half stayed on the Moon; the top half flew the astronauts back up to their command module.",
+ "aliases": [
+  "lunar module",
+  "apollo lunar module",
+  "moon lander",
+  "eagle lander",
+  "moon landing",
+  "apollo 11 lander"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb",
+  "size_bytes": 716840,
+  "sha256": "379101dfcee399267addf771709107c35e826b0b9e5233272f123e4c8a585c4e",
+  "draco": true
+ },
+ "license": {
+  "id": "NASA-media-usage (no copyright)",
+  "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "attribution": "Courtesy of NASA (NASA 3D Resources). NASA does not endorse this application.",
+  "source": "NASA 3D Resources",
+  "source_url": "https://github.com/nasa/NASA-3D-Resources"
+ },
+ "reference": "https://github.com/nasa/NASA-3D-Resources",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "NASA-3D-Resources README: 'free and without copyright'"
+ },
+ "fidelity_note": "NASA's own 3D model, shown whole.",
+ "animations": [
+  "135 motion clip(s) authored by NASA"
+ ]
+}

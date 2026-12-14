@@ -1,0 +1,16 @@
+{
+ "schema": 1, "model_id": "hubble_nasa_v1", "topic_id": "hubble_telescope",
+ "title": "Hubble Space Telescope", "title_hi": "हबल अंतरिक्ष दूरबीन",
+ "subject": "space science", "topic": "telescopes",
+ "summary": "A telescope orbiting Earth since 1990, above the blurring air, taking very sharp pictures of planets, stars and galaxies.",
+ "aliases": ["hubble", "hubble telescope", "hubble space telescope", "space telescope", "हबल"],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "NASA's 3D model of Hubble. It is one solid piece, so you can turn and zoom it but not pick separate parts.",
+ "asset": {"kind": "remote", "format": "glb", "draco": true, "size_bytes": 1694988,
+  "sha256": "e5ba4de15c7d359ac8fa1ab7e286aff42dec09c0fadae3db99252587f39fa384",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Hubble%20Space%20Telescope%20(A)/Hubble%20Space%20Telescope%20(A).glb"},
+ "license": {"id": "NASA-media-usage (no copyright)", "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "attribution": "Model courtesy of NASA (NASA 3D Resources). NASA does not endorse this application.", "source": "NASA 3D Resources", "source_url": "https://github.com/nasa/NASA-3D-Resources"},
+ "reference": "NASA Hubble mission pages (science.nasa.gov/mission/hubble)",
+ "components": [],
+ "verification": {"status": "verified", "checked_on": "2026-10-15", "mesh_names_checked": "single mesh"}
+}

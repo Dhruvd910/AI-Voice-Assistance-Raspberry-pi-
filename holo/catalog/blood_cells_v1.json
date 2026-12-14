@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "model_id": "blood_cells_v1",
+ "topic_id": "blood",
+ "title": "Human Blood Cells",
+ "title_hi": "रक्त कोशिकाएँ",
+ "subject": "biology",
+ "topic": "blood",
+ "summary": "Blood is a liquid (plasma) carrying red cells, white cells and platelets.",
+ "aliases": [
+  "blood",
+  "blood cells",
+  "red blood cells",
+  "white blood cells",
+  "rbc",
+  "wbc",
+  "platelets",
+  "रक्त",
+  "खून"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Schematic model: sizes are roughly in proportion (red cell about 7.5 µm, white cell 10-15 µm, platelet 2-3 µm); shapes and colours simplified.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "blood_cells"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 10 Science Ch. 6; Class 11 Biology Ch. 18 'Body Fluids and Circulation'",
+ "components": [
+  {
+   "id": "red_blood_cell",
+   "label": "Red blood cells",
+   "label_hi": "लाल रक्त कोशिकाएँ",
+   "mesh_names": [
+    "red_blood_cell"
+   ],
+   "description": "Disc-shaped cells, dented in the middle, full of haemoglobin, which carries oxygen from the lungs to the body.",
+   "function": "Carry oxygen.",
+   "facts": [
+    "They have no nucleus.",
+    "They live about 120 days."
+   ],
+   "terms": [
+    "haemoglobin"
+   ],
+   "aliases": [
+    "rbc",
+    "red blood cell",
+    "erythrocyte"
+   ],
+   "color": "#D7263D",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "white_blood_cell",
+   "label": "White blood cells",
+   "label_hi": "श्वेत रक्त कोशिकाएँ",
+   "mesh_names": [
+    "white_blood_cell"
+   ],
+   "description": "Larger cells with a nucleus that fight germs and protect the body from infection.",
+   "function": "Fight infection.",
+   "facts": [
+    "Some swallow germs; others make antibodies."
+   ],
+   "terms": [
+    "antibody",
+    "immunity"
+   ],
+   "aliases": [
+    "wbc",
+    "white blood cell",
+    "leucocyte"
+   ],
+   "color": "#EDE7F6",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "platelets",
+   "label": "Platelets",
+   "label_hi": "प्लेटलेट्स",
+   "mesh_names": [
+    "platelets"
+   ],
+   "description": "Tiny cell fragments that clump together to plug a cut and help blood clot.",
+   "function": "Help blood clot.",
+   "facts": [],
+   "terms": [
+    "clotting"
+   ],
+   "aliases": [
+    "platelet",
+    "thrombocyte"
+   ],
+   "color": "#F4C430",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "plasma",
+   "label": "Plasma",
+   "label_hi": "",
+   "mesh_names": [
+    "plasma"
+   ],
+   "description": "The pale yellow liquid part of blood. It carries dissolved food, salts, hormones and waste.",
+   "function": "Carries dissolved substances.",
+   "facts": [
+    "About 55% of blood is plasma."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#F6E3A1",
+   "parent_id": null,
+   "major": false,
+   "outer": true
+  }
+ ],
+ "groups": {},
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "Here is a drop of blood, magnified thousands of times."
+  },
+  {
+   "component_id": "red_blood_cell",
+   "say": "Red cells carry oxygen."
+  },
+  {
+   "component_id": "white_blood_cell",
+   "say": "White cells fight germs."
+  },
+  {
+   "component_id": "platelets",
+   "say": "Platelets help blood clot."
+  },
+  {
+   "component_id": "plasma",
+   "say": "All float in plasma."
+  }
+ ],
+ "cutaway": {},
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

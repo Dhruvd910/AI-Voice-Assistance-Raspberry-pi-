@@ -62,6 +62,10 @@ class ModelRecipe:
     # Which way the model faces the camera when it opens: "-y" is the front
     # of the body; a brain is drawn from the side, face to the left.
     front: str = "-y"
+    # Keep only geometry within this many mm of one part's bounding box, for
+    # source meshes that cover both sides of the body (the eye's cornea,
+    # sclera and choroid include the other eye). (part id, margin mm) or None.
+    crop_to: tuple[str, float] | None = None
 
 
 HEART = ModelRecipe(
@@ -616,3 +620,10 @@ class HeartbeatAnimator:
         for part_id in ("right_atrium", "left_atrium", "right_ventricle", "left_ventricle"):
             engine.scale_part(part_id, 1.0)
 
+
+
+# Organ systems added for Liza's 3D Explorer live in their own file; imported
+# here, at the foot, because they build on the dataclasses above.
+from biology.anatomy_systems import SYSTEM_RECIPES  # noqa: E402
+
+RECIPES.update(SYSTEM_RECIPES)

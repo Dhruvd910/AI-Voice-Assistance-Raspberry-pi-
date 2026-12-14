@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "model_id": "bell_x1_si_v1",
+ "topic_id": "bell_x1",
+ "title": "Bell X-1 'Glamorous Glennis'",
+ "title_hi": "बेल X-1",
+ "subject": "physics",
+ "topic": "speed of sound",
+ "summary": "The rocket plane in which Chuck Yeager first flew faster than the speed of sound, on 14 October 1947.",
+ "aliases": [
+  "bell x-1",
+  "bell x1",
+  "x-1",
+  "supersonic plane",
+  "sound barrier"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://3d-api.si.edu/content/document/3d_package:6c69a6bb-55e6-4356-8725-120ff7f8d652/p0-Part_01-100k-1024.glb",
+  "size_bytes": 2199052,
+  "sha256": "fe6928e51b2a445ec07725aa1b0784d885d76168ad1156c39300a3b108abf65e",
+  "draco": true
+ },
+ "license": {
+  "id": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Smithsonian Institution (National Air and Space Museum), Open Access, CC0. Record ld1-1643400021979-1643400022376-0.",
+  "source": "Smithsonian 3D (Open Access)",
+  "source_url": "https://3d.si.edu/"
+ },
+ "reference": "Smithsonian Open Access record ld1-1643400021979-1643400022376-0",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "Open Access record ld1-1643400021979-1643400022376-0: usage CC0"
+ },
+ "fidelity_note": "A 3D scan of the real museum object (Smithsonian). It is one piece: turn and zoom it to look closely."
+}

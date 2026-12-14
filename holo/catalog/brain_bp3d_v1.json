@@ -1,0 +1,422 @@
+{
+ "schema": 1,
+ "model_id": "brain_bp3d_v1",
+ "topic_id": "human_brain",
+ "title": "Human Brain",
+ "title_hi": "मानव मस्तिष्क",
+ "subject": "biology",
+ "topic": "human brain",
+ "aliases": [
+  "brain",
+  "brain structure",
+  "dimaag",
+  "dimag",
+  "human brain",
+  "mastishk",
+  "my brain",
+  "nervous system",
+  "parts of brain",
+  "parts of the brain",
+  "the brain",
+  "दिमाग",
+  "दिमाग़",
+  "मस्तिष्क"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/brain/runtime/brain_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA50801 (+25 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "ventricles",
+   "label": "Ventricles (fluid-filled spaces)",
+   "mesh_names": [
+    "ventricles"
+   ],
+   "description": "Four connected spaces deep in the brain, filled with cerebrospinal fluid. The fluid cushions the brain and carries away waste.",
+   "aliases": [
+    "ventricle",
+    "brain ventricles",
+    "cerebrospinal fluid",
+    "csf",
+    "lateral ventricles",
+    "third ventricle",
+    "fourth ventricle"
+   ],
+   "color": "#7fd0f0",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "frontal_lobe",
+   "label": "Frontal lobe",
+   "mesh_names": [
+    "frontal_lobe"
+   ],
+   "description": "The front of the cerebrum. It plans, decides, controls behaviour and speech, and its back strip (the motor cortex) starts voluntary movements.",
+   "aliases": [
+    "frontal lobes",
+    "front of the brain",
+    "motor cortex",
+    "precentral gyrus",
+    "prefrontal",
+    "front of the brain",
+    "forehead part"
+   ],
+   "color": "#5b8def",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "parietal_lobe",
+   "label": "Parietal lobe",
+   "mesh_names": [
+    "parietal_lobe"
+   ],
+   "description": "The top-back of the cerebrum. It receives touch, pain, heat and body position from the skin and muscles (the sensory cortex) and works out where things are.",
+   "aliases": [
+    "parietal lobes",
+    "sensory cortex",
+    "postcentral gyrus"
+   ],
+   "color": "#f2c14e",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "occipital_lobe",
+   "label": "Occipital lobe",
+   "mesh_names": [
+    "occipital_lobe"
+   ],
+   "description": "The back of the cerebrum. It receives signals from the eyes and makes sense of what we see.",
+   "aliases": [
+    "occipital lobes",
+    "visual cortex",
+    "back of the brain"
+   ],
+   "color": "#e8697d",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "temporal_lobe",
+   "label": "Temporal lobe",
+   "mesh_names": [
+    "temporal_lobe"
+   ],
+   "description": "The side of the cerebrum, near the ears. It handles hearing, understanding speech, and forming memories.",
+   "aliases": [
+    "temporal lobes",
+    "auditory cortex",
+    "side of the brain"
+   ],
+   "color": "#5fbf77",
+   "outer": true,
+   "major": true
+  },
+  {
+   "id": "insula",
+   "label": "Insula",
+   "mesh_names": [
+    "insula"
+   ],
+   "description": "A lobe hidden deep in the fold between the frontal and temporal lobes; it senses the body's inside state, such as hunger and heartbeat.",
+   "aliases": [
+    "insular cortex",
+    "insular lobe"
+   ],
+   "color": "#c08be0",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "limbic",
+   "label": "Cingulate gyrus and hippocampus (limbic)",
+   "mesh_names": [
+    "limbic"
+   ],
+   "description": "Inner parts of the cerebrum, round its middle. The hippocampus forms new memories; with the cingulate gyrus they are part of the limbic system, involved in emotion.",
+   "aliases": [
+    "hippocampus",
+    "cingulate gyrus",
+    "limbic system",
+    "limbic lobe"
+   ],
+   "color": "#f59ec4",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "inner_cerebrum",
+   "label": "Inner cerebrum (white matter, basal nuclei)",
+   "mesh_names": [
+    "inner_cerebrum"
+   ],
+   "description": "Under the folded surface: nerve fibres (white matter) joining the parts of the brain, and groups of nerve cells deep inside (the basal nuclei).",
+   "aliases": [
+    "white matter",
+    "internal capsule",
+    "basal ganglia",
+    "basal nuclei",
+    "subcortex"
+   ],
+   "color": "#d8c8e8",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "hypothalamus",
+   "label": "Hypothalamus",
+   "mesh_names": [
+    "hypothalamus"
+   ],
+   "description": "A small region at the base of the forebrain that controls body temperature, hunger, thirst and sleep, and tells the pituitary gland what to do.",
+   "aliases": [],
+   "color": "#f08a5d",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pineal",
+   "label": "Pineal gland",
+   "mesh_names": [
+    "pineal"
+   ],
+   "description": "A tiny gland in the middle of the brain that makes melatonin, the hormone that helps set the sleep-wake cycle.",
+   "aliases": [
+    "pineal body",
+    "epithalamus",
+    "habenula"
+   ],
+   "color": "#9fe0a8",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pituitary",
+   "label": "Pituitary gland",
+   "mesh_names": [
+    "pituitary"
+   ],
+   "description": "A pea-sized gland hanging below the hypothalamus. Its hormones control growth and many other glands, which is why it is called the master gland.",
+   "aliases": [
+    "pituitary",
+    "master gland",
+    "hypophysis"
+   ],
+   "color": "#ff8fb3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "midbrain",
+   "label": "Midbrain",
+   "mesh_names": [
+    "midbrain"
+   ],
+   "description": "The top of the brainstem. It relays signals for seeing and hearing and helps control eye movements and reflexes.",
+   "aliases": [
+    "mid brain",
+    "mesencephalon",
+    "colliculus",
+    "colliculi"
+   ],
+   "color": "#e6b37a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "pons",
+   "label": "Pons",
+   "mesh_names": [
+    "pons"
+   ],
+   "description": "The bulge in the brainstem below the midbrain. It links the cerebrum with the cerebellum and helps control breathing.",
+   "aliases": [],
+   "color": "#d9a066",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "medulla",
+   "label": "Medulla oblongata",
+   "mesh_names": [
+    "medulla"
+   ],
+   "description": "The lowest part of the brainstem, joining the spinal cord. It controls involuntary actions: heartbeat, breathing, blood pressure, swallowing, vomiting.",
+   "aliases": [
+    "medulla oblongata",
+    "medulla",
+    "brain stem",
+    "brainstem"
+   ],
+   "color": "#c98a5a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "cerebellum",
+   "label": "Cerebellum",
+   "mesh_names": [
+    "cerebellum"
+   ],
+   "description": "The 'little brain' at the back, under the cerebrum. It keeps balance and posture and makes movements smooth and precise.",
+   "aliases": [
+    "little brain",
+    "hindbrain cerebellum",
+    "little brain",
+    "back of the brain"
+   ],
+   "color": "#b07cd8",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "spinal_cord",
+   "label": "Spinal cord (top)",
+   "mesh_names": [
+    "spinal_cord"
+   ],
+   "description": "The bundle of nerves running down from the medulla inside the backbone, carrying messages between the brain and the body. Shown: its first few centimetres.",
+   "aliases": [
+    "spinal cord",
+    "spine cord"
+   ],
+   "color": "#e9d8a6",
+   "outer": false,
+   "major": true
+  }
+ ],
+ "groups": {
+  "cerebrum": [
+   "frontal_lobe",
+   "parietal_lobe",
+   "occipital_lobe",
+   "temporal_lobe",
+   "insula",
+   "limbic",
+   "inner_cerebrum"
+  ],
+  "lobes": [
+   "frontal_lobe",
+   "parietal_lobe",
+   "occipital_lobe",
+   "temporal_lobe"
+  ],
+  "forebrain": [
+   "frontal_lobe",
+   "parietal_lobe",
+   "occipital_lobe",
+   "temporal_lobe",
+   "insula",
+   "limbic",
+   "inner_cerebrum",
+   "hypothalamus",
+   "pineal"
+  ],
+  "hindbrain": [
+   "pons",
+   "medulla",
+   "cerebellum"
+  ],
+  "brainstem": [
+   "midbrain",
+   "pons",
+   "medulla"
+  ],
+  "glands": [
+   "pituitary",
+   "pineal",
+   "hypothalamus"
+  ]
+ },
+ "group_aliases": {
+  "cerebrum": [
+   "cerebral cortex",
+   "cortex",
+   "big brain",
+   "cerebral hemispheres",
+   "hemispheres",
+   "grey matter",
+   "gray matter"
+  ],
+  "lobes": [
+   "four lobes",
+   "the lobes",
+   "brain lobes"
+  ],
+  "forebrain": [
+   "fore brain",
+   "prosencephalon"
+  ],
+  "hindbrain": [
+   "hind brain",
+   "rhombencephalon"
+  ],
+  "brainstem": [
+   "brain stem",
+   "stem"
+  ],
+  "glands": [
+   "endocrine glands",
+   "hormone glands"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is a real human brain model. Let's visit its main parts."
+  },
+  {
+   "component_id": "frontal_lobe",
+   "say": "The frontal lobe, at the front."
+  },
+  {
+   "component_id": "parietal_lobe",
+   "say": "The parietal lobe, at the top."
+  },
+  {
+   "component_id": "occipital_lobe",
+   "say": "The occipital lobe, at the back."
+  },
+  {
+   "component_id": "temporal_lobe",
+   "say": "The temporal lobe, at the side."
+  },
+  {
+   "component_id": "cerebellum",
+   "say": "The cerebellum, at the bottom back."
+  },
+  {
+   "component_id": "medulla",
+   "say": "And the brainstem, joining the brain to the spinal cord."
+  }
+ ],
+ "cutaway": {
+  "type": "transparent_outer"
+ },
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "side"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "corpus_callosum, thalamus"
+ }
+}

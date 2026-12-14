@@ -40,3 +40,17 @@ history/*.progress.json
 books_new/**
 !books_new/README.md
 !books_new/ncert-catalogue.json
+
+# graphify knowledge graph (rebuild with: graphify update .)
+graphify-out/
+ai_pool/
+picture_cache/
+chapter_packs/
+# Book text for the website's Chapter Explorer: python chapter_pack.py export web/backend/chapters.json
+web/backend/chapters.json
+
+# Key backups: never commit
+.env.bak*
+# Generated frames and replaced animations
+Animations/cache-*/
+Animations/old-*/

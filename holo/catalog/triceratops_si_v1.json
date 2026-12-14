@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "model_id": "triceratops_si_v1",
+ "topic_id": "triceratops",
+ "title": "Triceratops Skeleton",
+ "title_hi": "ट्राइसेराटॉप्स",
+ "subject": "life science",
+ "topic": "dinosaurs",
+ "summary": "A plant-eating dinosaur with three horns and a bony frill, living about 68–66 million years ago. This is a real fossil skeleton scanned by the Smithsonian.",
+ "aliases": [
+  "triceratops",
+  "dinosaur",
+  "dinosaurs",
+  "dinosaur skeleton",
+  "डायनासोर"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://3d-api.si.edu/content/document/3d_package:d8c623be-4ebc-11ea-b77f-2e728ce88125/Triceratops_20M-150k-1024-low.glb",
+  "size_bytes": 1340920,
+  "sha256": "504bae8233f46f09de2abda5a5560401a8f35ba3858b91e1ac4d56d269ed89f9",
+  "draco": true
+ },
+ "license": {
+  "id": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Smithsonian Institution (NMNH Paleobiology), Open Access, CC0. Record ld1-1643414619536-1643414647881-1.",
+  "source": "Smithsonian 3D (Open Access)",
+  "source_url": "https://3d.si.edu/"
+ },
+ "reference": "Smithsonian Open Access record ld1-1643414619536-1643414647881-1",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "Open Access record ld1-1643414619536-1643414647881-1: usage CC0"
+ },
+ "fidelity_note": "A 3D scan of the real museum object (Smithsonian). It is one piece: turn and zoom it to look closely.",
+ "view": {
+  "up": "x",
+  "from": "front"
+ }
+}

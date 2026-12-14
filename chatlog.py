@@ -13,6 +13,7 @@ filters on that id, so there is no path from here to anybody else's.
 
 import re
 
+import safety
 import store
 
 # A pause this long starts a new conversation. Long enough that thinking about
@@ -56,11 +57,13 @@ def conversations(user_id):
         if current is None or (at - last_at).total_seconds() > NEW_CHAT_AFTER_S:
             current = {"start": at, "turns": []}
             chats.append(current)
-        current["turns"].append({"role": row["role"], "text": text, "at": at})
+        current["turns"].append({"role": row["role"], "text": text, "at": at,
+                                 "flags": safety.flags(text) if row["role"] == "user" else []})
         current["end"] = last_at = at
     for chat in chats:
         first_question = next((t["text"] for t in chat["turns"]
                                if t["role"] == "user"), chat["turns"][0]["text"])
         chat["title"] = " ".join(first_question.split())
+        chat["flags"] = sorted({f for t in chat["turns"] for f in t["flags"]})
     chats.reverse()
     return chats

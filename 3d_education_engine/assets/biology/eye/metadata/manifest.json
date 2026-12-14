@@ -1,0 +1,276 @@
+{
+  "id": "biology.anatomy.eye",
+  "name": "Human Eye",
+  "domain": "biology",
+  "subject": "anatomy",
+  "kind": "asset",
+  "asset": {
+    "file": "runtime/eye.glb",
+    "format": "glb",
+    "units": "mm",
+    "lods": {
+      "high": "runtime/eye.glb",
+      "low": "runtime/eye_low.glb"
+    },
+    "origin_offset_mm": [
+      -30.458,
+      -151.665,
+      1518.075
+    ],
+    "cells": {
+      "high": 96331,
+      "low": 29989
+    },
+    "thumbnail": "metadata/thumbnail.png"
+  },
+  "source": {
+    "provider": "BodyParts3D",
+    "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+    "source_id": "FMA12514 (+7 related FMA concepts)",
+    "creator": "The Database Center for Life Science (DBCLS)",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "download_date": "2026-10-15",
+    "modification_status": "extracted+converted+decimated"
+  },
+  "source_detail": {
+    "database_license_page": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+    "concepts": {
+      "FMA12514": "right eyeball",
+      "FMA58236": "right iris",
+      "FMA58239": "right cornea",
+      "FMA58242": "right lens",
+      "FMA58271": "right sclera",
+      "FMA58299": "right choroid",
+      "FMA58828": "right vitreous body",
+      "FMA58839": "suspensory ligament of right lens"
+    },
+    "processing": [
+      "element meshes merged per part (first claim wins; see biology/anatomy.py)",
+      "triangulated, cleaned, normals computed",
+      "centred on the origin (origin_offset_mm recovers source coordinates)",
+      "low LOD: decimate_pro keeping 31% of triangles"
+    ]
+  },
+  "educational": {
+    "grades": [
+      "8",
+      "9",
+      "10"
+    ],
+    "topics": [
+      "human eye",
+      "vision",
+      "light"
+    ],
+    "scale_level": "organ",
+    "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention."
+  },
+  "aliases": [
+    "aankh",
+    "eye",
+    "eyeball",
+    "how do we see",
+    "human eye",
+    "parts of the eye",
+    "structure of the eye",
+    "the eye",
+    "आँख",
+    "नेत्र"
+  ],
+  "parts": {
+    "cornea": {
+      "name": "Cornea",
+      "description": "The clear dome at the front of the eye. It bends (refracts) light more than any other part.",
+      "color": "#bfe6ff",
+      "aliases": [
+        "कॉर्निया",
+        "स्वच्छमंडल"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58239"
+      ],
+      "source_elements": [
+        "FJ1340"
+      ]
+    },
+    "iris": {
+      "name": "Iris",
+      "description": "The coloured ring. Its muscles make the hole in the middle (the pupil) smaller in bright light and bigger in dim light.",
+      "color": "#6b4a2b",
+      "aliases": [
+        "pupil",
+        "परितारिका",
+        "आइरिस"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58236"
+      ],
+      "source_elements": [
+        "FJ1348"
+      ]
+    },
+    "lens": {
+      "name": "Lens",
+      "description": "A clear, flexible lens behind the iris. It changes shape to focus near or far objects onto the retina.",
+      "color": "#f2e6a6",
+      "aliases": [
+        "eye lens",
+        "लेंस",
+        "नेत्र लेंस"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58242"
+      ],
+      "source_elements": [
+        "FJ1356"
+      ]
+    },
+    "suspensory_ligament": {
+      "name": "Suspensory ligaments",
+      "description": "Fine fibres that hold the lens in place and pull on it to change its shape.",
+      "color": "#e0c896",
+      "aliases": [
+        "ciliary zonule",
+        "zonules"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58839"
+      ],
+      "source_elements": [
+        "FJ1371"
+      ]
+    },
+    "vitreous_body": {
+      "name": "Vitreous humour",
+      "description": "The clear jelly filling the eyeball, keeping its round shape.",
+      "color": "#d9f0f0",
+      "aliases": [
+        "vitreous humor",
+        "vitreous",
+        "काचाभ द्रव"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58828"
+      ],
+      "source_elements": [
+        "FJ1382"
+      ]
+    },
+    "choroid": {
+      "name": "Choroid",
+      "description": "A dark layer full of blood vessels that feeds the eye. Behind it the retina (not modelled here) turns light into nerve signals.",
+      "color": "#7a3040",
+      "aliases": [
+        "रक्तक पटल"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58299"
+      ],
+      "source_elements": [
+        "FJ1336",
+        "FJ1337"
+      ]
+    },
+    "sclera": {
+      "name": "Sclera",
+      "description": "The tough white outer coat that protects the eyeball.",
+      "color": "#f4f1ea",
+      "aliases": [
+        "white of the eye",
+        "श्वेतपटल"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA58271"
+      ],
+      "source_elements": [
+        "FJ1368"
+      ]
+    },
+    "retina": {
+      "name": "Retina",
+      "reason": "BodyParts3D does not model the retina separately. It lines the back of the eye and its rods and cones turn light into signals for the brain.",
+      "available": false
+    },
+    "optic_nerve": {
+      "name": "Optic nerve",
+      "reason": "Not included in this model.",
+      "available": false
+    }
+  },
+  "groups": {
+    "outer_layer": [
+      "sclera",
+      "cornea"
+    ],
+    "focusing_parts": [
+      "cornea",
+      "lens"
+    ]
+  },
+  "group_aliases": {},
+  "relationships": {
+    "parent": "biology.anatomy.human_body"
+  },
+  "capabilities": [
+    "rotate",
+    "zoom",
+    "hide",
+    "show",
+    "highlight",
+    "transparent",
+    "clip",
+    "explode",
+    "focus",
+    "label",
+    "measure",
+    "animate"
+  ],
+  "animations": [],
+  "view": {
+    "azimuth": 0.0,
+    "elevation": 0.0,
+    "up": "z",
+    "front": "-y"
+  },
+  "notes": [
+    "Right eye from BodyParts3D. The retina and optic nerve are not modelled separately."
+  ],
+  "default_labels": [
+    "cornea",
+    "iris",
+    "lens",
+    "sclera",
+    "vitreous_body"
+  ],
+  "generated_on": "2026-10-15",
+  "files": {
+    "metadata/thumbnail.png": "196204fdaf49d574e62912d0fa3bb5880817e86114034f5189ff420a529ffd3c",
+    "original/bodyparts3d/FJ1336.obj": "518f78b01de0273ea1cdd6152f2215f9432f2ce00ac2164cea8aa3a420cd897c",
+    "original/bodyparts3d/FJ1337.obj": "db3077437828f311b6afa07dc9dc7a27ab0e005ddce62570420c61af31643f22",
+    "original/bodyparts3d/FJ1340.obj": "20cc1b1156cd9fdebd96d8a7710ff3d6d6fc9fef79b7173ef41491e2b6e650a3",
+    "original/bodyparts3d/FJ1348.obj": "1120c896903582ef7349b5be68a03bfb215def235851a82b1f1f44cfe212ad9e",
+    "original/bodyparts3d/FJ1356.obj": "767e9107cf299b87729c9eb921a2ede22d3bfd03ae7027b6fb88631c1a0ec150",
+    "original/bodyparts3d/FJ1368.obj": "6fce2e1842730573a8d1360a88a9512b2ee5fe0ebe55e669cd265601da663b49",
+    "original/bodyparts3d/FJ1371.obj": "8dc5ab248fc952170f9057aaf4bbd2339d9ee4c30b40b32ce793e54b22706738",
+    "original/bodyparts3d/FJ1382.obj": "de22335a9c3ad8036e0651eb09aa975e15151bb5ac6e3d142cf8260204fa633f",
+    "processed/choroid.vtp": "261fa63c5a04faa932b1fe6daae54ed1c9d48978e6fcbe0404f95af129b14b5b",
+    "processed/cornea.vtp": "febaaadbcbd117fba72ec167a1ee3dfcc37e67d436ccf224cd20c3e90ac6b44b",
+    "processed/iris.vtp": "7a1d24ddbfb4048d7b0ff68445340c8f583999be0429bb110fa5f6d5082c2e52",
+    "processed/lens.vtp": "4f77448d5545ca0e6c3441ec871107a1272f9bb9809fab00d9312bcd65d35f7a",
+    "processed/sclera.vtp": "683a9cb4886165b3a8801657b0d781f8bc6650d1e97f6cc80fb8142c2acbdbc2",
+    "processed/suspensory_ligament.vtp": "6260fdc42b18b7adef9968f97ac407182e25fb7a28d002fc8f784d4e1c983db2",
+    "processed/vitreous_body.vtp": "de076cc8a6804d74300532630db184077896025f2cdd75dcd1d9bcf0fb991281",
+    "runtime/eye.glb": "9ffaf5ad4b3ebc079228788192b9a82874506c62aafed80436650f38f195d769",
+    "runtime/eye_low.glb": "cd309a5e27463125f517723b859801bb086c555ca633926e429de74e74b54e89"
+  }
+}

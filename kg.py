@@ -22,7 +22,7 @@ import kg_content
 import profiles
 import state
 from media import stop_media_playback
-from config import KG_ASK_START_S, KG_DOUBT_MEMORY, KG_MIN_LOGPROB, LLM_PROVIDER
+from config import KG_ASK_START_S, KG_DOUBT_MEMORY, KG_MIN_LOGPROB, LLM_PROVIDER, REASONING_OFF
 from state import (_kg_listen_lock, _kg_listen_next, _kg_listen_valid_from,
                    kg_ask_cancel,
                    audio_queue, kg_active, kg_listen_requests, kg_listen_results,
@@ -273,7 +273,7 @@ def kg_answer_doubt(question, language="en"):
                       + list(_kg_doubt_history)
                       + [{"role": "user", "content": f"{who} asks: {question}"}]),
             max_tokens=180, temperature=0.5,
-            extra_body={"reasoning": {"enabled": False}, **LLM_PROVIDER})
+            extra_body={"reasoning": REASONING_OFF, **LLM_PROVIDER})
         answer = (done.choices[0].message.content or "").strip()
     except Exception as exc:
         print(f"[KG] Could not answer the doubt ({exc}).", flush=True)
@@ -293,7 +293,7 @@ def kg_answer_doubt(question, language="en"):
                           {"role": "user", "content":
                            f"{who} asks: {question}\n\nAnswer in English only."}],
                 max_tokens=180, temperature=0.5,
-                extra_body={"reasoning": {"enabled": False}, **LLM_PROVIDER})
+                extra_body={"reasoning": REASONING_OFF, **LLM_PROVIDER})
             answer = (done.choices[0].message.content or "").strip()
         except Exception as exc:
             print(f"[KG] The retry failed too ({exc}).", flush=True)

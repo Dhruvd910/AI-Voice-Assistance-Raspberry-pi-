@@ -1001,9 +1001,10 @@ def _call(tokens, index):
     return (f"{call}**{power}" if power is not None else call), index
 
 
-def _handwritten(text):
+def _handwritten(text, with_y=False):
     """(Python for one side of a formula, the letters in it other than x and
-    the constants, in the order they are written)."""
+    the constants, in the order they are written). `with_y` lets y in too,
+    as a second axis rather than a letter, for a relation like x = y²."""
     tokens = _formula_tokens(_tidy_formula(text))
     if not tokens:
         raise _BadExpression("nothing to plot")
@@ -1018,11 +1019,11 @@ def _handwritten(text):
         # y = sin θ is the same curve as y = sin x, drawn along the same axis.
         tokens = [("name", "x") if token == ("name", "θ") else token for token in tokens]
         names = ["x" if n == "θ" else n for n in names]
-    if "y" in names:
+    if "y" in names and not with_y:
         raise _BadExpression("y on both sides is a curve, not a function of x")
     letters = []
     for name in names:
-        if name != "x" and name not in _CONSTANTS and name not in letters:
+        if name not in ("x", "y") and name not in _CONSTANTS and name not in letters:
             letters.append(name)
     return _python(tokens), letters
 
@@ -1049,7 +1050,9 @@ def _curve_sides(part):
 def formula_label(text):
     """A formula the way it looks on paper: "y = x^2 - 3" as y = x² − 3."""
     text = re.sub(r"\s+", " ", (text or "").strip().replace("**", "^"))
-    text = re.sub(r"\^\(?(-?\d+)\)?", lambda m: m.group(1).translate(_TO_SUPERSCRIPT), text)
+    # Whole powers only: there is no superscript point, and x³.5 reads as x³ times 5.
+    text = re.sub(r"\^\(?(-?\d+)\)?(?![\d.])",
+                  lambda m: m.group(1).translate(_TO_SUPERSCRIPT), text)
     text = re.sub(r"(\d)\s*\*\s*(?=[A-Za-z(])", r"\1", text)
     text = text.replace("*", "·").replace("sqrt", "√").replace("pi", "π")
     text = re.sub(r"(?<=\S)-|-(?=\S)", "−", text)
@@ -1100,15 +1103,18 @@ def _knob_range(value, is_exponent):
     return value - span, value + span, 0.1
 
 
-def _find_knobs(tree, parameters):
+def _find_knobs(trees, parameters):
     """The sliders, in reading order. Named parameters win over bare numbers.
 
     A model that writes "y = a*x^2 + b; a=1; b=0" has said which numbers are
     the interesting ones, so those are the sliders. A model that just writes
     "y = x^2" has not, so EVERY number in it becomes one -- which for that
     expression is the exponent, and dragging it is exactly the thing that was
-    asked for.
+    asked for. With several curves the numbers are taken curve by curve, and
+    each knob remembers whose it is so it can wear that curve's colour.
     """
+    if isinstance(trees, ast.AST):
+        trees = [trees]
     knobs = []
     if parameters:
         for name, value in parameters.items():
@@ -1116,22 +1122,30 @@ def _find_knobs(tree, parameters):
             knobs.append({"key": name, "label": name, "value": value,
                           "low": low, "high": high, "step": step})
         return knobs[:3]
-    exponents = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
-            exponents.add(id(node.right))
-    # In the order they are WRITTEN, not the order ast.walk reaches them. That
-    # walk is breadth-first, so "2x^2 + 3" handed back the 3 before either 2 and
-    # the sliders came out in an order that matched nothing on the screen.
-    numbers = sorted((n for n in ast.walk(tree) if isinstance(n, ast.Constant)),
-                     key=lambda n: (n.lineno, n.col_offset))
-    for index, node in enumerate(numbers[:3]):
-        is_exponent = id(node) in exponents
+    found = []
+    for owner, tree in enumerate(trees):
+        exponents = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+                exponents.add(id(node.right))
+        # In the order they are WRITTEN, not the order ast.walk reaches them.
+        # That walk is breadth-first, so "2x^2 + 3" handed back the 3 before
+        # either 2 and the sliders came out in an order that matched nothing
+        # on the screen.
+        numbers = sorted((n for n in ast.walk(tree) if isinstance(n, ast.Constant)),
+                         key=lambda n: (n.lineno, n.col_offset))
+        if _has_y(tree):
+            # x² + y² = 25: the 25 is the circle's size and the thing to
+            # drag; the squares are what make it a circle at all.
+            numbers.sort(key=lambda n: id(n) in exponents)
+        found += [(owner, n, id(n) in exponents) for n in numbers]
+    for index, (owner, node, is_exponent) in enumerate(found[:MAX_KNOBS]):
         node.knob_index = index
         value = float(node.value)
         low, high, step = _knob_range(value, is_exponent)
         knobs.append({"key": index, "label": "power" if is_exponent else "number",
-                      "value": value, "low": low, "high": high, "step": step})
+                      "value": value, "low": low, "high": high, "step": step,
+                      "curve": owner})
     # Two sliders both reading "number" is worse than no label at all, so they
     # are numbered -- but only within their own kind, and only when there is
     # more than one of that kind. One power slider stays "power".
@@ -1141,6 +1155,11 @@ def _find_knobs(tree, parameters):
             for position, knob in enumerate(same, 1):
                 knob["label"] = f"{role} {position}"
     return knobs
+
+
+def _has_y(tree):
+    """True for a relation like x = y² -- y is an axis in it, not the answer."""
+    return any(isinstance(n, ast.Name) and n.id == "y" for n in ast.walk(tree))
 
 
 # One colour per curve, red first and then blue as on the board in the
@@ -1159,9 +1178,39 @@ RE_SETTING = re.compile(r'^\s*([A-Za-zα-ω])\s*=\s*(-?\d+(?:\.\d+)?)\s*$')
 RE_HAS_X = re.compile(r'(?<![A-Za-z_])x(?![A-Za-z_(])')
 
 
+def _relation_in(part):
+    """[(what to call it, Python, its letters)] for an equation in x AND y
+    that is not "y = something in x": x = y², x + y² = 5, x² + y² = 25,
+    2y = x + 3. The Python is left minus right, and the curve is wherever
+    that is zero -- traced, not sampled, since none of these is a function
+    of x (a sideways parabola has two y's for each x, a circle has two and
+    then none). [] when the part is not one of those."""
+    left, equals, right = part.partition("=")
+    if not equals or "=" in right:
+        return []
+    try:
+        left_py, left_letters = _handwritten(left, with_y=True)
+        right_py, right_letters = _handwritten(right, with_y=True)
+    except _BadExpression:
+        return []
+    names = {n.id for side in (left_py, right_py)
+             for n in ast.walk(ast.parse(side, mode="eval")) if isinstance(n, ast.Name)}
+    if "y" not in names:
+        return []
+    if RE_NAMES_A_CURVE.match(left) and "y" not in {
+            n.id for n in ast.walk(ast.parse(right_py, mode="eval"))
+            if isinstance(n, ast.Name)}:
+        return []
+    letters = left_letters + [n for n in right_letters if n not in left_letters]
+    return [(part.strip(), f"({left_py}) - ({right_py})", letters)]
+
+
 def _curves_in(part):
     """[(what to call it, Python, its letters)] for one part of a graph's
     payload -- [] when the part is not a formula: a title, a bar's "Mon=3"."""
+    relation = _relation_in(part)
+    if relation:
+        return relation
     try:
         sides = _curve_sides(part)
         found = [(side.strip(),) + _handwritten(side) for side in sides]
@@ -1207,16 +1256,16 @@ def plot_spec(kind, payload):
         for source, python, letters in found:
             try:
                 tree = ast.parse(python, mode="eval")
-                _check(tree, set(letters) | {"x"})
+                _check(tree, set(letters) | {"x", "y"})
             except (SyntaxError, ValueError, _BadExpression) as exc:
                 print(f"[VISUAL] Not plotting {python!r}: {exc}", flush=True)
                 continue
             if len(curves) < MAX_CURVES:
                 curves.append({"source": source, "tree": tree, "python": python,
-                               "letters": letters})
+                               "letters": letters, "relation": _has_y(tree)})
     # A level ("y = 7") means something beside a curve that crosses it, and
     # nothing on its own.
-    if not any(RE_HAS_X.search(c["python"]) for c in curves):
+    if not any(RE_HAS_X.search(c["python"]) or c["relation"] for c in curves):
         return None
     letters = []
     for curve in curves:
@@ -1241,11 +1290,38 @@ def plot_spec(kind, payload):
                         node.id = repr(value)
         curves = [dict(c, tree=ast.parse(ast.unparse(c["tree"]), mode="eval"))
                   for c in curves]
-    if not letters and len(curves) == 1:
-        knobs = _find_knobs(curves[0]["tree"], {})
-    ticks = None
+    if not letters:
+        # No letters to drag, so the numbers are what there is to play with --
+        # on every curve, not only when there is one: "y = x² − 3; y = 2x + 1"
+        # used to come up with nothing to move at all.
+        knobs = _find_knobs([c["tree"] for c in curves], {})
+    if not knobs and len(curves) == 1 and not curves[0]["relation"]:
+        # y = sin x, √x, log x: nothing in it to drag, and a graph with no
+        # slider under it is a picture. So it comes up as y = a·sin x + b,
+        # at a = 1 and b = 0 -- the curve that was asked for -- with the
+        # stretch and the lift on sliders, and the letters written into the
+        # formula so it says what they do.
+        only = curves[0]
+        side = only["source"].partition("=")[2].strip() or only["source"]
+        simple = re.fullmatch(r"[\w√]+\s*(?:\(.*\))?|[\w√]+\s+\w+", side)
+        only["source"] = f"y = a*{side} + b" if simple else f"y = a*({side}) + b"
+        only["tree"] = ast.parse(f"a*({only['python']}) + b", mode="eval")
+        only["letters"] = ["a", "b"]
+        knobs = [{"key": "a", "label": "a", "value": 1.0, "low": -5.0, "high": 5.0,
+                  "step": 0.1},
+                 {"key": "b", "label": "b", "value": 0.0, "low": -5.0, "high": 5.0,
+                  "step": 0.1}]
+    ticks, closed = None, None
+    if not window and any(c["relation"] for c in curves):
+        closed = _closed_extent(curves, knobs)
     if window and window[0] < window[1]:
         low, high = window
+    elif closed:
+        # A circle or an ellipse: all of it, with room round it, and wide
+        # enough that the y axis can be drawn to the same scale (see y_window).
+        (bx0, bx1, by0, by1) = closed
+        middle, half = (bx0 + bx1) / 2, max(bx1 - bx0, (by1 - by0) / 0.55) * 0.65
+        low, high = middle - half, middle + half
     elif any(RE_TRIG_CALL.search(c["python"]) for c in curves):
         # One whole turn either way: a sine wave reads as a sine wave.
         low, high, ticks = -2 * math.pi, 2 * math.pi, PI_TICKS
@@ -1259,15 +1335,23 @@ def plot_spec(kind, payload):
                         "tree": c["tree"], "colour": colours[i % len(colours)]}
                        for i, c in enumerate(curves)],
             "knobs": knobs, "x_low": low, "x_high": high, "x_ticks": ticks}
+    for curve, built in zip(spec["curves"], curves):
+        curve["relation"] = built["relation"]
+    if any(c["relation"] for c in curves):
+        spec["y_search"] = (-RELATION_REACH, RELATION_REACH)
+        if closed:
+            reach = max(abs(closed[2]), abs(closed[3])) * 1.5 + 1
+            spec["y_search"] = (-reach, reach)
+            spec["closed"] = True
     if len(curves) > 1:
         # A letter's slider in the colour of the curve it moves: the A and B
         # of "A sin x + B" are blue when that curve is.
         for knob in knobs:
-            owner = next((i for i, c in enumerate(curves) if knob["key"] in c["letters"]),
-                         None)
+            owner = next((i for i, c in enumerate(curves) if knob["key"] in c["letters"]
+                          or knob.get("curve") == i), None)
             if owner is not None:
                 knob["colour"] = spec["curves"][owner]["colour"]
-    if not window and ticks is None and _right_of_zero_only(spec):
+    if not window and ticks is None and not closed and _right_of_zero_only(spec):
         # log x and √x have nothing left of the y axis: half a graph of nothing.
         spec["x_low"], spec["x_high"] = -1.0, 9.0
     return spec
@@ -1288,19 +1372,188 @@ def _right_of_zero_only(spec):
     return seen
 
 
+# How far up and down a relation is looked for when nothing else says: x = y²
+# on x from -1 to 9 only reaches y = ±3, and a line like x + y = 5 is cut
+# off here rather than running the y axis out to a hundred.
+RELATION_REACH = 12.0
+# The grid a relation is traced on. Fine enough that a circle is round on the
+# big screen, coarse enough to redraw under a dragged slider: about 6,000
+# points, 30 ms on the Pi 5.
+TRACE_COLUMNS, TRACE_ROWS = 96, 64
+
+
+def _knob_values(spec, values):
+    knobs = {}
+    for index, knob in enumerate(spec["knobs"]):
+        knobs[knob["key"]] = knob["value"] if values is None else values[index]
+    return knobs
+
+
+def _closed_extent(curves, knobs):
+    """(x0, x1, y0, y1) round every relation when each one closes up inside
+    a generous box -- a circle, an ellipse -- else None, and the ordinary
+    window (−5 to 5) is the one to use."""
+    values = {k["key"]: k["value"] for k in knobs}
+    reach = 4 * RELATION_REACH
+    box = None
+    for curve in curves:
+        if not curve["relation"]:
+            continue
+        runs = _trace(curve["tree"], values, (-reach, reach, -reach, reach))
+        points = [p for run in runs for p in run]
+        if not points:
+            return None
+        xs, ys = [p[0] for p in points], [p[1] for p in points]
+        edge = reach * 0.97
+        if max(map(abs, xs + ys)) >= edge:
+            return None
+        found = (min(xs), max(xs), min(ys), max(ys))
+        box = found if box is None else (min(box[0], found[0]), max(box[1], found[1]),
+                                         min(box[2], found[2]), max(box[3], found[3]))
+    return box
+
+
+def refit(spec, values):
+    """After a slider is let go: a circle or ellipse whose size was dragged
+    gets a window round its new size. True when the window changed."""
+    if not spec.get("closed"):
+        return False
+    knobs = [dict(k, value=v) for k, v in zip(spec["knobs"], values)]
+    curves = [{"tree": c["tree"], "relation": c.get("relation")} for c in spec["curves"]]
+    found = _closed_extent(curves, knobs)
+    if not found:
+        return False
+    bx0, bx1, by0, by1 = found
+    inside = (spec["x_low"] < bx0 and bx1 < spec["x_high"]
+              and spec["y_search"][0] < by0 and by1 < spec["y_search"][1])
+    big = max(bx1 - bx0, by1 - by0)
+    if inside and big > (spec["x_high"] - spec["x_low"]) * 0.3:
+        return False
+    middle, half = (bx0 + bx1) / 2, max(bx1 - bx0, (by1 - by0) / 0.55) * 0.65
+    spec["x_low"], spec["x_high"] = middle - half, middle + half
+    reach = max(abs(by0), abs(by1)) * 1.5 + 1
+    spec["y_search"] = (-reach, reach)
+    return True
+
+
+def trace(spec, values, curve, box, fine=1.0):
+    """The runs of (x, y) where one relation holds, inside box = (x0, x1, y0,
+    y1): what a relation is drawn from, in place of sample()'s one y per x.
+    Kept for the last few slider positions, since every view asks in turn.
+    `fine` scales the grid: the small board's copy needs half of it."""
+    knobs = _knob_values(spec, values)
+    key = (curve, tuple(sorted(knobs.items(), key=str)), tuple(box), fine)
+    cache = spec.setdefault("_traced", {})
+    if key not in cache:
+        if len(cache) > 12:
+            cache.clear()
+        cache[key] = _trace(spec["curves"][curve]["tree"], knobs, box, fine)
+    return cache[key]
+
+
+def _trace(tree, knobs, box, fine=1.0):
+    """Marching squares: the value of left − right over a grid, and a line
+    through every cell where it changes sign, joined up into runs."""
+    x0, x1, y0, y1 = box
+    cols, rows = max(8, int(TRACE_COLUMNS * fine)), max(6, int(TRACE_ROWS * fine))
+    dx, dy = (x1 - x0) / cols, (y1 - y0) / rows
+    values = dict(knobs)
+
+    def at(x, y):
+        values["y"] = y
+        v = _evaluate(tree, x, values)
+        if v is None or v != v or v in (float("inf"), float("-inf")):
+            return None
+        return float(v)
+
+    grid = [[at(x0 + i * dx, y0 + j * dy) for i in range(cols + 1)]
+            for j in range(rows + 1)]
+
+    def crossing(i, j, di, dj):
+        """Where the zero is on the edge from (i, j) to (i+di, j+dj), or None."""
+        a, b = grid[j][i], grid[j + dj][i + di]
+        if a is None or b is None or (a > 0) == (b > 0):
+            return None
+        t = a / (a - b) if a != b else 0.5
+        x, y = x0 + (i + t * di) * dx, y0 + (j + t * dj) * dy
+        # A sign change across a pole (1/x = y has one at x = 0) is not the
+        # curve: the value half way is huge there, not near zero.
+        middle = at(x, y)
+        if middle is None or abs(middle) > max(abs(a), abs(b)):
+            return None
+        return (x, y)
+
+    links = {}
+
+    def join(p, q):
+        links.setdefault(p, []).append(q)
+        links.setdefault(q, []).append(p)
+
+    points = {}
+    for j in range(rows):
+        for i in range(cols):
+            # Each edge named by its lower-left corner and direction, so the
+            # cell on either side of it finds the same point.
+            edges = [((i, j, "h"), (i, j, 1, 0)), ((i + 1, j, "v"), (i + 1, j, 0, 1)),
+                     ((i, j + 1, "h"), (i, j + 1, 1, 0)), ((i, j, "v"), (i, j, 0, 1))]
+            hits = []
+            for name, edge in edges:
+                if name not in points:
+                    points[name] = crossing(*edge)
+                if points[name] is not None:
+                    hits.append(name)
+            if len(hits) == 2:
+                join(*hits)
+            elif len(hits) == 4:
+                # A saddle: which pairs go together depends on the middle.
+                centre = at(x0 + (i + 0.5) * dx, y0 + (j + 0.5) * dy)
+                corner = grid[j][i]
+                if centre is not None and corner is not None and (centre > 0) == (corner > 0):
+                    join(hits[0], hits[1])
+                    join(hits[2], hits[3])
+                else:
+                    join(hits[0], hits[3])
+                    join(hits[1], hits[2])
+    runs, seen = [], set()
+    # Ends first, so an open curve is walked from one end to the other; what
+    # is left after that are loops.
+    starts = [n for n, near in links.items() if len(near) == 1] + list(links)
+    for start in starts:
+        if start in seen:
+            continue
+        run, here, before = [start], start, None
+        seen.add(start)
+        while True:
+            ahead = [n for n in links[here] if n != before and n not in seen]
+            if not ahead:
+                closes = [n for n in links[here] if n == start and before is not None]
+                if closes and len(run) > 2:
+                    run.append(start)
+                break
+            before, here = here, ahead[0]
+            seen.add(here)
+            run.append(here)
+        if len(run) >= 2:
+            runs.append([points[n] for n in run])
+    return runs
+
+
 def sample(spec, values=None, curve=0):
     """[(x, y) or (x, None)] across the window, for the knobs as they stand.
 
     The Nones are the holes -- 1/x at zero, sqrt of a negative -- and the screen
     lifts the pen at each of them rather than joining across.
     """
-    knobs = {}
-    for index, knob in enumerate(spec["knobs"]):
-        current = knob["value"] if values is None else values[index]
-        knobs[knob["key"]] = current
+    knobs = _knob_values(spec, values)
     curves = spec.get("curves")
-    tree = curves[curve]["tree"] if curves else spec["tree"]
     low, high = spec["x_low"], spec["x_high"]
+    if curves and curves[curve].get("relation"):
+        # Not one y per x: the traced runs, with a hole between each.
+        points = []
+        for run in trace(spec, values, curve, (low, high) + tuple(spec["y_search"])):
+            points += run + [(run[-1][0], None)]
+        return points
+    tree = curves[curve]["tree"] if curves else spec["tree"]
     step = (high - low) / (SAMPLES - 1)
     points = []
     for index in range(SAMPLES):
@@ -1382,6 +1635,14 @@ def y_window(spec, values=None, aspect=0.6):
         low, high = low - 1, high + 1
     pad = (high - low) * 0.1
     low, high = low - pad, high + pad
+    if any(c.get("relation") for c in spec.get("curves") or []):
+        # A circle drawn on a sheet whose y steps are smaller than its x
+        # steps is an egg. So a relation's y axis is to the same scale as its
+        # x axis whenever the curve fits in that -- and taller when it does not.
+        same = (spec["x_high"] - spec["x_low"]) * aspect
+        if high - low < same:
+            middle = (low + high) / 2
+            return middle - same / 2, middle + same / 2
     # Bring the x axis into view when it is nearly there anyway. A school
     # graph that does not show where zero is has lost half its meaning.
     span = high - low
@@ -1407,28 +1668,33 @@ def describe(spec, values=None):
     knobs = spec["knobs"]
     current = [k["value"] if values is None else values[index]
                for index, k in enumerate(knobs)]
-    if len(spec.get("curves") or []) > 1:
-        return " and ".join(c["source"] for c in spec["curves"]) + "".join(
-            f", {k['key']}={value:g}" for k, value in zip(knobs, current))
+    curves = spec.get("curves") or [{"source": spec["source"], "tree": spec["tree"]}]
     if not knobs or any(isinstance(k["key"], str) for k in knobs):
-        text = spec["source"]
-        for knob, value in zip(knobs, current):
-            if isinstance(knob["key"], str):
-                text += f", {knob['key']}={value:g}"
-        return text
-    tree = copy.deepcopy(spec["tree"])
-    for node in ast.walk(tree):
-        index = getattr(node, "knob_index", None)
-        if index is not None:
-            value = current[index]
-            node.value = int(value) if value == int(value) else round(value, 4)
-    try:
-        # Back to the caret. The model is told to WRITE x^2 and is about to be
-        # shown this line as the thing to change, so handing it Python's ** is
-        # asking it to translate between two spellings of the same graph.
-        return "y = " + ast.unparse(tree).replace(" ** ", "^")
-    except Exception:
-        return spec["source"]
+        return " and ".join(c["source"] for c in curves) + "".join(
+            f", {k['key']}={value:g}" for k, value in zip(knobs, current))
+    # Numbers on sliders are written back INTO the formulas they belong to.
+    lines = []
+    for curve in curves:
+        tree = copy.deepcopy(curve["tree"])
+        for node in ast.walk(tree):
+            index = getattr(node, "knob_index", None)
+            if index is not None:
+                value = current[index]
+                node.value = int(value) if value == int(value) else round(value, 4)
+        try:
+            # Back to the caret. The model is told to WRITE x^2 and is about
+            # to be shown this line as the thing to change, so handing it
+            # Python's ** is asking it to translate between two spellings of
+            # the same graph.
+            body = tree.body
+            if curve.get("relation") and isinstance(body, ast.BinOp):
+                text = ast.unparse(body.left) + " = " + ast.unparse(body.right)
+            else:
+                text = "y = " + ast.unparse(tree)
+            lines.append(text.replace(" ** ", "^").replace("**", "^"))
+        except Exception:
+            lines.append(curve["source"])
+    return " and ".join(lines)
 
 
 # ---------------------------------------------------------------------------

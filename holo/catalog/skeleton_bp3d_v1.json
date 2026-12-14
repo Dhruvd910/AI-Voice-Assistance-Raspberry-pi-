@@ -1,0 +1,751 @@
+{
+ "schema": 1,
+ "model_id": "skeleton_bp3d_v1",
+ "topic_id": "human_skeleton",
+ "title": "Human Skeleton",
+ "title_hi": "मानव कंकाल",
+ "subject": "biology",
+ "topic": "human skeleton",
+ "aliases": [
+  "asthi tantra",
+  "bones",
+  "bones of the body",
+  "full skeleton",
+  "haddiyan",
+  "human bones",
+  "human skeletal system",
+  "human skeleton",
+  "kankal",
+  "skeletal system",
+  "skeleton",
+  "the skeleton",
+  "whole skeleton",
+  "अस्थि तंत्र",
+  "कंकाल",
+  "कंकाल तंत्र",
+  "हड्डियाँ",
+  "हड्डियां"
+ ],
+ "visualization_type": "interactive_3d",
+ "fidelity_note": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+ "asset": {
+  "kind": "bundled",
+  "format": "glb",
+  "path": "biology/skeleton/runtime/skeleton_low.glb",
+  "draco": false
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "BodyParts3D",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip"
+ },
+ "reference": "BodyParts3D FMA23876 (+239 related FMA concepts); FMA (Foundational Model of Anatomy) concepts",
+ "components": [
+  {
+   "id": "cranium",
+   "label": "Skull (cranium and face)",
+   "mesh_names": [
+    "cranium"
+   ],
+   "description": "Eight cranial bones fused into a box that protects the brain, and thirteen face bones (the lower jaw is shown separately). They meet at immovable joints called sutures.",
+   "aliases": [
+    "cranium",
+    "skull bones",
+    "brain box",
+    "face bones",
+    "khopdi",
+    "खोपड़ी",
+    "skull",
+    "head",
+    "face",
+    "sir",
+    "सिर"
+   ],
+   "color": "#eee6d3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "mandible",
+   "label": "Lower jaw (mandible)",
+   "mesh_names": [
+    "mandible"
+   ],
+   "description": "The only bone of the skull that moves, at a hinge joint in front of each ear, for chewing and speaking.",
+   "aliases": [
+    "mandible",
+    "jaw",
+    "jaw bone",
+    "lower jaw bone",
+    "jabda",
+    "जबड़ा"
+   ],
+   "color": "#eee6d3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "hyoid",
+   "label": "Hyoid bone",
+   "mesh_names": [
+    "hyoid"
+   ],
+   "description": "A small U-shaped bone in the neck below the jaw. It touches no other bone; the tongue's muscles are attached to it.",
+   "aliases": [
+    "hyoid"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "cervical_vertebrae",
+   "label": "Neck vertebrae (cervical, 7)",
+   "mesh_names": [
+    "cervical_vertebrae"
+   ],
+   "description": "The seven vertebrae of the neck. The first two, the atlas and the axis, form the pivot joint that lets the head turn from side to side.",
+   "aliases": [
+    "cervical vertebrae",
+    "neck bones",
+    "neck vertebrae",
+    "atlas",
+    "atlas and axis"
+   ],
+   "color": "#e3c79c",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "thoracic_vertebrae",
+   "label": "Chest vertebrae (thoracic, 12)",
+   "mesh_names": [
+    "thoracic_vertebrae"
+   ],
+   "description": "The twelve vertebrae of the chest. Each pair of ribs is joined to one of them at the back.",
+   "aliases": [
+    "thoracic vertebrae",
+    "chest vertebrae",
+    "dorsal vertebrae"
+   ],
+   "color": "#d9b98a",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "lumbar_vertebrae",
+   "label": "Lower back vertebrae (lumbar, 5)",
+   "mesh_names": [
+    "lumbar_vertebrae"
+   ],
+   "description": "The five largest vertebrae, in the lower back. They carry the weight of the whole upper body.",
+   "aliases": [
+    "lumbar vertebrae",
+    "lower back",
+    "lower back bones"
+   ],
+   "color": "#cfab7a",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "sacrum",
+   "label": "Sacrum",
+   "mesh_names": [
+    "sacrum"
+   ],
+   "description": "Five vertebrae fused into one triangular bone at the base of the spine. It joins the two hip bones to make the pelvis.",
+   "aliases": [
+    "sacral vertebrae",
+    "sacral bone"
+   ],
+   "color": "#c49c6c",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "intervertebral_discs",
+   "label": "Discs between the vertebrae (cartilage)",
+   "mesh_names": [
+    "intervertebral_discs"
+   ],
+   "description": "Pads of cartilage between the vertebrae. They cushion the spine and let it bend, a little at each joint.",
+   "aliases": [
+    "discs",
+    "intervertebral discs",
+    "intervertebral disc",
+    "spinal discs",
+    "vertebral discs",
+    "disc",
+    "disk",
+    "disks"
+   ],
+   "color": "#9cc2dc",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "ribs",
+   "label": "Ribs (12 pairs)",
+   "mesh_names": [
+    "ribs"
+   ],
+   "description": "Twelve pairs of curved bones that protect the heart and lungs. The top seven pairs join the breastbone directly (true ribs), the next three join it through cartilage (false ribs), and the last two are free at the front (floating ribs).",
+   "aliases": [
+    "rib",
+    "true ribs",
+    "false ribs",
+    "floating ribs",
+    "pasli",
+    "पसली",
+    "पसलियाँ",
+    "ribcage",
+    "rib cage"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "sternum",
+   "label": "Breastbone (sternum)",
+   "mesh_names": [
+    "sternum"
+   ],
+   "description": "The flat bone at the front of the chest, where the ribs meet. It is made of three pieces: the manubrium, the body and the xiphoid process.",
+   "aliases": [
+    "sternum",
+    "breast bone",
+    "chest bone",
+    "manubrium",
+    "xiphoid process"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "costal_cartilages",
+   "label": "Rib cartilages (costal)",
+   "mesh_names": [
+    "costal_cartilages"
+   ],
+   "description": "Bars of cartilage joining the ribs to the breastbone. Being flexible, they let the chest rise and fall when we breathe.",
+   "aliases": [
+    "costal cartilages",
+    "costal cartilage",
+    "rib cartilage"
+   ],
+   "color": "#9cc2dc",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "clavicle",
+   "label": "Collarbone (clavicle) (right and left)",
+   "mesh_names": [
+    "clavicle"
+   ],
+   "description": "A long S-shaped bone across the top of the chest, from the breastbone to the shoulder. It holds the arm out from the body.",
+   "aliases": [
+    "clavicle",
+    "clavicles",
+    "collar bone",
+    "collarbones"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "scapula",
+   "label": "Shoulder blade (scapula) (right and left)",
+   "mesh_names": [
+    "scapula"
+   ],
+   "description": "A flat triangular bone at the back of the shoulder. Its shallow socket takes the head of the humerus at the shoulder's ball-and-socket joint.",
+   "aliases": [
+    "scapula",
+    "scapulae",
+    "shoulder blades",
+    "shoulder bone"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "humerus",
+   "label": "Upper arm bone (humerus) (right and left)",
+   "mesh_names": [
+    "humerus"
+   ],
+   "description": "The long bone of the upper arm, from the shoulder to the elbow.",
+   "aliases": [
+    "upper arm bone",
+    "arm bone",
+    "humerus bone"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "radius",
+   "label": "Radius (right and left)",
+   "mesh_names": [
+    "radius"
+   ],
+   "description": "The forearm bone on the thumb side. It rolls round the ulna to turn the palm up or down.",
+   "aliases": [
+    "radius bone"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "ulna",
+   "label": "Ulna (right and left)",
+   "mesh_names": [
+    "ulna"
+   ],
+   "description": "The forearm bone on the little-finger side. Its hooked top end makes the point of the elbow and the elbow's hinge joint.",
+   "aliases": [
+    "ulna bone",
+    "elbow bone"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "carpals",
+   "label": "Wrist bones (carpals, 8 each) (right and left)",
+   "mesh_names": [
+    "carpals"
+   ],
+   "description": "Eight small bones in two rows at the wrist, which glide over one another so the wrist can bend and turn.",
+   "aliases": [
+    "carpals",
+    "carpal bones",
+    "wrist",
+    "wrist bones",
+    "kalai",
+    "कलाई"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "metacarpals",
+   "label": "Palm bones (metacarpals, 5 each) (right and left)",
+   "mesh_names": [
+    "metacarpals"
+   ],
+   "description": "Five long bones in the palm, one leading to each finger.",
+   "aliases": [
+    "metacarpals",
+    "metacarpal bones",
+    "palm",
+    "palm bones"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "hand_phalanges",
+   "label": "Finger bones (phalanges, 14 each) (right and left)",
+   "mesh_names": [
+    "hand_phalanges"
+   ],
+   "description": "Three bones in each finger and two in the thumb, joined by hinge joints.",
+   "aliases": [
+    "finger bones",
+    "fingers",
+    "phalanges of the hand",
+    "thumb",
+    "ungliyan",
+    "उँगलियाँ",
+    "hand",
+    "hands"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "hip_bone",
+   "label": "Hip bone (pelvic girdle) (right and left)",
+   "mesh_names": [
+    "hip_bone"
+   ],
+   "description": "Each hip bone is three bones fused together (ilium, ischium and pubis). With the sacrum they make the pelvis, which holds up the organs of the abdomen. Its deep socket takes the head of the femur at the hip's ball-and-socket joint.",
+   "aliases": [
+    "hip bones",
+    "hip",
+    "hips",
+    "pelvic girdle",
+    "pelvis",
+    "pelvic bone",
+    "ilium",
+    "ischium",
+    "pubis",
+    "coxal bone",
+    "pelvis"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "femur",
+   "label": "Thigh bone (femur) (right and left)",
+   "mesh_names": [
+    "femur"
+   ],
+   "description": "The longest and strongest bone in the body, from the hip to the knee.",
+   "aliases": [
+    "thigh bone",
+    "thighbone",
+    "femur bone",
+    "jaangh ki haddi",
+    "leg bone",
+    "upper leg"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "patella",
+   "label": "Kneecap (patella) (right and left)",
+   "mesh_names": [
+    "patella"
+   ],
+   "description": "A small flat bone at the front of the knee, inside the tendon of the thigh muscle. It protects the knee joint.",
+   "aliases": [
+    "kneecap",
+    "knee cap",
+    "knee bone",
+    "patellae",
+    "knee"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "tibia",
+   "label": "Shin bone (tibia) (right and left)",
+   "mesh_names": [
+    "tibia"
+   ],
+   "description": "The larger bone of the lower leg, on the inner side. It carries the body's weight from the knee to the ankle.",
+   "aliases": [
+    "shin bone",
+    "shinbone",
+    "shin"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  },
+  {
+   "id": "fibula",
+   "label": "Fibula (right and left)",
+   "mesh_names": [
+    "fibula"
+   ],
+   "description": "The thin bone on the outer side of the lower leg. It carries little weight; muscles are attached to it, and its lower end makes the outer bump of the ankle.",
+   "aliases": [
+    "fibula bone",
+    "calf bone"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "tarsals",
+   "label": "Ankle and heel bones (tarsals, 7 each) (right and left)",
+   "mesh_names": [
+    "tarsals"
+   ],
+   "description": "Seven bones at the ankle and the back of the foot. The largest, the calcaneus, is the heel; the talus joins the foot to the leg.",
+   "aliases": [
+    "tarsals",
+    "tarsal bones",
+    "ankle",
+    "ankle bones",
+    "heel",
+    "heel bone",
+    "calcaneus",
+    "talus"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "metatarsals",
+   "label": "Foot bones (metatarsals, 5 each) (right and left)",
+   "mesh_names": [
+    "metatarsals"
+   ],
+   "description": "Five long bones in the middle of the foot, one leading to each toe. With the tarsals they make the arch of the foot.",
+   "aliases": [
+    "metatarsals",
+    "metatarsal bones",
+    "sole bones"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": false
+  },
+  {
+   "id": "foot_phalanges",
+   "label": "Toe bones (phalanges, 14 each) (right and left)",
+   "mesh_names": [
+    "foot_phalanges"
+   ],
+   "description": "Three bones in each toe and two in the big toe.",
+   "aliases": [
+    "toe bones",
+    "toes",
+    "phalanges of the foot",
+    "big toe",
+    "foot",
+    "feet"
+   ],
+   "color": "#e6dcc3",
+   "outer": false,
+   "major": true
+  }
+ ],
+ "groups": {
+  "skull": [
+   "cranium",
+   "mandible"
+  ],
+  "vertebral_column": [
+   "cervical_vertebrae",
+   "thoracic_vertebrae",
+   "lumbar_vertebrae",
+   "sacrum",
+   "intervertebral_discs"
+  ],
+  "vertebrae": [
+   "cervical_vertebrae",
+   "thoracic_vertebrae",
+   "lumbar_vertebrae"
+  ],
+  "rib_cage": [
+   "ribs",
+   "sternum",
+   "costal_cartilages",
+   "thoracic_vertebrae"
+  ],
+  "cartilage": [
+   "intervertebral_discs",
+   "costal_cartilages"
+  ],
+  "pectoral_girdle": [
+   "clavicle",
+   "scapula"
+  ],
+  "arm": [
+   "humerus",
+   "radius",
+   "ulna",
+   "carpals",
+   "metacarpals",
+   "hand_phalanges"
+  ],
+  "forearm": [
+   "radius",
+   "ulna"
+  ],
+  "hand": [
+   "carpals",
+   "metacarpals",
+   "hand_phalanges"
+  ],
+  "pelvis": [
+   "hip_bone",
+   "sacrum"
+  ],
+  "leg": [
+   "femur",
+   "patella",
+   "tibia",
+   "fibula",
+   "tarsals",
+   "metatarsals",
+   "foot_phalanges"
+  ],
+  "lower_leg": [
+   "tibia",
+   "fibula"
+  ],
+  "foot": [
+   "tarsals",
+   "metatarsals",
+   "foot_phalanges"
+  ],
+  "long_bones": [
+   "humerus",
+   "radius",
+   "ulna",
+   "femur",
+   "tibia",
+   "fibula"
+  ],
+  "axial_skeleton": [
+   "cranium",
+   "mandible",
+   "hyoid",
+   "cervical_vertebrae",
+   "thoracic_vertebrae",
+   "lumbar_vertebrae",
+   "sacrum",
+   "intervertebral_discs",
+   "ribs",
+   "sternum",
+   "costal_cartilages"
+  ],
+  "appendicular_skeleton": [
+   "clavicle",
+   "scapula",
+   "humerus",
+   "radius",
+   "ulna",
+   "carpals",
+   "metacarpals",
+   "hand_phalanges",
+   "hip_bone",
+   "femur",
+   "patella",
+   "tibia",
+   "fibula",
+   "tarsals",
+   "metatarsals",
+   "foot_phalanges"
+  ]
+ },
+ "group_aliases": {
+  "skull": [
+   "the skull",
+   "head bones",
+   "khopdi",
+   "खोपड़ी"
+  ],
+  "vertebral_column": [
+   "backbone",
+   "spine",
+   "spinal column",
+   "back bone",
+   "reedh ki haddi",
+   "रीढ़ की हड्डी",
+   "मेरुदंड"
+  ],
+  "vertebrae": [
+   "vertebra"
+  ],
+  "rib_cage": [
+   "ribcage",
+   "chest cage",
+   "thoracic cage",
+   "pinjar",
+   "पसलियों का पिंजरा"
+  ],
+  "pectoral_girdle": [
+   "shoulder girdle",
+   "shoulder",
+   "shoulders",
+   "shoulder bones"
+  ],
+  "arm": [
+   "arms",
+   "upper limb",
+   "upper limbs",
+   "arm bones",
+   "haath",
+   "हाथ",
+   "बाँह"
+  ],
+  "hand": [
+   "hands",
+   "hand bones",
+   "haath ki haddiyan"
+  ],
+  "leg": [
+   "legs",
+   "lower limb",
+   "lower limbs",
+   "leg bones",
+   "पैर",
+   "टाँग"
+  ],
+  "lower_leg": [
+   "shin and calf"
+  ],
+  "foot": [
+   "feet",
+   "foot bones",
+   "पंजा"
+  ],
+  "axial_skeleton": [
+   "axial",
+   "axial skeleton"
+  ],
+  "appendicular_skeleton": [
+   "appendicular",
+   "limbs",
+   "limb bones",
+   "girdles and limbs"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is the human skeleton, from a real body scan. Let's look at its main parts."
+  },
+  {
+   "component_id": "cranium",
+   "say": "The skull protects the brain."
+  },
+  {
+   "component_id": "thoracic_vertebrae",
+   "say": "The backbone is a column of small bones called vertebrae."
+  },
+  {
+   "component_id": "ribs",
+   "say": "The ribs make a cage around the heart and lungs."
+  },
+  {
+   "component_id": "humerus",
+   "say": "The arm: humerus in the upper arm..."
+  },
+  {
+   "component_id": "femur",
+   "say": "...and the femur, the longest bone in the body, in the thigh."
+  }
+ ],
+ "cutaway": {},
+ "explode": true,
+ "view": {
+  "up": "z",
+  "from": "three_quarter"
+ },
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "yes",
+  "dropped_parts": "coccyx, ear_ossicles"
+ }
+}

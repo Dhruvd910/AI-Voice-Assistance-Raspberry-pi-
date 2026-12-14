@@ -31,6 +31,8 @@ make.
 | `books.py` | 2,722 | the textbooks: fetching, indexing and searching them |
 | `ui.py` | 8,896 | **everything that draws** — the full-screen page and the geometry lab included |
 | `assistant.py` | 4,059 | `ai_loop` — the turn-by-turn state machine |
+| `holo/` | — | **the trial 3D Explorer**: Three.js in a Chromium window, its catalogue and download cache. Every join to Liza is in `holo/bridge.py`; see `holo/README.md` |
+| `web/` | — | **Liza as a website**, for demos away from the Pi: a FastAPI backend that imports `prompts`, `spoken`, `kg_content` and `profiles`, and a browser copy of the screens. It imports nothing else of ours, so editing those four changes the website too; see `web/README.md` |
 
 `ai_loop` is about 2,200 of `assistant.py`'s lines. It stays whole on purpose: it is
 one state machine, and cutting it into pieces would make it harder to follow,

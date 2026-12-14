@@ -1,0 +1,224 @@
+{
+ "schema": 1,
+ "model_id": "photosynthesis_v1",
+ "topic_id": "photosynthesis",
+ "title": "Photosynthesis",
+ "title_hi": "प्रकाश संश्लेषण",
+ "subject": "biology",
+ "topic": "how plants make food",
+ "summary": "Green plants use sunlight to make glucose from carbon dioxide and water, giving out oxygen: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.",
+ "aliases": [
+  "photosynthesis",
+  "how plants make food",
+  "how do plants make food",
+  "प्रकाश संश्लेषण"
+ ],
+ "visualization_type": "animated_diagram",
+ "fidelity_note": "Animated diagram: a leaf and its chloroplasts, simplified. Molecules are drawn as coloured balls.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "photosynthesis"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 7 Science Ch. 1; Class 10 Science Ch. 6 'Life Processes'",
+ "components": [
+  {
+   "id": "sunlight",
+   "label": "Sunlight",
+   "label_hi": "",
+   "mesh_names": [
+    "sunlight"
+   ],
+   "description": "Light energy from the Sun is captured by chlorophyll.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#FDE047",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "leaf",
+   "label": "Leaf",
+   "label_hi": "",
+   "mesh_names": [
+    "leaf"
+   ],
+   "description": "The plant's food factory. It is broad and flat to catch light.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#2F9E44",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "chloroplast",
+   "label": "Chloroplasts",
+   "label_hi": "",
+   "mesh_names": [
+    "chloroplast"
+   ],
+   "description": "Tiny green organelles in leaf cells that contain chlorophyll; photosynthesis happens here.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "chlorophyll"
+   ],
+   "aliases": [
+    "chloroplasts",
+    "chlorophyll"
+   ],
+   "color": "#37B24D",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "stomata",
+   "label": "Stomata",
+   "label_hi": "",
+   "mesh_names": [
+    "stomata"
+   ],
+   "description": "Tiny pores under the leaf that let carbon dioxide in and oxygen out.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "stoma",
+    "pores"
+   ],
+   "color": "#8CE99A",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "carbon_dioxide",
+   "label": "Carbon dioxide (CO₂)",
+   "label_hi": "",
+   "mesh_names": [
+    "carbon_dioxide"
+   ],
+   "description": "Taken from the air through the stomata.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "co2",
+    "carbon dioxide"
+   ],
+   "color": "#868E96",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "water",
+   "label": "Water (H₂O)",
+   "label_hi": "",
+   "mesh_names": [
+    "water"
+   ],
+   "description": "Taken up by the roots and carried up the stem in tubes called xylem.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "xylem"
+   ],
+   "aliases": [
+    "h2o"
+   ],
+   "color": "#4DABF7",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "glucose",
+   "label": "Glucose",
+   "label_hi": "",
+   "mesh_names": [
+    "glucose"
+   ],
+   "description": "The sugar made by the leaf. It is food for the plant, and stored as starch.",
+   "function": "",
+   "facts": [],
+   "terms": [
+    "starch"
+   ],
+   "aliases": [
+    "sugar",
+    "food"
+   ],
+   "color": "#F59F00",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "oxygen",
+   "label": "Oxygen (O₂)",
+   "label_hi": "",
+   "mesh_names": [
+    "oxygen"
+   ],
+   "description": "Released into the air as a by-product. This is the oxygen we breathe.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [
+    "o2"
+   ],
+   "color": "#FF6B6B",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  }
+ ],
+ "groups": {},
+ "guided": [
+  {
+   "component_id": "sunlight",
+   "say": "Sunlight falls on the leaf."
+  },
+  {
+   "component_id": "carbon_dioxide",
+   "say": "Carbon dioxide enters through stomata."
+  },
+  {
+   "component_id": "water",
+   "say": "Water comes up from the roots."
+  },
+  {
+   "component_id": "chloroplast",
+   "say": "In chloroplasts, light energy joins them together..."
+  },
+  {
+   "component_id": "glucose",
+   "say": "...making glucose, the plant's food..."
+  },
+  {
+   "component_id": "oxygen",
+   "say": "...and giving out oxygen."
+  }
+ ],
+ "cutaway": {},
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

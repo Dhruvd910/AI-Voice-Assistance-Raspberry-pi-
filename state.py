@@ -39,6 +39,20 @@ ui_instance = None
 # from the Tk thread while the microphone is open. See TutorUI.set_mode().
 pending_mode_intro = None
 
+# She has just greeted the student with a question, so ai_loop should listen for
+# the answer without a wake word. What she said, "" otherwise. Set by
+# ui_shell.greet_by_time().
+just_greeted = ""
+
+# Something she wants to say about what the camera shows her, waiting for a
+# moment when nobody is talking: (line, mood, when), or None. Left by
+# assistant.watch_live() or the camera button, spoken by ai_loop.
+pending_remark = None
+# When they last said something; a look that began before it is out of date.
+last_turn_at = 0.0
+# watching.summary(): what she has noticed since the camera came on.
+watching = ""
+
 # ---------------------------------------------------------------- speaking
 audio_queue = queue.Queue()
 playback_active = threading.Event()

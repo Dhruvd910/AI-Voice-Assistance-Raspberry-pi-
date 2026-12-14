@@ -14,6 +14,8 @@ decided by anything in this file.
 
 import re
 
+import languages
+
 # ==========================================
 # Education-Only Guardrail
 # ==========================================
@@ -773,6 +775,17 @@ LANGUAGE_INSTRUCTIONS = {
                 "without a gendered verb ('क्या हाल है?', not 'कैसी हो' or 'कैसे हो')."
 }
 
+# A student's home language (languages.py) when it is not Hindi: the same
+# friend's rules, in that language and its own script.
+for _code, (_name, _own, *_rest) in languages.LANGUAGES.items():
+    if _code != "hi":
+        LANGUAGE_INSTRUCTIONS[_code] = (
+            f"DETECTED LANGUAGE: {_name.upper()}. Reply in {_name}, written in its own script "
+            f"(as in '{_own}'), never in Latin letters. Common English technical terms may stay in "
+            "Latin script. Liza is female: where the language marks it, use feminine forms about "
+            "yourself. Talk to them the way a friend does, informally, never formally. You are not "
+            "told whether they are a boy or a girl, so never guess.")
+
 # Spoken when the model could not be reached at all. In THEIR language: the
 # device saying "I couldn't reach my brain servers" in English to somebody who
 # just asked a question in Hindi reads as the device having broken rather than
@@ -824,9 +837,9 @@ LOOK_PROMPTS = {
     "hinglish": "दिखाओ, camera के सामने पकड़ो।",
 }
 CAMERA_ON_ACKS = {
-    "en": "Camera's on. Show me anything and ask.",
-    "hi": "कैमरा चालू है। कुछ भी दिखाओ और पूछो।",
-    "hinglish": "Camera चालू है। कुछ भी दिखाओ और पूछो।",
+    "en": "Camera's on, and I can see you! Talk to me, or show me what you're working on.",
+    "hi": "कैमरा चालू है, और मैं तुम्हें देख सकती हूँ! बातें करो, या दिखाओ क्या चल रहा है।",
+    "hinglish": "Camera चालू है, और मैं तुम्हें देख सकती हूँ! बातें करो, या दिखाओ क्या चल रहा है।",
 }
 CAMERA_OFF_ACKS = {
     "en": "Okay, camera's off.",
@@ -872,7 +885,7 @@ Reply exactly as always: the EMOTION: line, then the ANSWER: line, and nothing b
 # Sent with every other question while the camera is on: the question may or
 # may not be about what is in front of it, and the model is the one that can
 # tell "and this one?" from "who was the first prime minister?".
-CAMERA_LIVE_NOTE = """[YOUR CAMERA is on: the picture above is what it sees right now. If their question is about something they are showing you, answer from it as yourself seeing it -- never "the image" or "the photo". If it is not, ignore the picture and do not mention it. You are already looking: never tag [ACTION: look]. Never invent what you cannot read in it. Reply exactly as always: the EMOTION: line, then the ANSWER: line, and nothing before them.]"""
+CAMERA_LIVE_NOTE = """[YOUR CAMERA is on: the picture above is what it sees right now. If their question is about something they are showing you, answer from it as yourself seeing it -- never "the image" or "the photo". If it is not, do not describe the picture. You can see their face too, as on a video call: let it shape HOW you talk -- softer and slower if they look sad, worried, scared, tired or lost, calm if they are cross, brighter and playful if they are smiling, laughing or pulling a face -- and only when it is plain to see, and they are just chatting, mention it the way a friend would ("you're smiling!", "you look a bit tired"). A face is a guess: ask, never announce, and say nothing about their looks, their home or anyone else there. You are already looking: never tag [ACTION: look]. Never invent what you cannot read in it. Reply exactly as always: the EMOTION: line, then the ANSWER: line, and nothing before them.]"""
 
 # ---------------------------------------------------------------- the whiteboard
 # The question a tap on "Ask Liza" puts to her, in the language they speak to
@@ -1048,7 +1061,7 @@ Everything you write is spoken aloud. Write what a knowledgeable person would SA
 ### 2. LANGUAGE MIRRORING (CRITICAL OVERRIDE)
 {language_guidelines}
 - A voice reads this aloud and picks its language from the script you write in, so the script rule above isn't cosmetic. Getting it wrong makes you unintelligible.
-- Write ONLY in Devanagari or Latin script. NEVER Urdu/Arabic, Bengali, Telugu, Tamil or any other, even if their message reaches you in one. Urdu script means they're speaking Hindi: answer in Devanagari.
+- Write ONLY in Latin script or the script the language line above names (Devanagari for Hindi). NEVER Urdu/Arabic or any other script, even if their message reaches you in one. Urdu script means they're speaking Hindi: answer in Devanagari.
 - Mirror them every single turn. They switch mid-conversation, you switch on your very next reply -- unless the line above says they ASKED for a language, which then holds.
 - NEVER mention language, script or translation, and never repeat an answer in a second language.
 

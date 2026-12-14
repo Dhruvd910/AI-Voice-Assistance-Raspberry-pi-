@@ -125,6 +125,25 @@ def when_from_today(fact, today=None):
     return f" (that is in {days} days)" if days > 0 else f" (that was {-days} days ago)"
 
 
+# Something still to come when it was written down. "Lost a match on ..." is
+# already over, and asking how it went would show she had not listened.
+RE_COMING_EVENT = re.compile(
+    r"^(?:has|is having|will|is going|is playing|is taking)\b.*?"
+    r"\b(test|exam|match|competition|trip|picnic|performance|play|interview)\b",
+    re.IGNORECASE)
+
+
+def event_near(facts, today=None):
+    """(word, -1 / 0 / 1) for something yesterday, today or tomorrow, or None."""
+    for fact in facts:
+        event = RE_COMING_EVENT.search(fact)
+        days = {" (that was yesterday)": -1, " (that is today)": 0,
+                " (that is tomorrow)": 1}.get(when_from_today(fact, today))
+        if event and days is not None:
+            return event.group(1).lower(), days
+    return None
+
+
 def prompt_block(profile):
     """The notebook as a prompt section, or "" when there is nothing in it."""
     facts = load((profile or {}).get("user_id"))
@@ -228,3 +247,11 @@ def learn_later(profile, said, her_last_line, complete):
         return
     threading.Thread(target=learn, args=(profile, said, her_last_line, complete),
                      daemon=True, name="friend-memory").start()
+
+
+if __name__ == "__main__":
+    today = date(2026, 12, 14)
+    assert event_near(["Likes cats", "Has a science test on light on Sun 13 Dec"], today) == ("test", -1)
+    assert event_near(["Is going on a school trip on Tue 15 Dec"], today) == ("trip", 1)
+    assert event_near(["Lost a cricket match on Sun 13 Dec", "Has a maths exam on Fri 25 Dec"], today) is None
+    print("ok")

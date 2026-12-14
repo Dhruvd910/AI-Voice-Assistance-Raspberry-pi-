@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "model_id": "jupiter_nasa_v1",
+ "topic_id": "jupiter",
+ "title": "Planet Jupiter",
+ "title_hi": "बृहस्पति ग्रह",
+ "subject": "space science",
+ "topic": "the Solar System",
+ "summary": "The biggest planet, a gas giant made mostly of hydrogen and helium. Its stripes are bands of clouds.",
+ "aliases": [
+  "jupiter",
+  "planet jupiter",
+  "बृहस्पति",
+  "गुरु ग्रह"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "jpg",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Jupiter/Jupiter.jpg",
+  "size_bytes": 225878,
+  "sha256": "ac2d387f8ea56a59f45dea37993c779a730f49d7d9fdbc8d36c307a351b1f1a1",
+  "builder": "globe"
+ },
+ "license": {
+  "id": "NASA-media-usage (no copyright)",
+  "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "attribution": "Courtesy of NASA (NASA 3D Resources). NASA does not endorse this application.",
+  "source": "NASA 3D Resources",
+  "source_url": "https://github.com/nasa/NASA-3D-Resources"
+ },
+ "reference": "https://github.com/nasa/NASA-3D-Resources",
+ "components": [
+  {
+   "id": "jupiter",
+   "label": "Jupiter",
+   "label_hi": "बृहस्पति ग्रह",
+   "mesh_names": [
+    "jupiter"
+   ],
+   "description": "The biggest planet, a gas giant made mostly of hydrogen and helium. Its stripes are bands of clouds.",
+   "facts": [
+    "The Great Red Spot is a storm wider than Earth.",
+    "It has 95 known moons."
+   ],
+   "major": true
+  }
+ ],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15"
+ },
+ "fidelity_note": "A real NASA map of the surface wrapped on a sphere. Tilt and spin speed are shown for teaching; sizes are not to scale with other bodies.",
+ "not_when": [
+  "juno",
+  "galileo"
+ ]
+}

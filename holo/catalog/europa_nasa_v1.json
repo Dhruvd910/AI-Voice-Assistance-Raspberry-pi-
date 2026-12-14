@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "model_id": "europa_nasa_v1",
+ "topic_id": "europa",
+ "title": "Europa (moon of Jupiter)",
+ "title_hi": "यूरोपा",
+ "subject": "space science",
+ "topic": "the Solar System",
+ "summary": "An icy moon of Jupiter. Under its cracked ice shell there is probably a salty ocean, one of the best places to look for life.",
+ "aliases": [
+  "europa",
+  "jupiter's moon europa",
+  "europa moon"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "jpg",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Jupiter%20-%20Europa/Jupiter%20-%20Europa.jpg",
+  "size_bytes": 610862,
+  "sha256": "50d01ca5c01352d1c507bb17fefd1c46ba11260305656250062c6cdac89c8ebf",
+  "builder": "globe"
+ },
+ "license": {
+  "id": "NASA-media-usage (no copyright)",
+  "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "attribution": "Courtesy of NASA (NASA 3D Resources). NASA does not endorse this application.",
+  "source": "NASA 3D Resources",
+  "source_url": "https://github.com/nasa/NASA-3D-Resources"
+ },
+ "reference": "https://github.com/nasa/NASA-3D-Resources",
+ "components": [
+  {
+   "id": "europa",
+   "label": "Europa (moon of Jupiter)",
+   "label_hi": "यूरोपा",
+   "mesh_names": [
+    "europa"
+   ],
+   "description": "An icy moon of Jupiter. Under its cracked ice shell there is probably a salty ocean, one of the best places to look for life.",
+   "facts": [],
+   "major": true
+  }
+ ],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15"
+ },
+ "fidelity_note": "A real NASA map of the surface wrapped on a sphere. Tilt and spin speed are shown for teaching; sizes are not to scale with other bodies.",
+ "not_when": []
+}

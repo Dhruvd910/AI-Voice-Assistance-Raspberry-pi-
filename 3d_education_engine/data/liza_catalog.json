@@ -49,6 +49,76 @@
     "lobes"
    ]
   },
+  "biology.anatomy.digestive_system": {
+   "name": "Human Digestive System",
+   "kind": "asset",
+   "domain": "biology",
+   "aliases": [
+    "alimentary canal",
+    "digestion",
+    "digestive system",
+    "how is food digested",
+    "human digestive system",
+    "intestines",
+    "stomach and intestines",
+    "पाचन तंत्र"
+   ],
+   "formulas": [],
+   "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "parts": {
+    "esophagus": "Oesophagus (food pipe)",
+    "stomach": "Stomach",
+    "liver": "Liver",
+    "gallbladder": "Gall bladder",
+    "pancreas": "Pancreas",
+    "cecum": "Caecum",
+    "appendix": "Appendix",
+    "duodenum": "Duodenum",
+    "jejunum": "Jejunum",
+    "ileum": "Ileum",
+    "colon": "Colon (large intestine)",
+    "rectum": "Rectum"
+   },
+   "groups": [
+    "glands",
+    "large_intestine",
+    "small_intestine"
+   ]
+  },
+  "biology.anatomy.eye": {
+   "name": "Human Eye",
+   "kind": "asset",
+   "domain": "biology",
+   "aliases": [
+    "aankh",
+    "eye",
+    "eyeball",
+    "how do we see",
+    "human eye",
+    "parts of the eye",
+    "structure of the eye",
+    "the eye",
+    "आँख",
+    "नेत्र"
+   ],
+   "formulas": [],
+   "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "parts": {
+    "cornea": "Cornea",
+    "iris": "Iris",
+    "lens": "Lens",
+    "suspensory_ligament": "Suspensory ligaments",
+    "vitreous_body": "Vitreous humour",
+    "choroid": "Choroid",
+    "sclera": "Sclera"
+   },
+   "groups": [
+    "focusing_parts",
+    "outer_layer"
+   ]
+  },
   "biology.anatomy.heart": {
    "name": "Human Heart",
    "kind": "asset",
@@ -112,6 +182,42 @@
     "left_kidney": "Left Kidney"
    },
    "groups": []
+  },
+  "biology.anatomy.respiratory_system": {
+   "name": "Human Respiratory System",
+   "kind": "asset",
+   "domain": "biology",
+   "aliases": [
+    "breathing system",
+    "fefde",
+    "how do we breathe",
+    "human lungs",
+    "human respiratory system",
+    "lungs",
+    "respiratory system",
+    "the lungs",
+    "फेफड़े",
+    "श्वसन तंत्र"
+   ],
+   "formulas": [],
+   "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "parts": {
+    "trachea": "Trachea (windpipe)",
+    "bronchi": "Bronchi",
+    "right_upper_lobe": "Right lung: upper lobe",
+    "right_middle_lobe": "Right lung: middle lobe",
+    "right_lower_lobe": "Right lung: lower lobe",
+    "left_upper_lobe": "Left lung: upper lobe",
+    "left_lower_lobe": "Left lung: lower lobe",
+    "diaphragm": "Diaphragm"
+   },
+   "groups": [
+    "airways",
+    "left_lung",
+    "lungs",
+    "right_lung"
+   ]
   },
   "biology.anatomy.skeleton": {
    "name": "Human Skeleton",
@@ -186,6 +292,36 @@
     "skull",
     "vertebrae",
     "vertebral_column"
+   ]
+  },
+  "biology.anatomy.urinary_system": {
+   "name": "Human Excretory (Urinary) System",
+   "kind": "asset",
+   "domain": "biology",
+   "aliases": [
+    "excretion",
+    "excretory system",
+    "human excretory (urinary) system",
+    "human excretory system",
+    "kidneys and bladder",
+    "urinary system",
+    "उत्सर्जन तंत्र"
+   ],
+   "formulas": [],
+   "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention.",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "parts": {
+    "right_kidney": "Right kidney",
+    "left_kidney": "Left kidney",
+    "ureters": "Ureters",
+    "bladder": "Urinary bladder",
+    "urethra": "Urethra",
+    "aorta": "Abdominal aorta",
+    "vena_cava": "Inferior vena cava"
+   },
+   "groups": [
+    "blood_vessels",
+    "kidneys"
    ]
   },
   "biology.cell.animal_cell": {

@@ -1054,7 +1054,7 @@ class VoiceListener:
             self._quiet_run_ms = 0.0
 
     def wait_for_utterance(self, timeout, phrase_limit, end_silence, preroll_ms=None,
-                           cancel=None):
+                           cancel=None, give_way=None):
         """Block until a phrase starts and finishes. sr.AudioData, or None.
 
         Same contract as recognizer.listen(): `timeout` bounds only the wait for
@@ -1068,7 +1068,11 @@ class VoiceListener:
         of a minute for a child who is counting, and a child who taps Back in the
         middle of that must not leave the only thread that may touch the
         microphone blocked until the phrase limit runs out -- the next screen's
-        question would sit there unheard for the whole of it."""
+        question would sit there unheard for the whole of it.
+
+        `give_way` is the polite one: the same, but only until they start to
+        speak. It is how she says something of her own without ever cutting
+        into their sentence."""
         if self._vad is None:
             return None
         if cancel is not None and cancel():
@@ -1096,6 +1100,8 @@ class VoiceListener:
 
         while not self._stop.is_set():
             if cancel is not None and cancel():
+                return None
+            if give_way is not None and not triggered and voiced_ms == 0 and give_way():
                 return None
             frame = self._next_frame(0.2)
             if frame is None:

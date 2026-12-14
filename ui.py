@@ -44,10 +44,19 @@ from state import (audio_queue, kg_ask_cancel, kg_ask_event,
 import camera
 import kg_content
 import kg_workbook
+import kg_path
+import kg_games
+import ui_shell
+import languages
+import netcheck
 import dashboard
 import kg_story_stage
 import media
 import profiles
+import prompts
+import device_login
+import google_auth
+import tekurious_auth
 import chatlog
 import solution
 import store
@@ -151,7 +160,7 @@ STATE_STYLE = {
 # model falls back to neutral rather than blanking the chip or crashing.
 MASCOT_FOR_STATE = {
     "warmup": "idle", "idle": "idle", "capturing": "idle", "error": "idle",
-    "sleeping": "idle",
+    "sleeping": "sleeping",
     "listening": "listening", "thinking": "thinking", "speaking": "speaking",
 }
 
@@ -267,21 +276,28 @@ BTN_Y0, BTN_H, BTN_W, BTN_GAP = 397, 69, 154, 5
 BTN_XS = [169, 328, 489]
 
 # ---------- 3D mascot animation ----------
-# The source clips are 1920x1080 RGBA at ~200 frames each; decoding all four
-# in full would need several GB of RAM. On first run each one is cropped to
-# the character, downsized, and cached to disk as small PNG frames, and only
-# that small cache is ever loaded into memory.
+# The source clips are 1920x1080 RGBA, 25 fps; decoding them in full would need
+# several GB of RAM. On first run each one is cropped to the character,
+# downsized, and cached to disk as small PNG frames, and only that small cache
+# is ever loaded into memory.
 MASCOT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Animations")
-MASCOT_CACHE_DIR = os.path.join(MASCOT_DIR, "cache")
+# Named for the clips it was cut from: the 2026-10-17 set replaced the 1600x960
+# one (kept in Animations/old-2026-08), and an old cache would be the wrong crop.
+MASCOT_CACHE_DIR = os.path.join(MASCOT_DIR, "cache-2026-10")
 MASCOT_SOURCES = {"idle": "Idle.gif", "listening": "Listen.gif",
-                   "thinking": "Think.gif", "speaking": "Talking.gif"}
-# Union bounding box of the character across all 4 clips, measured from the
-# source frames rather than guessed: the artwork sits in a 1600x960 canvas and
-# is nowhere near filling it, so cropping to the character is what stops her
-# being rendered as a thumbnail with 60% empty space around her. Re-measure if
-# the clips are ever replaced -- the old value here was for 1920x1080 sources
-# and is meaningless against these.
-MASCOT_CROP = (534, 40, 1145, 855)
+                  "thinking": "Thinking.gif", "speaking": "Talking.gif",
+                  # Asleep she pulls up a chair and dozes; waking, she gets up
+                  # and pushes it away. The two transitions play once each.
+                  "goto_sleep": "Goto-Sleep.gif", "sleeping": "Sleep-Loop.gif",
+                  "wake_up": "Wake-Up.gif"}
+MASCOT_ONCE = {"goto_sleep": "sleeping", "wake_up": None}   # clip -> what follows
+# One crop for every clip, so she stands in the same place from one to the
+# next. Measured over every frame of the 2026-10 set: she stands at x 752-1243
+# with her feet on y 1045, arms reach 659-1349, and sitting down the ears touch
+# y 0. Centred on her (x 998) and as wide as the old crop's shape, so the frame
+# is still 187x250 on screen and the layout is unchanged. The chair as it slides
+# in (to x 1483 for a few frames) is cut at the edge.
+MASCOT_CROP = (607, 0, 1389, 1046)
 MASCOT_H = 250
 MASCOT_W = round(MASCOT_H * (MASCOT_CROP[2] - MASCOT_CROP[0]) / (MASCOT_CROP[3] - MASCOT_CROP[1]))
 MASCOT_STEP = 2  # keep every 2nd frame: still smooth, halves memory and disk
@@ -686,7 +702,60 @@ _text_cache = {}
 
 
 def has_devanagari(text):
-    return any("ऀ" <= ch <= "ॿ" for ch in text or "")
+    """Any Indian script (Devanagari to Malayalam): text Tk cannot shape and
+    devanagari_image must draw. (The name is from when Hindi was the only one.)"""
+    return any("\u0900" <= ch <= "\u0D7F" for ch in text or "")
+
+
+def _other_indic(text):
+    """An Indian script other than Devanagari: those words get their own Noto
+    face, since no single font here has them and Latin together."""
+    return any("\u0980" <= ch <= "\u0D7F" for ch in text or "")
+
+
+_SCRIPT_FONTS = [("\u0980", "\u09FF", "Bengali"), ("\u0A00", "\u0A7F", "Gurmukhi"),
+                 ("\u0A80", "\u0AFF", "Gujarati"), ("\u0B80", "\u0BFF", "Tamil"),
+                 ("\u0C00", "\u0C7F", "Telugu"), ("\u0C80", "\u0CFF", "Kannada"),
+                 ("\u0D00", "\u0D7F", "Malayalam")]
+
+
+class _WordFonts:
+    """getlength/getmetrics/getbbox/draw over a line whose words need
+    different fonts (Tamil and English in one caption, say)."""
+
+    def __init__(self, px, bold):
+        self.px, self.bold, self.fonts = px, bold, {}
+
+    def font(self, word):
+        from PIL import ImageFont
+        path = DEVANAGARI_FONTS[self.bold] if any("\u0900" <= ch <= "\u097F" for ch in word) else None
+        for low, high, script in _SCRIPT_FONTS:
+            if any(low <= ch <= high for ch in word):
+                path = f"/usr/share/fonts/truetype/noto/NotoSans{script}-{'Bold' if self.bold else 'Regular'}.ttf"
+        path = path or f"/usr/share/fonts/truetype/noto/NotoSans-{'Bold' if self.bold else 'Regular'}.ttf"
+        if path not in self.fonts:
+            self.fonts[path] = ImageFont.truetype(path, self.px, layout_engine=ImageFont.Layout.RAQM)
+        return self.fonts[path]
+
+    def getlength(self, line):
+        space = self.font(" ").getlength(" ")
+        words = line.split(" ")
+        return sum(self.font(w).getlength(w) for w in words) + space * (len(words) - 1)
+
+    def getmetrics(self):
+        metrics = [self.font(w).getmetrics() for w in ("a", "\u0B85", "\u0915")]
+        return max(m[0] for m in metrics), max(m[1] for m in metrics)
+
+    def getbbox(self, line, anchor="ls"):
+        ascent, descent = self.getmetrics()
+        return (0, -ascent, self.getlength(line), descent)
+
+    def draw(self, draw, x, y, line, fill):
+        space = self.font(" ").getlength(" ")
+        for word in line.split(" "):
+            font = self.font(word)
+            draw.text((x, y), word, font=font, fill=fill, anchor="ls")
+            x += font.getlength(word) + space
 
 
 def has_latin(text):
@@ -736,8 +805,9 @@ def devanagari_image(text, px, bold, fill, width=None, justify="center",
         return _text_cache[key]
     try:
         from PIL import ImageFont
-        font = ImageFont.truetype(_shaping_font(text, bold), px,
-                                  layout_engine=ImageFont.Layout.RAQM)
+        font = (_WordFonts(px, bold) if _other_indic(text) else
+                ImageFont.truetype(_shaping_font(text, bold), px,
+                                   layout_engine=ImageFont.Layout.RAQM))
         lines = _wrap_shaped(text, font, width, max_lines) if width else [text]
         ascent, descent = font.getmetrics()
         line_h = ascent + descent
@@ -754,8 +824,11 @@ def devanagari_image(text, px, bold, fill, width=None, justify="center",
         for row, (line, length) in enumerate(zip(lines, lengths)):
             x = x_off + {"left": 0, "right": inner - length}.get(
                 justify, (inner - length) / 2)
-            draw.text((x, above + row * line_h), line, font=font, fill=fill,
-                      anchor="ls")
+            if isinstance(font, _WordFonts):
+                font.draw(draw, x, above + row * line_h, line, fill)
+            else:
+                draw.text((x, above + row * line_h), line, font=font, fill=fill,
+                          anchor="ls")
     except Exception as exc:
         print(f"[TEXT] Could not shape {text!r} ({exc}).", flush=True)
         image = None
@@ -962,7 +1035,8 @@ def _same_thing(a, b):
     return key(a) == key(b)
 
 
-class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
+class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameScreens,
+              ui_shell.ShellScreens, dashboard.DashboardScreens,
               kg_story_stage.StoryStage):
     def __init__(self, root):
         self.root = root
@@ -992,7 +1066,8 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self.phase = 0.0
         self.frame = 0
         self.mascot_index = 0
-        self._mascot_bucket = None
+        self._mascot_bucket = None  # the clip playing
+        self._mascot_target = None  # the state's clip, once any transition is done
         self._state_caption = None
         self._photos = []       # Tk keeps no reference of its own to images
         self._font_cache = {}
@@ -1054,6 +1129,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._build_exit_button()
         self._build_profile_chip()
         self._build_chats_button()
+        self._build_games_button()
         self._refresh_cards()
         self.set_now_playing(None)
         self.refresh_profile_chip()
@@ -1067,6 +1143,8 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._tick_clock()
         self._follow_spoken_captions()
         self.root.after(400, self._hold_fullscreen)
+        self.canvas.bind("<ButtonPress-1>", self._time_seen, add="+")   # dashboard: the daily time limit
+        self.root.after(60000, self._time_tick)
         # The 3D engine takes 5-8s to start and a model 0.2s to draw once it
         # has, so it is started here, once the screen is up, rather than when
         # a child asks for a heart and watches a blank view. See Renderer.warm.
@@ -1124,13 +1202,14 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
                 return name
         return "Helvetica"
 
-    def _font(self, size, bold=False):
-        """Real Font objects rather than tuples, so widths can be measured."""
-        key = (size, bold)
+    def _font(self, size, bold=False, family=None):
+        """Real Font objects rather than tuples, so widths can be measured.
+        `family`: another face for one screen (the games use Baloo 2)."""
+        key = (size, bold, family)
         if key not in self._font_cache:
             from tkinter import font as tkfont
             self._font_cache[key] = tkfont.Font(
-                family=self.font_family, size=size,
+                family=family or self.font_family, size=size,
                 weight="bold" if bold else "normal")
         return self._font_cache[key]
 
@@ -1160,7 +1239,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
 
     def _overlay_text(self, x, y, text, size, bold=False, fill=COL_TEXT,
                       anchor="center", tags=None, width=None, justify="center",
-                      max_lines=None, canvas=None, photos=None):
+                      max_lines=None, canvas=None, photos=None, family=None):
         """canvas.create_text for modal screens, except Hindi comes out spelled
         right -- see devanagari_image. Latin text is left to Tk unchanged.
 
@@ -1183,7 +1262,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
                 (self._overlay_photos if photos is None else photos).append(photo)
                 return canvas.create_image(x, y, image=photo, anchor=anchor,
                                            tags=tags)
-        font = self._font(size, bold)
+        font = self._font(size, bold, family)
         if width and max_lines == 1:
             text, width = self._ellipsize(text, font, width), None
         return canvas.create_text(x, y, text=text, font=font, fill=fill,
@@ -1961,9 +2040,16 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self.frame += 1
 
         bucket = MASCOT_FOR_STATE.get(self.current_state, "idle")
-        if bucket != self._mascot_bucket:
+        if bucket != self._mascot_target:
+            # Into sleep and out of it go through their own clips first.
+            before, self._mascot_target = self._mascot_target, bucket
+            if bucket == "sleeping" and before is not None:
+                bucket = "goto_sleep"
+            elif before == "sleeping":
+                bucket = "wake_up"
             self._mascot_bucket = bucket
             self.mascot_index = 0
+        bucket = self._mascot_bucket
         frames = None
         if self.ui_mode == "3d":
             frames = self.mascot_frames_big.get(bucket)
@@ -1975,11 +2061,20 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         frames = frames or self.mascot_frames.get(bucket) or []
         # Under the full-screen page she cannot be seen, and every new frame
         # would only make Tk repaint the page over her.
+        if not frames and bucket in MASCOT_ONCE:
+            # A transition clip that is missing is skipped, not waited on.
+            self._mascot_bucket = MASCOT_ONCE[bucket] or self._mascot_target
         if frames and not self._wb_open:
-            # Asleep she should look settled, not idling, so the loop is parked.
-            if self.current_state != "sleeping":
-                self.mascot_index = (self.mascot_index + 1) % len(frames)
+            self.mascot_index %= len(frames)
             self.canvas.itemconfig(self.mascot_item, image=frames[self.mascot_index])
+            if getattr(self, "_game_liza_item", None):
+                self._game_liza_tick(bucket, self.mascot_index)      # the small Liza on a game page
+            self.mascot_index += 1
+            if self.mascot_index >= len(frames):
+                self.mascot_index = 0
+                if bucket in MASCOT_ONCE:
+                    # A transition has played once: on to what it leads to.
+                    self._mascot_bucket = MASCOT_ONCE[bucket] or self._mascot_target
         if self._wb_open:
             self._wb_tick_state()
             if self.frame % 8 == 0:
@@ -2677,7 +2772,10 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._wb_restack()
 
     def _camera_button_tapped(self, event=None):
-        camera.toggle_live()
+        if camera.toggle_live():
+            # Turning it on is starting a call: she wakes, says hello, and listens.
+            self.asleep = False
+            app_state.pending_remark = (prompts.CAMERA_ON_ACKS[assistant.live_language()], "happy", time.time())
         return "break"
 
     # -----------------------------------------------------------------
@@ -4795,10 +4893,24 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         screen and not a line drawn straight through the asymptote.
         """
         spec = self._graph["spec"]
-        points = visuals.sample(spec, self._graph["values"], curve)
         x0, y0, x1, y1 = view["plot"]
         low, high = view["y_low"], view["y_high"]
-        left, right = spec["x_low"], spec["x_high"]
+        left, right = view.get("x_range") or (spec["x_low"], spec["x_high"])
+        if (spec.get("curves") or [{}])[curve].get("relation"):
+            # x = y², a circle: traced inside this view's own window, so
+            # every run is already on the sheet and needs no clipping.
+            runs = []
+            fine = {"small": 0.5, "card": 0.75}.get(view["size"], 1.0)
+            for run in visuals.trace(spec, self._graph["values"], curve,
+                                     (left, right, low, high), fine):
+                flat = []
+                for x, y in run:
+                    flat += (x0 + (x - left) / (right - left) * (x1 - x0),
+                             y1 - (y - low) / (high - low) * (y1 - y0))
+                if len(flat) >= 4:
+                    runs.append(flat)
+            return runs
+        points = visuals.sample(spec, self._graph["values"], curve)
         # CLIPPED TO THE PLOT, and it has to be: a canvas has no clip region,
         # so a point computed outside the box is simply DRAWN outside it. The
         # y window is fixed when the view is built, and dragging the power on
@@ -4867,20 +4979,25 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._round_rect(x0, y0, x1, y1, m["corner"], fill="#FFFFFF",
                          outline="#C7D2FE" if size == "card" else "#D8E0F0",
                          width=2 if size == "card" else 1, tags=(tag, ground))
-        heading = spec["title"] or (spec["source"] if len(curves) == 1 else "")
+        heading = self._graph_heading()
         top = y0 + m["pad"] / 2
+        title = None
         if size == "card":
             # Left-aligned, clear of the enlarge and close buttons on its right.
-            words = self._ellipsize(heading or "Graph", self._font(m["heading"], True),
-                                    x1 - x0 - 110)
-            c.create_text(x0 + 16, y0 + m["title"] / 2 + 2, text=words, anchor="w",
-                          font=self._font(m["heading"], True), fill=COL_INDIGO, tags=(tag,))
+            room = x1 - x0 - 110
+            title = c.create_text(x0 + 16, y0 + m["title"] / 2 + 2,
+                                  text=self._ellipsize(heading or "Graph",
+                                                       self._font(m["heading"], True), room),
+                                  anchor="w", font=self._font(m["heading"], True),
+                                  fill=COL_INDIGO, tags=(tag,))
             top = y0 + m["title"]
         elif heading:
-            c.create_text((x0 + x1) / 2, y0 + m["title"] / 2 + 2,
-                          text=self._ellipsize(heading, self._font(m["heading"], True),
-                                               x1 - x0 - 44),
-                          font=self._font(m["heading"], True), fill=COL_INDIGO, tags=(tag,))
+            room = x1 - x0 - 44
+            title = c.create_text((x0 + x1) / 2, y0 + m["title"] / 2 + 2,
+                                  text=self._ellipsize(heading, self._font(m["heading"], True),
+                                                       room),
+                                  font=self._font(m["heading"], True), fill=COL_INDIGO,
+                                  tags=(tag,))
             top = y0 + m["title"]
         if len(curves) > 1:
             top = self._draw_graph_legend(curves, (x0 + m["edge"], top, x1 - m["edge"]),
@@ -4893,10 +5010,25 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
                 x1 - m["pad"], y1 - m["pad"] - label / 2 - len(sliders) * m["row"])
         view = {"plot": plot, "box": box, "size": size, "small": size == "small",
                 "rows": [], "extra": (self.WB_TAG,) if tag == self.WB_GRAPH_TAG else ()}
+        if title is not None:
+            view["title"] = (title, room, m["heading"])
         graph["views"][tag] = view
         # The same window in every view, whatever its shape: the card, the
         # board and the big screen should be showing one graph, not three.
-        view["y_low"], view["y_high"] = visuals.y_window(spec, graph["values"])
+        # Except a relation's: its y axis is drawn to the scale of its x axis
+        # (a circle stays round), and that depends on the view's shape.
+        shape = {}
+        if any(c.get("relation") for c in curves):
+            shape["aspect"] = (plot[3] - plot[1]) / max(1.0, plot[2] - plot[0])
+        view["y_low"], view["y_high"] = visuals.y_window(spec, graph["values"], **shape)
+        if shape:
+            # Taller than the same scale allows: the x axis widens to match
+            # instead, round the middle of the curve's own window.
+            same = (view["y_high"] - view["y_low"]) / shape["aspect"]
+            left, right = spec["x_low"], spec["x_high"]
+            if same > right - left:
+                middle = (left + right) / 2
+                view["x_range"] = (middle - same / 2, middle + same / 2)
         self._draw_graph_frame(view, tag)
         view["lines"] = []
         self._repaint_graph(tag)
@@ -4922,6 +5054,23 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             # A press on the card is the card's: not a line started under it,
             # and not a tap that wakes her.
             c.tag_bind(ground, "<ButtonPress-1>", self._swallow_press)
+
+    def _graph_heading(self):
+        """One curve's formula is the heading, written the way it is on paper
+        (y = a·sin x + b, not a*sin x) so the letters on the sliders are in
+        it to be seen -- and with the numbers as the sliders have them, so
+        dragging the power to 4 makes it read y = x⁴. Several curves have
+        theirs in the legend instead."""
+        spec = self._graph["spec"]
+        curves = self._graph_curves()
+        heading = spec["title"] or ""
+        if len(curves) == 1:
+            label = curves[0].get("label") or spec["source"]
+            if spec["knobs"] and all(isinstance(k["key"], int) for k in spec["knobs"]):
+                label = visuals.formula_label(
+                    visuals.describe(spec, self._graph["values"]).replace(" * ", "*"))
+            heading = f"{heading}: {label}" if heading else label
+        return heading
 
     def _swallow_press(self, event):
         """A press on something that is not a button but is in the way of
@@ -4963,7 +5112,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         m = self.GRAPH_SIZES[view["size"]]
         px0, py0, px1, py1 = view["plot"]
         low, high = view["y_low"], view["y_high"]
-        left, right = spec["x_low"], spec["x_high"]
+        left, right = view.get("x_range") or (spec["x_low"], spec["x_high"])
         size = self._font(m["axis"])
         items = (tag,)
         # A sine wave is marked in π, the way it is on paper: 0, π, 2π.
@@ -5055,6 +5204,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         for sequence in ("<Button-1>", "<B1-Motion>"):
             self.canvas.tag_bind(row_tag, sequence,
                                  lambda event, i=index, t=tag: self._drag_knob(t, i, event))
+        self.canvas.tag_bind(row_tag, "<ButtonRelease-1>", self._settle_graph)
 
     def _place_knob(self, view, index):
         """Put one slider's dot and readout where its value says they go."""
@@ -5088,9 +5238,54 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             return "break"
         graph["values"][index] = value
         app_state.current_graph = visuals.describe(graph["spec"], graph["values"])
+        heading = self._graph_heading()
         for other, panel in list(graph["views"].items()):
             self._place_knob(panel, index)
             self._repaint_graph(other)
+            if "title" in panel:
+                item, room, size = panel["title"]
+                self.canvas.itemconfig(item, text=self._ellipsize(
+                    heading or "Graph", self._font(size, True), room))
+        return "break"
+
+    def _settle_graph(self, event=None):
+        """The finger is off the slider: if the curve has run off the sheet or
+        shrunk to a sliver of it, the axes are drawn again round where it now
+        is. Never during the drag (see _draw_graph_frame) -- only after it,
+        so a = 3 on y = a·sin x is not a wave cut off at 1 and -1."""
+        if event is not None:
+            self._tap_handled = event.serial
+        graph = self._graph
+        if graph is None:
+            return "break"
+        spec, values = graph["spec"], graph["values"]
+        moved = visuals.refit(spec, values)
+        for view in graph["views"].values():
+            if moved:
+                break
+            shape = {}
+            if any(c.get("relation") for c in self._graph_curves()):
+                px0, py0, px1, py1 = view["plot"]
+                shape["aspect"] = (py1 - py0) / max(1.0, px1 - px0)
+            low, high = visuals.y_window(spec, values, **shape)
+            span = view["y_high"] - view["y_low"]
+            spill = span * 0.05
+            if (low < view["y_low"] - spill or high > view["y_high"] + spill
+                    or high - low < span * 0.35):
+                moved = True
+        if not moved:
+            return "break"
+        views = graph["views"]
+        if self.GRAPH_TAG in views:
+            self.canvas.delete(self.GRAPH_TAG)
+            views.pop(self.GRAPH_TAG)
+            self._draw_graph(self.VISUAL_BOX, self.GRAPH_TAG, "small")
+            self._restack()
+        if self.WB_GRAPH_TAG in views and self._wb_graph_open:
+            self._wb_draw_graph_card()
+        if self.BIG_GRAPH_TAG in views:
+            self._enlarge_graph()
+        print(f"[UI] Graph axes refitted: {app_state.current_graph}", flush=True)
         return "break"
 
     def _enlarge_graph(self, event=None):
@@ -5827,6 +6022,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         text = (text or "").strip()
         if not text:
             return
+        self._time_seen()
         # A NEW QUESTION USED TO TAKE THE DIAGRAM DOWN WITH IT, and that was
         # wrong for the question students actually ask next. "Can you explain
         # it?" is a question ABOUT the picture, and wiping the picture to answer
@@ -6515,8 +6711,14 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         profiles to list and so shows only Add a student.
         """
         people = profiles.list_profiles()
+        if device_login.current():
+            # This sign-in's children only: another family's sign out first.
+            mine = device_login.student_ids()
+            people = [p for p in people if p.get("user_id") in mine]
+        me = device_login.current()
         self._overlay_screen("picker", "Who's learning today?",
-                             "Tap your name, or add a new student.")
+                             f"Signed in as {me.get('label')}. Tap your name, or add a child."
+                             if me else "Tap your name, or add a new student.")
         active_id = (profiles.active_profile() or {}).get("user_id")
         card = ui_asset("Profile", "Profile_bg.png")
         chosen_card = ui_asset("Profile", "Select_bg.png")
@@ -6593,6 +6795,10 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             self._overlay_button(628, 20, 780, 56, "Close",
                                  self.dismiss_overlay, fill="#E6E9F5",
                                  text_colour=COL_TEXT, size=10)
+        if device_login.current():
+            # Under Close: the parent's way out of the device's account.
+            self._overlay_button(628, 62, 780, 98, "Sign out", self._auth_sign_out,
+                                 fill="#E6E9F5", text_colour=COL_TEXT, size=10)
         if active:
             # Top left, opposite Close. This is the only way in for a student
             # past KG: they never see the KG home screen, where the other one
@@ -6602,6 +6808,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
 
     def choose_profile(self, profile):
         profiles.set_active_profile(profile["user_id"])
+        device_login.use_student(profile["user_id"])
         print(f"[PROFILE] Active: {profile.get('name')} (Class {profile.get('class')})",
               flush=True)
         self.refresh_profile_chip()
@@ -6636,6 +6843,8 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         "order":    ("Alphabet order",    "#D97706"),
         "test":     ("Tests taken",       "#0EA5E9"),
         "workbook": ("Workbook pages",    "#F97316"),
+        "trace":    ("Letters traced",    "#E11D48"),
+        "game":     ("Games played",      "#7C3AED"),
         "lesson":   ("Topics learned",    "#0F766E"),
         "retell":   ("Topics re-told",    "#BE185D"),
     }
@@ -6781,6 +6990,31 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
     # How far a finger has to move before a press is a scroll and not a tap.
     CHATS_DRAG_SLOP = 8
 
+    def _build_games_button(self):
+        """Games (kg_games / ui_shell): a 62x62 tile in the bottom-left corner,
+        the same glass card as the Chats tile straight above it, so the two
+        read as one column of small extras beside the big buttons."""
+        x0, y0 = self.CHATS_BOX[0], BTN_Y0 + (BTN_H - 62) // 2
+        w = h = 62
+        tags = ("gamesbtn",)
+        art = ui_asset("Home", "Profile_bg.png", box=CARD_BOX)
+        if art is not None:
+            half = w // 2
+            face = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            face.paste(art.crop((0, 0, half, h)), (0, 0))
+            face.paste(art.crop((art.width - (w - half), 0, art.width, h)), (half, 0))
+            item = self._place_asset(face, x0, y0, tags)
+        else:
+            face = _card_image(w, h, 16)
+            item = self._place_photo(face, x0, y0, tags)
+        icon = picture_image("\U0001F3AE", 30)
+        if icon is not None:
+            self._games_icon = ImageTk.PhotoImage(icon)
+            self.canvas.create_image(x0 + w / 2, y0 + 24, image=self._games_icon, tags=tags)
+        self.canvas.create_text(x0 + w / 2, y0 + 49, text="Games", font=self._font(8, True),
+                                fill=COL_CARD_DIM, tags=tags)
+        self._press_feedback("gamesbtn", item, face, lambda event=None: self.show_play())
+
     def _build_chats_button(self):
         x0, y0, x1, y1 = self.CHATS_BOX
         w, h = x1 - x0, y1 - y0
@@ -6831,8 +7065,10 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
               f"{len(chats) if chats is not None else 'no store'} conversations.",
               flush=True)
 
+        flagged = sum(1 for chat in chats or [] if chat.get("flags"))
         self._overlay_screen("chats", f"{name}'s chats" if user_id else "Chats",
-                             "Newest first. Tap a chat to read it.")
+                             f"\u26A0 {flagged} chat{'s' if flagged > 1 else ''} to look at, marked in red."
+                             if flagged else "Newest first. Tap a chat to read it.")
         self._chats = chats or []
         self._chat_rows = []
         self._chat_selected = None
@@ -6972,8 +7208,12 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             meta = self._chat_time(chat["start"])
             if questions:
                 meta += f"  ·  {questions} question" + ("s" if questions > 1 else "")
+            if chat.get("flags"):
+                # For the parent: what to look for, in place of the time.
+                meta = "\u26A0 " + ", ".join(chat["flags"])
             pane.create_text(12, y0 + 36, text=meta, anchor="w",
-                             font=self._font(8), fill=COL_TEXT_DIM)
+                             font=self._font(8, bool(chat.get("flags"))),
+                             fill="#DC2626" if chat.get("flags") else COL_TEXT_DIM)
             self._chat_rows.append((y0, y1, index, rect))
             y += self.CHAT_ROW_H
         self._chat_pane_done(pane, y + 6)
@@ -7006,6 +7246,11 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         for turn in chat["turns"]:
             mine = turn["role"] == "user"
             fill = "#6366F1" if mine else "#F1F3FA"
+            if turn.get("flags"):
+                fill = "#DC2626"
+                pane.create_text(w - 14, y + 6, text="\u26A0 " + ", ".join(turn["flags"]),
+                                 anchor="e", font=self._font(8, True), fill="#DC2626")
+                y += 18
             ink = "#FFFFFF" if mine else COL_TEXT
             # Written first to be measured, then the bubble drawn to fit and
             # sent behind it: the height of a wrapped reply is not known until
@@ -7028,6 +7273,335 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._chat_pane_done(pane, y)
 
     # ---------- creating and editing a profile ----------
+    # ----- sign-in (device_login.py): one sign-in is one student -----
+    def show_signin(self):
+        """The front door whenever nobody is signed in: Student or Teacher,
+        then phone + SMS code (tekurious_auth.py, as on the website) or Google
+        (google_auth.py, a code typed at google.com/device). A new phone number
+        is asked for a name and the 18+/terms tick, then texted again."""
+        self._auth = {"step": "role", "countries": [], "country": 0, "digits": "",
+                      "code": "", "name": "", "agree": False, "minor": False, "consent": False, "req": None,
+                      "note": "", "busy": False, "cooldown": 0, "google": None}
+        self._draw_signin()
+
+    def open_for_account(self):
+        """After sign-in (and at start-up): the account's own student, or the
+        new-student screen the first time this account is used here."""
+        user_id = device_login.student_id()
+        profile = profiles.set_active_profile(user_id) if user_id else None
+        if profile is None:
+            print("[AUTH] No student for this sign-in yet; onboarding.", flush=True)
+            name = (device_login.current() or {}).get("name") or ""
+            self.show_profile_setup()
+            self._setup_name = name.title()[:18]
+            self._draw_setup()
+            return
+        print(f"[PROFILE] Active: {profile.get('name')} (Class {profile.get('class')}).", flush=True)
+        self.refresh_profile_chip()
+        self.route_for_profile(profile)
+
+    def _auth_signed_in(self, key, provider, label, name=None, **extra):
+        device_login.sign_in(key, provider, label, name, role="student", **extra)
+        print(f"[AUTH] Signed in with {provider}: {label}.", flush=True)
+        self._auth["step"] = "done"
+        self.root.after(0, self.open_for_account)
+
+    def _auth_job(self, work, done):
+        """Run a network call off the Tk thread; `done(result, error)` back on it."""
+        self._auth["busy"] = True
+        def run():
+            try:
+                result, error = work(), None
+            except tekurious_auth.AuthError as err:
+                result, error = None, err
+            except Exception as err:  # never leave the screen stuck on "busy"
+                result, error = None, tekurious_auth.AuthError(str(err))
+            self.root.after(0, lambda: self._auth_finish(done, result, error))
+        threading.Thread(target=run, daemon=True).start()
+
+    def _auth_finish(self, done, result, error):
+        if self.overlay != "signin":
+            return
+        self._auth["busy"] = False
+        if error is not None:
+            self._auth["note"] = str(error)
+        done(result, error)
+        if self._auth["step"] != "done":   # signed in: the next screen is on its way
+            self._draw_signin()
+
+    def _auth_got_countries(self, result, error):
+        if result:
+            self._auth["countries"] = result
+
+    def _auth_phone(self):
+        a = self._auth
+        if not a["countries"]:
+            return None
+        return a["countries"][a["country"]][1] + a["digits"].lstrip("0")
+
+    def _draw_signin(self):
+        a = self._auth
+        step = a["step"]
+        if step in ("role", "method", "teacher", "google"):
+            return self._draw_signin_choice(step)
+        minor = a["minor"]
+        subtitle = {"number": ("Under 18: a parent types their own number. The code goes to their phone." if minor
+                               else "Type your phone number. We will send a code by SMS."),
+                    "code": f"Type the code we sent to {self._auth_phone()}.",
+                    "name": ("New here? The parent types their name and ticks the box." if minor
+                             else "New here? Type your name and tick the box.")}[step]
+        self._overlay_screen("signin", "Student sign-in: phone", subtitle,
+                             backdrop=("KG Activity", "Glass_BG.png"), backdrop_at=(19, 20))
+        # The field: what is being typed on this step.
+        self._round_rect(40, 84, 760, 124, 10, fill="#FFFFFF", outline=COL_CARD_EDGE,
+                         tags=self.OVERLAY_TAG)
+        if step == "number":
+            prefix = a["countries"][a["country"]][1] + "  " if a["countries"] else ""
+            shown, placeholder = prefix + a["digits"], "Parent's phone number" if minor else "Phone number"
+        elif step == "code":
+            shown, placeholder = " ".join(a["code"]), "6-digit code"
+        else:
+            shown, placeholder = a["name"], "Parent's name" if minor else "Your name"
+        filled = bool(a[self._auth_field()])
+        if not filled:
+            shown = (prefix if step == "number" else "") + placeholder
+        self.canvas.create_text(54, 104, text=shown,
+                                anchor="w", font=self._font(13, True),
+                                fill=COL_TEXT if filled else COL_TEXT_FAINT, tags=self.OVERLAY_TAG)
+        if a["note"]:
+            self.canvas.create_text(UI_W / 2, 366, text=self._ellipsize(a["note"], self._font(10), 700),
+                                    font=self._font(10, True), fill="#B42318", tags=self.OVERLAY_TAG)
+        elif step in ("number", "code"):
+            # shortcut: Tekurious is in test mode (no SMS, the code is always 123456); remove when real SMS starts.
+            self.canvas.create_text(UI_W / 2, 372, text="Note: the OTP is 123456",
+                                    font=self._font(11, True), fill="#92400E", tags=self.OVERLAY_TAG)
+        busy = a["busy"]
+        if step == "name":
+            self._draw_signin_letters()
+            box = "☑" if a["agree"] else "☐"
+            agree_text = ("Parent: I agree to the terms and privacy policy" if minor
+                          else "I am 18 or older and agree to the terms and privacy policy")
+            self._overlay_button(40, 300, 760, 346, f"{box}  {agree_text}",
+                                 self._auth_toggle_agree, fill="#FFFFFF", text_colour=COL_TEXT, size=10)
+            ready = a["name"].strip() and a["agree"] and not busy
+            self._overlay_button(40, 400, 300, 446, "Sending…" if busy else "Send code",
+                                 self._auth_send if ready else None,
+                                 fill=COL_INDIGO if ready else "#C7CEF0", size=13)
+            self._overlay_button(316, 400, 500, 446, "Back", lambda: self._auth_step("number"),
+                                 fill="#E6E9F5", text_colour=COL_TEXT, size=11)
+            return
+        # Countries down the left, tap to choose; digits in the middle.
+        for i, (flag, dial) in enumerate(a["countries"] if step == "number" else []):
+            chosen = i == a["country"]
+            self._overlay_button(40, 140 + i * 54, 200, 186 + i * 54, dial,
+                                 lambda i=i: self._auth_pick_country(i),
+                                 fill=COL_INDIGO if chosen else "#FFFFFF",
+                                 text_colour="#FFFFFF" if chosen else COL_TEXT, size=12)
+        keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "DELETE", "0"]
+        for i, key in enumerate(keys):
+            x0, y0 = 250 + (i % 3) * 102, 140 + (i // 3) * 54
+            self._overlay_button(x0, y0, x0 + 96, y0 + 48, key,
+                                 (self._auth_backspace if key == "DELETE" else lambda k=key: self._auth_key(k)),
+                                 fill="#E6E9F5" if key == "DELETE" else "#FFFFFF",
+                                 text_colour=COL_TEXT, radius=8, size=10 if key == "DELETE" else 14)
+        if step == "number":
+            # Age on the right: under 18 needs a parent's consent before a code is sent.
+            for i, (label, value) in enumerate((("18 or older", False), ("Under 18", True))):
+                on = minor == value
+                self._overlay_button(576, 140 + i * 54, 760, 186 + i * 54, label, lambda v=value: self._auth_set_minor(v),
+                                     fill=COL_INDIGO if on else "#FFFFFF",
+                                     text_colour="#FFFFFF" if on else COL_TEXT, size=11)
+            if minor:
+                box = "☑" if a["consent"] else "☐"
+                self._overlay_button(576, 248, 760, 294, f"{box} Parent consent", self._auth_toggle_consent,
+                                     fill="#FFFFFF", text_colour=COL_TEXT, size=11)
+                self.canvas.create_text(668, 324, width=184, justify="center", font=self._font(10, True),
+                                        text="I am the parent or guardian and I let my child use Liza.",
+                                        fill=COL_TEXT, tags=self.OVERLAY_TAG)
+            ready = (len(a["digits"]) >= 6 and a["countries"] and not busy
+                     and (a["consent"] or not minor))
+            self._overlay_button(40, 400, 300, 446, "Sending…" if busy else "Send code",
+                                 self._auth_send if ready else None,
+                                 fill=COL_INDIGO if ready else "#C7CEF0", size=13)
+            self._overlay_button(316, 400, 500, 446, "Back", lambda: self._auth_step("method"),
+                                 fill="#E6E9F5", text_colour=COL_TEXT, size=11)
+        else:
+            ready = len(a["code"]) >= 4 and not busy
+            self._overlay_button(40, 400, 300, 446, "Checking…" if busy else "Sign in",
+                                 self._auth_verify if ready else None,
+                                 fill=COL_INDIGO if ready else "#C7CEF0", size=13)
+            wait = a["cooldown"]
+            self._overlay_button(316, 400, 540, 446, f"Send again in {wait}s" if wait else "Send the code again",
+                                 None if wait or busy else self._auth_send,
+                                 fill="#FFFFFF", text_colour=COL_TEXT_DIM if wait else COL_TEXT, size=10)
+            self._overlay_button(556, 400, 760, 446, "Change number", lambda: self._auth_step("number"),
+                                 fill="#E6E9F5", text_colour=COL_TEXT, size=10)
+
+    def _draw_signin_choice(self, step):
+        """The screens with no typing: who, how, teacher (later), Google code."""
+        a = self._auth
+        titles = {"role": ("Welcome to Liza", "Who is signing in?"),
+                  "method": ("Student sign-in", "How do you want to sign in?"),
+                  "teacher": ("Teacher sign-in", "Teachers can sign in soon. For now, sign in as a student."),
+                  "google": ("Student sign-in: Google", "On a phone or computer, open the address below and type the code.")}
+        self._overlay_screen("signin", *titles[step],
+                             backdrop=("KG Activity", "Glass_BG.png"), backdrop_at=(19, 20))
+        if a["note"]:
+            self.canvas.create_text(UI_W / 2, 366, text=self._ellipsize(a["note"], self._font(10), 700),
+                                    font=self._font(10, True), fill="#B42318", tags=self.OVERLAY_TAG)
+        back = None
+        if step == "role":
+            self._overlay_button(150, 150, 390, 300, "Student", lambda: self._auth_step("method"),
+                                 size=18, sub="I am here to learn")
+            self._overlay_button(410, 150, 650, 300, "Teacher", lambda: self._auth_step("teacher"),
+                                 fill="#14B8A6", size=18, sub="Coming soon")
+        elif step == "method":
+            self._overlay_button(150, 150, 390, 300, "Phone number", self._auth_choose_phone,
+                                 size=16, sub="We text you a code")
+            self._overlay_button(410, 150, 650, 300, "Google", self._auth_google_start,
+                                 fill="#FFFFFF", text_colour=COL_TEXT, size=16, sub="Your Google account")
+            back = "role"
+        elif step == "teacher":
+            back = "role"
+        else:
+            g = a["google"] or {}
+            if g.get("user_code"):
+                self.canvas.create_text(UI_W / 2, 150, text=g["verification_url"].replace("https://", ""),
+                                        font=self._font(18, True), fill=COL_INDIGO, tags=self.OVERLAY_TAG)
+                self._round_rect(220, 190, 580, 270, 14, fill="#FFFFFF", outline=COL_CARD_EDGE,
+                                 tags=self.OVERLAY_TAG)
+                self.canvas.create_text(UI_W / 2, 230, text=g["user_code"], font=self._font(26, True),
+                                        fill=COL_TEXT, tags=self.OVERLAY_TAG)
+                self.canvas.create_text(UI_W / 2, 300, text="Then choose your Google account. Liza is waiting…",
+                                        font=self._font(11), fill=COL_TEXT_DIM, tags=self.OVERLAY_TAG)
+            elif a["busy"]:
+                self.canvas.create_text(UI_W / 2, 220, text="Asking Google for a code…",
+                                        font=self._font(13), fill=COL_TEXT_DIM, tags=self.OVERLAY_TAG)
+            back = "method"
+        if back:
+            self._overlay_button(40, 400, 224, 446, "Back", lambda: self._auth_step(back),
+                                 fill="#E6E9F5", text_colour=COL_TEXT, size=11)
+
+    def _auth_choose_phone(self):
+        self._auth_step("number")
+        if not self._auth["countries"]:
+            self._auth_job(tekurious_auth.countries, self._auth_got_countries)
+
+    def _auth_google_start(self):
+        a = self._auth
+        a.update(step="google", google=None, note="")
+        def got(reply, error):
+            if error is None:
+                a["google"] = reply
+                self.root.after(int(reply.get("interval", 5)) * 1000, self._auth_google_poll)
+        self._auth_job(google_auth.start, got)
+        self._draw_signin()
+
+    def _auth_google_poll(self):
+        a = self._auth
+        g = a.get("google")
+        if self.overlay != "signin" or a["step"] != "google" or not g:
+            return   # left the screen, or Back: stop asking
+        def answered(person, error):
+            if error is not None:
+                a["google"] = None
+            elif person is None:
+                self.root.after(int(g.get("interval", 5)) * 1000, self._auth_google_poll)
+            elif a["step"] == "google" and a.get("google") is g:
+                self._auth_signed_in("google:" + person["sub"], "google",
+                                     person.get("email") or "Google", person.get("name"))
+        self._auth_job(lambda: google_auth.poll(g["device_code"]), answered)
+
+    def _draw_signin_letters(self):
+        """A-Z, space and delete for the name: the student keyboard's layout."""
+        for r, row in enumerate(["ABCDEFGHIJ", "KLMNOPQRST", "UVWXYZ"]):
+            width, gap = 68, 4
+            x = (UI_W - (len(row) * width + (len(row) - 1) * gap)) / 2 if r < 2 else 40
+            y = 136 + r * 52
+            for letter in row:
+                self._overlay_button(x, y, x + width, y + 46, letter, lambda c=letter: self._auth_key(c),
+                                     fill="#FFFFFF", text_colour=COL_TEXT, radius=8, size=12)
+                x += width + gap
+            if r == 2:
+                self._overlay_button(x, y, x + 140, y + 46, "SPACE", lambda: self._auth_key(" "),
+                                     fill="#FFFFFF", text_colour=COL_TEXT, radius=8, size=10)
+                self._overlay_button(x + 144, y, x + 284, y + 46, "DELETE", self._auth_backspace,
+                                     fill="#E6E9F5", text_colour=COL_TEXT, radius=8, size=10)
+
+    def _auth_field(self):
+        return {"number": "digits", "code": "code", "name": "name"}[self._auth["step"]]
+
+    def _auth_key(self, char):
+        a, field = self._auth, self._auth_field()
+        limit = {"digits": 12, "code": 6, "name": 30}[field]
+        if len(a[field]) < limit:
+            a[field] += char
+            a["note"] = ""
+            self._draw_signin()
+
+    def _auth_backspace(self):
+        field = self._auth_field()
+        self._auth[field] = self._auth[field][:-1]
+        self._draw_signin()
+
+    def _auth_pick_country(self, index):
+        self._auth["country"] = index
+        self._draw_signin()
+
+    def _auth_set_minor(self, value):
+        self._auth.update(minor=value, consent=False)
+        self._draw_signin()
+
+    def _auth_toggle_consent(self):
+        self._auth["consent"] = not self._auth["consent"]
+        self._draw_signin()
+
+    def _auth_toggle_agree(self):
+        self._auth["agree"] = not self._auth["agree"]
+        self._draw_signin()
+
+    def _auth_step(self, step):
+        self._auth.update(step=step, note="", code="", google=None)
+        self._draw_signin()
+
+    def _auth_send(self):
+        a = self._auth
+        phone = self._auth_phone()
+        name = a["name"].strip().title() if a["agree"] else None
+        def sent(req, error):
+            if error is None:
+                a.update(req=req, step="code", code="", note="", cooldown=30)
+                self.root.after(1000, self._auth_tick)
+        self._auth_job(lambda: tekurious_auth.send_code(phone, name), sent)
+        self._draw_signin()
+
+    def _auth_tick(self):
+        # The resend cooldown the service asks for; it also answers 429.
+        a = self._auth
+        if self.overlay != "signin" or a["cooldown"] <= 0:
+            return
+        a["cooldown"] -= 1
+        if not a["busy"]:
+            self._draw_signin()
+        self.root.after(1000, self._auth_tick)
+
+    def _auth_verify(self):
+        a = self._auth
+        def checked(data, error):
+            if error is None:
+                self._auth_signed_in("phone:" + str(data.get("userId")), "phone", data.get("phone"),
+                                     a["name"].strip().title() or None,
+                                     refreshToken=data.get("refreshToken"))
+            elif error.code == "SIGNUP_REQUIRED":
+                a.update(step="name", note="", code="")
+        self._auth_job(lambda: tekurious_auth.verify(a["req"], a["code"]), checked)
+        self._draw_signin()
+
+    def _auth_sign_out(self):
+        device_login.sign_out()
+        print("[AUTH] Signed out.", flush=True)
+        self.show_signin()
+
     def show_profile_setup(self, profile=None):
         """The name-and-class screen. With `profile`, edits it instead of
         creating a new one.
@@ -7042,6 +7616,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._setup_name = (profile or {}).get("name", "") or ""
         self._setup_class = (profile or {}).get("class")
         self._setup_board = (profile or {}).get("board")
+        self._setup_language = languages.code_of(profile)
         self._draw_setup()
 
     def _draw_setup(self):
@@ -7055,6 +7630,15 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         # The panel ends at 461, and this row used to run to 462.
         glass = ui_asset("KG Activity", "Glass_BG.png")
         row_y = 406 if glass is not None else 416
+
+        # Home language, beside the heading: each tap is the next one. What
+        # she may speak besides English, and the extra letters to trace.
+        code = getattr(self, "_setup_language", languages.DEFAULT)
+        self._overlay_button(560, 28, 776, 72, languages.LANGUAGES[code][1],
+                             self._setup_next_language, fill="#FFFFFF",
+                             text_colour=COL_TEXT, size=13,
+                             sub=f"Home language: {languages.name(code)}  ▸",
+                             label_frac=0.40, sub_frac=0.78)
 
         # Name field
         self._round_rect(40, 84, 760, 124, 10, fill="#FFFFFF",
@@ -7139,7 +7723,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             self._overlay_button(40, row_y, 300, row_y + 46, save_label,
                                  self._setup_save if ready else None,
                                  fill=COL_INDIGO if ready else "#C7CEF0", size=13)
-        if profiles.list_profiles():
+        if (device_login.student_id() if device_login.current() else profiles.list_profiles()):
             if not self._art_button((262, row_y), ("Profile", "Edit.png"), "Back",
                                     self.show_profile_picker, COL_TEXT, 11):
                 self._overlay_button(316, row_y, 500, row_y + 46, "Back",
@@ -7187,6 +7771,7 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
                         if p.get("user_id") == user_id), None)
         name = (profile or {}).get("name", user_id)
         profiles.delete_profile(user_id)
+        device_login.forget_student(user_id)
         print(f"[PROFILE] Deleted {name} and their history.", flush=True)
         self.refresh_profile_chip()
         remaining = profiles.list_profiles()
@@ -7209,6 +7794,12 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         self._setup_name = self._setup_name[:-1]
         self._draw_setup()
 
+    def _setup_next_language(self):
+        codes = list(languages.LANGUAGES)
+        here = getattr(self, "_setup_language", languages.DEFAULT)
+        self._setup_language = codes[(codes.index(here) + 1) % len(codes)]
+        self._draw_setup()
+
     def _setup_pick_class(self, value):
         self._setup_class = value
         self._draw_setup()
@@ -7225,7 +7816,8 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             profile = profiles.update_profile(editing,
                                               name=self._setup_name.title().strip(),
                                               class_value=self._setup_class,
-                                              board=self._setup_board)
+                                              board=self._setup_board,
+                                              language=self._setup_language)
             if profile is None:
                 # The profile was deleted from under this screen. Nothing to
                 # write back to, so fall back to the picker rather than saving
@@ -7242,7 +7834,9 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         else:
             profile = profiles.create_profile(self._setup_name.title().strip(),
                                               self._setup_class,
-                                              board=self._setup_board)
+                                              board=self._setup_board,
+                                              language=self._setup_language)
+            device_login.link_student(profile["user_id"])   # this sign-in's student from now on
             print(f"[PROFILE] Created {profile['name']} (Class {profile['class']}).",
                   flush=True)
         self.refresh_profile_chip()
@@ -7265,27 +7859,27 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         else:
             kg.set_kg_active(False)
             self._clear_overlay()
+            if profile:
+                self.greet_by_time(profile)
 
     # ---------- Kindergarten ----------
     def show_kg_home(self, greet=False):
+        """The KG home on the new frame (ui_shell): the greeting and stars on
+        top, the six activities, and the tab bar -- Trace, Today's path,
+        Workbook and Test are under Learn now, Games under Play, and the
+        dashboard and Switch user under Me."""
         kg.set_kg_active(True)
         profile = profiles.active_profile() or {}
-        name = profile.get("name", "")
-        self._overlay_screen("kg_home", f"Hello {name}!" if name else "Hello!",
-                             "What would you like to do?", tint="#FFF9F0",
-                             backdrop=("KG Activity", "Glass_BG.png"),
-                             backdrop_at=(19, 20))
-        # Six activities in a 3x2 grid rather than two big cards. Each tile is
-        # 236x142, which is far past what a fingertip needs, and each one leads
-        # with a BIG GLYPH the child can recognise -- the words underneath are
-        # for whoever is sitting with them, because the child this is built for
-        # cannot read "Hindi alphabet".
+        offline = not netcheck.online()
+        self._shell("kg_home", "home", "No internet: Trace and Workbook still work (Learn)"
+                    if offline else None)
+        self._trace_return = self.show_kg_home
         tiles = [
             ("Spell a Word",  "Say it, then write it", "#7C3AED", "ABC",
              self.show_kg_spelling, "Learn to Epell.png"),
             ("A B C",         "English letters",        "#2563EB", "Aa",
              lambda: self.show_kg_alphabet("en"), "Eng Alp.png"),
-            ("क ख ग",         "हिंदी अक्षर",             "#DB2777", "अ",
+            ("\u0915 \u0916 \u0917", "\u0939\u093f\u0902\u0926\u0940 \u0905\u0915\u094d\u0937\u0930", "#DB2777", "\u0905",
              lambda: self.show_kg_alphabet("hi"), "Hindi Alp.png"),
             ("1 2 3",         "Counting",               "#059669", "12",
              self.show_kg_counting, "Numbers.png"),
@@ -7294,55 +7888,22 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
             ("Story Time",    "Sit back and listen",    "#F59E0B", "book",
              self.show_kg_story_picker, "Story.png"),
         ]
-        # Laid down by _overlay_screen above, before the greeting, so the
-        # wording sits on the panel rather than under it.
-        glass = ui_asset("KG Activity", "Glass_BG.png")
         for index, (label, sub, colour, glyph, command, art_name) in enumerate(tiles):
             col, row = index % 3, index // 3
+            x0, y0 = 30 + col * 250, 80 + row * 162
             art = ui_asset("KG Activity", art_name)
             if art is not None:
-                # 229x148 each, and each carries its own wording and picture, so
-                # nothing is written over them. Spaced to the artwork's size
-                # rather than the drawn tile's.
-                x0, y0 = 30 + col * 250, 92 + row * 156
                 self._overlay_seq += 1
                 tag = f"kgtile{self._overlay_seq}"
                 self._place_overlay_asset(art, x0, y0, tag)
                 self.canvas.tag_bind(tag, "<Button-1>", lambda e, c=command: c())
                 continue
-            x0 = 28 + col * 252
-            y0 = 96 + row * 158
-            tag = self._overlay_button(x0, y0, x0 + 236, y0 + 142, label, command,
+            tag = self._overlay_button(x0, y0, x0 + 229, y0 + 148, label, command,
                                        fill=colour, size=15, sub=sub,
                                        label_frac=0.62, sub_frac=0.82)
-            self._kg_tile_glyph(glyph, x0 + 118, y0 + 42, tag)
-
-        # Test sits apart from the six learning tiles, wide and on its own row,
-        # because it is a different kind of thing: the tiles teach, this one
-        # asks. Mixing it into the grid would have made it look like a seventh
-        # activity to wander into.
-        # Kept inside the panel: it ends at 461, and the row used to run to 464.
-        row_y = 406 if glass is not None else 412
-        self._overlay_button(30, row_y, 224, row_y + 50, "Test yourself",
-                             self.show_kg_test_picker, fill="#0EA5E9", size=13,
-                             sub="See what you have learned",
-                             label_frac=0.42, sub_frac=0.74)
-        # The workbook shares the test's row: both are the child DOING
-        # something rather than being shown it. See kg_workbook.
-        self._overlay_button(236, row_y, 430, row_y + 50, "Workbook",
-                             self.show_kg_workbook, fill="#F97316", size=13,
-                             sub="Match, add, colour and more",
-                             label_frac=0.42, sub_frac=0.74)
-        # Between the test and Switch user, because that is the order somebody
-        # sitting with the child reaches for them: try something, see how it
-        # went, hand the device to the next one.
-        self._overlay_button(446, row_y, 606, row_y + 50, "My dashboard",
-                             self.show_progress, fill="#4F46E5", size=11)
-        self._overlay_button(622, row_y, 770, row_y + 50, "Switch user",
-                             self.show_profile_picker, fill="#E6E9F5",
-                             text_colour=COL_TEXT, size=11)
-        if greet and name:
-            kg.kg_say(f"Hello {name}! What would you like to do today?", "warm")
+            self._kg_tile_glyph(glyph, x0 + 114, y0 + 42, tag)
+        if greet:
+            self.greet_by_time(profile)
 
     # ---------- keeping a record of what they did ----------
     def _kg_note(self, kind, topic, detail=None, score=None, out_of=None,
@@ -7898,19 +8459,11 @@ class TutorUI(kg_workbook.WorkbookScreens, dashboard.DashboardScreens,
         else:
             self._kg_class_button(self.KG_ROW_4[3], "Read titles",
                                   lambda: self._kg_read_titles(showing), size=11)
-        # Read out in full the FIRST time this page is opened, and after that
-        # only asked. A child who has just heard a story and pressed All
-        # stories does not need all eight titles read to them again to pick the
-        # next one -- they were listening ten seconds ago. The button is there
-        # for when they do.
-        already = getattr(self, "_kg_titles_read", set())
-        if (language, page) in already:
-            kg.kg_say("कौन सी कहानी सुनोगे?" if hindi
-                      else "Which story would you like?", "curious")
-        else:
-            already.add((language, page))
-            self._kg_titles_read = already
-            self._kg_read_titles(showing)
+        # Only asked, never the whole list read out unprompted: the user found
+        # eight titles in a row too long to sit through (2026-11-04). The
+        # "Read titles" button reads them for a child who wants them.
+        kg.kg_say("कौन सी कहानी सुनोगे?" if hindi
+                  else "Which story would you like?", "curious")
 
     def _kg_read_titles(self, titles):
         """Read the list out, numbered.

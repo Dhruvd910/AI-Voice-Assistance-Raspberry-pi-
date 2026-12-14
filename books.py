@@ -53,6 +53,7 @@ BOOKS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books_new"
 # downloaded nor searched even if it is sitting in the folder.
 WANTED_CLASSES = range(6, 13)
 SKIPPED_SUBJECTS = {"health and physical education", "arts", "hindi", "sanskrit"}
+CT_AI_CLASSES = range(3, 9)
 
 # How big a piece of a book is, in characters.
 #
@@ -1133,7 +1134,8 @@ def ingest_file(path, board=None, klass=None, subject=None, title=None):
     if klass is None:
         return 0, ("I cannot tell which class this book is for. Put it in a "
                    "folder called VI or class-6, or pass --class.")
-    if klass not in WANTED_CLASSES:
+    # CT & AI starts in Class 3, below the classes kept for every other subject.
+    if klass not in WANTED_CLASSES and not (subject == "CT & AI" and klass in CT_AI_CLASSES):
         return 0, f"Class {klass} is not one of the classes this device keeps"
     if subject.lower() in SKIPPED_SUBJECTS:
         return 0, f"{subject} books are skipped for now"
@@ -1811,6 +1813,10 @@ SUBJECT_WORDS = [
     ("home science", "Home Science"), ("biotechnology", "Biotechnology"),
     ("accountancy", "Accountancy"), ("statistics", "Statistics"),
     ("accountancy", "Accountancy"), ("business", "Business Studies"),
+    # CBSE's CT & AI course, Classes 3-8 from 2026-27. Not plain "artificial
+    # intelligence": the Class 9+ AI books are Skill Education.
+    ("computational thinking", "CT & AI"), ("ct ai", "CT & AI"), ("ctai", "CT & AI"),
+    ("ct and ai", "CT & AI"),
     ("computer", "Computer Science"), ("informatics", "Computer Science"),
     ("psychology", "Psychology"), ("sociology", "Sociology"),
     ("science", "Science"), ("vigyan", "Science"), ("curiosity", "Science"),

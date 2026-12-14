@@ -1,0 +1,607 @@
+{
+  "id": "biology.anatomy.digestive_system",
+  "name": "Human Digestive System",
+  "domain": "biology",
+  "subject": "anatomy",
+  "kind": "asset",
+  "asset": {
+    "file": "runtime/digestive_system.glb",
+    "format": "glb",
+    "units": "mm",
+    "lods": {
+      "high": "runtime/digestive_system.glb",
+      "low": "runtime/digestive_system_low.glb"
+    },
+    "origin_offset_mm": [
+      -4.651,
+      -106.847,
+      1073.859
+    ],
+    "cells": {
+      "high": 244356,
+      "low": 32198
+    },
+    "thumbnail": "metadata/thumbnail.png"
+  },
+  "source": {
+    "provider": "BodyParts3D",
+    "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+    "source_id": "FMA7152 (+14 related FMA concepts)",
+    "creator": "The Database Center for Life Science (DBCLS)",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "download_date": "2026-10-15",
+    "modification_status": "extracted+converted+decimated"
+  },
+  "source_detail": {
+    "database_license_page": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+    "concepts": {
+      "FMA14541": "cecum",
+      "FMA14542": "appendix",
+      "FMA14544": "rectum",
+      "FMA14545": "ascending colon",
+      "FMA14546": "transverse colon",
+      "FMA14547": "descending colon",
+      "FMA7131": "esophagus",
+      "FMA7148": "stomach",
+      "FMA7152": "alimentary system",
+      "FMA7197": "liver",
+      "FMA7198": "pancreas",
+      "FMA7202": "gallbladder",
+      "FMA7206": "duodenum",
+      "FMA7207": "jejunum",
+      "FMA7208": "ileum"
+    },
+    "processing": [
+      "element meshes merged per part (first claim wins; see biology/anatomy.py)",
+      "triangulated, cleaned, normals computed",
+      "centred on the origin (origin_offset_mm recovers source coordinates)",
+      "low LOD: decimate_pro keeping 12% of triangles"
+    ]
+  },
+  "educational": {
+    "grades": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "topics": [
+      "digestive system",
+      "digestion",
+      "nutrition"
+    ],
+    "scale_level": "organ",
+    "disclaimer": "Anatomical model (BodyParts3D). Colours are a teaching convention."
+  },
+  "aliases": [
+    "alimentary canal",
+    "digestion",
+    "digestive system",
+    "how is food digested",
+    "human digestive system",
+    "intestines",
+    "stomach and intestines",
+    "पाचन तंत्र"
+  ],
+  "parts": {
+    "esophagus": {
+      "name": "Oesophagus (food pipe)",
+      "description": "A muscular tube that pushes swallowed food down to the stomach by waves of squeezing (peristalsis).",
+      "color": "#d9a07a",
+      "aliases": [
+        "oesophagus",
+        "food pipe",
+        "gullet",
+        "ग्रासनली",
+        "भोजन नली"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7131"
+      ],
+      "source_elements": [
+        "FJ2563"
+      ]
+    },
+    "stomach": {
+      "name": "Stomach",
+      "description": "A muscular bag that churns food with acid and enzymes, turning it into a thick liquid.",
+      "color": "#e08a6a",
+      "aliases": [
+        "आमाशय",
+        "पेट"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7148"
+      ],
+      "source_elements": [
+        "FJ2564"
+      ]
+    },
+    "liver": {
+      "name": "Liver",
+      "description": "The largest gland in the body. It makes bile, which helps digest fats, and stores and cleans many substances in the blood.",
+      "color": "#8f3b2e",
+      "aliases": [
+        "यकृत",
+        "जिगर"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7197"
+      ],
+      "source_elements": [
+        "FJ1883",
+        "FJ1893",
+        "FJ1913",
+        "FJ1914",
+        "FJ1916",
+        "FJ2386",
+        "FJ2404",
+        "FJ2405",
+        "FJ2409",
+        "FJ2415",
+        "FJ2416",
+        "FJ2816",
+        "FJ2818",
+        "FJ2819",
+        "FJ2820",
+        "FJ2821",
+        "FJ2822",
+        "FJ2823",
+        "FJ2824",
+        "FJ3071",
+        "FJ3072",
+        "FJ3073",
+        "FJ3074",
+        "FJ3075",
+        "FJ3076",
+        "FJ3077",
+        "FJ3081",
+        "FJ3083",
+        "FJ3086",
+        "FJ3088",
+        "FJ3089",
+        "FJ3090",
+        "FJ3091",
+        "FJ3092",
+        "FJ3093",
+        "FJ3095",
+        "FJ3096",
+        "FJ3102",
+        "FJ3103",
+        "FJ3104",
+        "FJ3105",
+        "FJ3106",
+        "FJ3107",
+        "FJ3108",
+        "FJ3109",
+        "FJ3110",
+        "FJ3111",
+        "FJ3112",
+        "FJ3113",
+        "FJ3114",
+        "FJ3115",
+        "FJ3116",
+        "FJ3117",
+        "FJ3122",
+        "FJ3123",
+        "FJ3124",
+        "FJ3125",
+        "FJ3126",
+        "FJ3127",
+        "FJ3128"
+      ]
+    },
+    "gallbladder": {
+      "name": "Gall bladder",
+      "description": "A small bag under the liver that stores bile and squeezes it into the small intestine.",
+      "color": "#5f9e4a",
+      "aliases": [
+        "gall bladder",
+        "पित्ताशय"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7202"
+      ],
+      "source_elements": [
+        "FJ2817"
+      ]
+    },
+    "pancreas": {
+      "name": "Pancreas",
+      "description": "Makes digestive juice for the small intestine, and the hormone insulin that controls blood sugar.",
+      "color": "#e6c27a",
+      "aliases": [
+        "अग्न्याशय"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7198"
+      ],
+      "source_elements": [
+        "FJ1895",
+        "FJ1896",
+        "FJ2629",
+        "FJ2630"
+      ]
+    },
+    "cecum": {
+      "name": "Caecum",
+      "description": "A pouch where the small intestine joins the large intestine.",
+      "color": "#b98a6a",
+      "aliases": [
+        "caecum"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA14541"
+      ],
+      "source_elements": [
+        "FJ2599"
+      ]
+    },
+    "appendix": {
+      "name": "Appendix",
+      "description": "A small finger-shaped tube on the caecum. In humans it has no major role in digestion.",
+      "color": "#a8705a",
+      "aliases": [],
+      "available": true,
+      "source_concepts": [
+        "FMA14542"
+      ],
+      "source_elements": [
+        "FJ2565"
+      ]
+    },
+    "duodenum": {
+      "name": "Duodenum",
+      "description": "The first part of the small intestine, where bile and pancreatic juice join the food.",
+      "color": "#e9b48c",
+      "aliases": [],
+      "available": true,
+      "source_concepts": [
+        "FMA7206"
+      ],
+      "source_elements": [
+        "FJ2573"
+      ]
+    },
+    "jejunum": {
+      "name": "Jejunum",
+      "description": "The middle part of the small intestine, where most digested food is absorbed into the blood.",
+      "color": "#f0c09a",
+      "aliases": [],
+      "available": true,
+      "source_concepts": [
+        "FMA7207"
+      ],
+      "source_elements": [
+        "FJ2606",
+        "FJ2607",
+        "FJ2608",
+        "FJ2609",
+        "FJ2610",
+        "FJ2611",
+        "FJ2612",
+        "FJ2613",
+        "FJ2614",
+        "FJ2615",
+        "FJ2616",
+        "FJ2617",
+        "FJ2618",
+        "FJ2619",
+        "FJ2620",
+        "FJ2621",
+        "FJ2622",
+        "FJ2623",
+        "FJ2624",
+        "FJ2625",
+        "FJ2626",
+        "FJ2627",
+        "FJ2628"
+      ]
+    },
+    "ileum": {
+      "name": "Ileum",
+      "description": "The last part of the small intestine. Finger-like villi on its inner wall absorb nutrients.",
+      "color": "#e8b090",
+      "aliases": [
+        "villi"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA7208"
+      ],
+      "source_elements": [
+        "FJ2574",
+        "FJ2575",
+        "FJ2576",
+        "FJ2577",
+        "FJ2578",
+        "FJ2579",
+        "FJ2580",
+        "FJ2581",
+        "FJ2582",
+        "FJ2583",
+        "FJ2584",
+        "FJ2585",
+        "FJ2586",
+        "FJ2587",
+        "FJ2588",
+        "FJ2589",
+        "FJ2590",
+        "FJ2591",
+        "FJ2592",
+        "FJ2593",
+        "FJ2594",
+        "FJ2595",
+        "FJ2596",
+        "FJ2597",
+        "FJ2598",
+        "FJ2600",
+        "FJ2601",
+        "FJ2602",
+        "FJ2603",
+        "FJ2604",
+        "FJ2605"
+      ]
+    },
+    "colon": {
+      "name": "Colon (large intestine)",
+      "description": "The large intestine absorbs water and salts from what is left, forming solid waste.",
+      "color": "#c49a76",
+      "aliases": [
+        "large intestine",
+        "big intestine",
+        "बड़ी आंत"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA14545",
+        "FMA14546",
+        "FMA14547"
+      ],
+      "source_elements": [
+        "FJ2566",
+        "FJ2567",
+        "FJ2572"
+      ]
+    },
+    "rectum": {
+      "name": "Rectum",
+      "description": "Stores waste until it leaves the body through the anus.",
+      "color": "#a87f60",
+      "aliases": [
+        "मलाशय"
+      ],
+      "available": true,
+      "source_concepts": [
+        "FMA14544"
+      ],
+      "source_elements": [
+        "FJ2571"
+      ]
+    },
+    "mouth": {
+      "name": "Mouth and salivary glands",
+      "reason": "Not part of this model; digestion starts in the mouth, where saliva begins breaking down starch.",
+      "available": false
+    }
+  },
+  "groups": {
+    "small_intestine": [
+      "duodenum",
+      "jejunum",
+      "ileum"
+    ],
+    "large_intestine": [
+      "cecum",
+      "appendix",
+      "colon",
+      "rectum"
+    ],
+    "glands": [
+      "liver",
+      "gallbladder",
+      "pancreas"
+    ]
+  },
+  "group_aliases": {
+    "small_intestine": [
+      "small intestine",
+      "छोटी आंत"
+    ],
+    "large_intestine": [
+      "large intestine"
+    ]
+  },
+  "relationships": {
+    "parent": "biology.anatomy.human_body"
+  },
+  "capabilities": [
+    "rotate",
+    "zoom",
+    "hide",
+    "show",
+    "highlight",
+    "transparent",
+    "clip",
+    "explode",
+    "focus",
+    "label",
+    "measure",
+    "animate"
+  ],
+  "animations": [],
+  "view": {
+    "azimuth": 0.0,
+    "elevation": 0.0,
+    "up": "z",
+    "front": "-y"
+  },
+  "notes": [
+    "Colours tell the organs apart; they are not true tissue colours."
+  ],
+  "default_labels": [
+    "esophagus",
+    "stomach",
+    "liver",
+    "pancreas",
+    "jejunum",
+    "colon"
+  ],
+  "generated_on": "2026-10-15",
+  "files": {
+    "metadata/thumbnail.png": "c34ec692c484de3fcb994054c3d85281a5e90dcc0e23cba79bfbce06c2057537",
+    "original/bodyparts3d/FJ1883.obj": "305fb8169521520bd373a91e8825597d4dc8200e522e2239b520ca4d1bc67d6e",
+    "original/bodyparts3d/FJ1893.obj": "c92536c5059b17366769bfb48700bc3aa3d1500f9c0e21d94f9cd98e3e9372a6",
+    "original/bodyparts3d/FJ1895.obj": "fea8a371ac940fb8c5c13e9d459af6c2bd50e1b499f8989c63883a7db0f149ae",
+    "original/bodyparts3d/FJ1896.obj": "17213b1a13963da2a60c792ac6f4047268890f1836d9d03e0383f783b7b73312",
+    "original/bodyparts3d/FJ1913.obj": "a305c27d3f093693dcd36b79d17494eec4b854623abd5ef1bf9b8cfcc1924fef",
+    "original/bodyparts3d/FJ1914.obj": "48313d7172ce57ada4fecbaedf82ab5420193bf958b3d74e2397d03c129fa992",
+    "original/bodyparts3d/FJ1916.obj": "5d19f212509f20499e3a7c1f8c7e80d4bb84c0a0d4a0afcb42d4a0f6146c0b64",
+    "original/bodyparts3d/FJ2386.obj": "4669f05fe9d27ef45b2a183b8a21676314d3b11d9491cb497bd93487bf55133b",
+    "original/bodyparts3d/FJ2404.obj": "316a7b553981cafff7ac1279140251cff0c6a88d4cf91f5d729cdb02702405b8",
+    "original/bodyparts3d/FJ2405.obj": "dbeafcb261e23112037b6616d8ffd130f9c96d9e30e70d61855e2f7ef71fccc1",
+    "original/bodyparts3d/FJ2409.obj": "4662aac785711a9b0ca91b860720d018f4e61e8457e919722b68ce814bc27e84",
+    "original/bodyparts3d/FJ2415.obj": "f6f2d7c03cf24362c80741608d5e8bdcc1c259bd17aaf19fd2ab974be6220a3c",
+    "original/bodyparts3d/FJ2416.obj": "0e239c38accb79c114d9214e97cd2e8c96b29913c37725325e2942e1af2980ee",
+    "original/bodyparts3d/FJ2563.obj": "0bc2935e13650b9a5ea143dee97767e2dba0589eae92f0df4e01f3e2fce3c4b0",
+    "original/bodyparts3d/FJ2564.obj": "cb78c3f2214fd21a16fa6c9f2389b9aa874e9d3ce624c42b34d4563c31554c67",
+    "original/bodyparts3d/FJ2565.obj": "253d45e8f678603e82c29087ace8810e856f764fd254c20a5bba5bd8897c98d3",
+    "original/bodyparts3d/FJ2566.obj": "8c156d4b6c70b181ae7d5b181913f693948c38558a530996dbad0158993fb653",
+    "original/bodyparts3d/FJ2567.obj": "01227dde6807b83e2d2a4d1771765e5cb9f33d54719dbd1771b7245a5f7f7a4b",
+    "original/bodyparts3d/FJ2571.obj": "99a7fe3eb3f8aeb10b21b4eedde3a25df209cd80676cfb130f314cc731a8fcaf",
+    "original/bodyparts3d/FJ2572.obj": "66c493a453400d704e39950bbf468e70182c1e68090ac8a85099bfece42c9d35",
+    "original/bodyparts3d/FJ2573.obj": "d549d9857ced73b198cdde3ad2494e897b620884364588f8644d7f6fd74ae1cb",
+    "original/bodyparts3d/FJ2574.obj": "b6547b41e4102688005d102b63a853dc0dc5c2e34610672e8c0639a6b4c4d563",
+    "original/bodyparts3d/FJ2575.obj": "6be375a4887d1354e6b3e8e251e55f22da640e5b5f1f8a8224fd6678d1eda826",
+    "original/bodyparts3d/FJ2576.obj": "5e5687e8af2e373c06136c1020a24ab8803c6dc580197fc589a41f9faea4f40e",
+    "original/bodyparts3d/FJ2577.obj": "ee3f47d0554de48b943b4db2d0f6bc1ec584e6ade56f8ec74bb185d1bdbcf84e",
+    "original/bodyparts3d/FJ2578.obj": "390a30e04a95b41f2a243cc96cc584a463ce8d1accd9b20d459ff71385b29065",
+    "original/bodyparts3d/FJ2579.obj": "b82be69d1481aeab262e79b074b4eacb1f783ae2090cf42b7774b20209e7cf58",
+    "original/bodyparts3d/FJ2580.obj": "f45bc8e30afc5d0aa37e8bcf5e310f5b4716df2c21ae7ebea299c8ec183b5b8b",
+    "original/bodyparts3d/FJ2581.obj": "bde15b34176f21e9eb9f65f7c2c6746637d183a8f088200595443a1f5d4266d5",
+    "original/bodyparts3d/FJ2582.obj": "d48d46d478d409f78b8d68c0ac8848192669680c93f00efdf1aff3741ab1eddb",
+    "original/bodyparts3d/FJ2583.obj": "69cc9c8b12d7c12092fbe451f2ed68860e378ec2c46967a2b71ac2e8806838f5",
+    "original/bodyparts3d/FJ2584.obj": "7bfd148d820040c750592c12cb0c86411fead3701607dffd2c3895369c6c1c11",
+    "original/bodyparts3d/FJ2585.obj": "1263e4a01037f3348768686d364f9f590008dfee2f8dd78539964db91f4aa861",
+    "original/bodyparts3d/FJ2586.obj": "91b76f2902b8f280779820a305caf932cae577073952ba6d116be7a2f8a9243b",
+    "original/bodyparts3d/FJ2587.obj": "cd8315e26a28fce7c54233477704ed4ef1474d75572eb3e26e4e2e9ddc9c056d",
+    "original/bodyparts3d/FJ2588.obj": "b7cbb7897f8d57eb4a7169c32be00f5be796c1e7cc86e74aaec3ad193c677485",
+    "original/bodyparts3d/FJ2589.obj": "1d7695ab41a305eb349921c43dd720bf8016d23bf3859567370d9c339baf6722",
+    "original/bodyparts3d/FJ2590.obj": "73a877864b309b18fc7cb65db64d32baa9c058c9536b4b89fee097e2fc82dbae",
+    "original/bodyparts3d/FJ2591.obj": "dadd4bbb9dc091d2800e3f8d955d7766e5c86c2b854c34a6cd5c61a072d641a3",
+    "original/bodyparts3d/FJ2592.obj": "f5c18c8096976a2c19daa3d6c26cd0032ecec1691392d478b22f1d20c8273a1d",
+    "original/bodyparts3d/FJ2593.obj": "af8ebff2a50f5af91a8a54dac0fb2102850fe9415adb8a3d6893d3275c6736ff",
+    "original/bodyparts3d/FJ2594.obj": "70d6c0ad3390dbfccdda54d352f45b8156ab3255c2184072fecf2e974da01a5d",
+    "original/bodyparts3d/FJ2595.obj": "996e47dec84bf03f4ac007194b83e0eb4d5f511288288986a444fcb6140c1d1d",
+    "original/bodyparts3d/FJ2596.obj": "6dc16ba09ede9b97474595da2540e1268d98bfb10af952b0cc9e36231c3a505f",
+    "original/bodyparts3d/FJ2597.obj": "bdd01b5ff6a117a4a13f23e9f4a9ac390dfa6f0e7550464527c62cf4998dceb6",
+    "original/bodyparts3d/FJ2598.obj": "0efc0e799d28e9df3d0483c828ff9cd4b65db7e0da5fd5d157bf0d10959bd897",
+    "original/bodyparts3d/FJ2599.obj": "38a95d81d5bf9acc1f22b29c50f5d6ee23352dc013ac245d227b1eaf96c5aa28",
+    "original/bodyparts3d/FJ2600.obj": "14cbe0e74c698aace6e1ed1d95d9da60a494f215caf948d760a84441cb47ffda",
+    "original/bodyparts3d/FJ2601.obj": "af315559e744dcc9ba57c249ec3e7faae53f19211861731ba6cbb994d91061cf",
+    "original/bodyparts3d/FJ2602.obj": "7300e8d6bcefd3476479fecc61eb1f707806500c9a896934ac7248a6088a01d3",
+    "original/bodyparts3d/FJ2603.obj": "cdff2efd1e8a0acd13aafa6328043cc8f6e5b8a2b0831fb457af06e33d0d97ab",
+    "original/bodyparts3d/FJ2604.obj": "cbe476086c02ceced25590d0fcbb6f250e0361f6cac08dca6e743f5ada2b6872",
+    "original/bodyparts3d/FJ2605.obj": "3ad5c6f04a91c08332c264e9b7fea7839867ca1cada6d540d018ba75c64d49e9",
+    "original/bodyparts3d/FJ2606.obj": "89b5f2a7b84ce723f206eefd2ffedd8318fca2fd540ceddee173243fb57d9912",
+    "original/bodyparts3d/FJ2607.obj": "13bbe7d80aa85d7d25e1dad84b9c91842c64f25baa7d46c55950aac11cd12e94",
+    "original/bodyparts3d/FJ2608.obj": "f1699baa49100725b02d81bec5cbe9a344f08bbf04f66a335d77fae079230130",
+    "original/bodyparts3d/FJ2609.obj": "c666347a146576fef68f20a0108b3aaa4c64a4b47340fb4d438429a6878d7b0b",
+    "original/bodyparts3d/FJ2610.obj": "b99fd902532e7f255a4bbf324e8965adc3630544f981763357f1a3362bc8f2d1",
+    "original/bodyparts3d/FJ2611.obj": "f307128f506971b523b25c63df7d603561f283327f7cb7a027c69cbd05985abf",
+    "original/bodyparts3d/FJ2612.obj": "4caa419f277f7a7543a92becadeafdbb2ece3f7e9d423986edb0b2f5c72efd77",
+    "original/bodyparts3d/FJ2613.obj": "4050e67d24cc9e4682b006278584417b05b996501fc14fa1b9ac3e25924174a2",
+    "original/bodyparts3d/FJ2614.obj": "3a0fe667c05cf00349c0f0e6dee83af8f9612d2ab0a61cb393082acbd2f45273",
+    "original/bodyparts3d/FJ2615.obj": "d88c128830e798dd41d723687954fa148702362df7794cb8bff0e69e85fbac6b",
+    "original/bodyparts3d/FJ2616.obj": "39f4f1e9c3e1c6882e60b1e1386ca8b75b7877b7da247c7188868ddd891c9411",
+    "original/bodyparts3d/FJ2617.obj": "b590f94cbe6821b109ecb7d6db1f0a7ba34c696c7618187c3c93ce732317a31d",
+    "original/bodyparts3d/FJ2618.obj": "dba020a6ad5d06cefef0bd468aa2767ff642f8fa9fe8d9907ad7d4d8031358a6",
+    "original/bodyparts3d/FJ2619.obj": "9f4394a95d24321b3c19f7cf41744a10db1fc8cb8b180c11c89ca15a01c0b920",
+    "original/bodyparts3d/FJ2620.obj": "e44f63bc62ff749cb53c1e7a914e6ab6284e82adbdfc4117c6c62092de4d2ecc",
+    "original/bodyparts3d/FJ2621.obj": "fa44e8a3155ccd5c6c98b111a28de4727654ddc5a2ff7a22dd0a50e6efe3ab76",
+    "original/bodyparts3d/FJ2622.obj": "005ab831ac1e943836bbab604e1d65977d4c386e593e3644e78f5361ed027cbf",
+    "original/bodyparts3d/FJ2623.obj": "38ecee2c5b418641b9399e91f493db87abba6b6a1e8cf9250fcdc295491f025d",
+    "original/bodyparts3d/FJ2624.obj": "732a475c4d81228ac54222aa259390d259d2d0f86453777fd23c670a1123a626",
+    "original/bodyparts3d/FJ2625.obj": "668459db84a25f6301edb716439c81a58532ccda4e763f4235da6ea1248163fe",
+    "original/bodyparts3d/FJ2626.obj": "35124a0a754ebdf402a38f8e8d2193dde0c91bbb4cd851163fed49dba2747b8c",
+    "original/bodyparts3d/FJ2627.obj": "994297bdf2c25126db37d5afae74cb9cec76550c4adb6748a7c1f906a2ffab03",
+    "original/bodyparts3d/FJ2628.obj": "be71bf232347b0d1188112f4ded90d1efe15b6672b6d17cdf4728c661da9b732",
+    "original/bodyparts3d/FJ2629.obj": "a1b00fb55bd8f6f40f2eee606730f9e72daefb4b6b36f6d0207791b64d291669",
+    "original/bodyparts3d/FJ2630.obj": "50cee3fbe96c857f11a9de653e603ecd0b24b2a9b1d3cc1e53c711ca2ae2b6cc",
+    "original/bodyparts3d/FJ2816.obj": "81c86ccdd356c27a960f957f49b4ea883d22d7e75fef29aa794e154d4f5da51e",
+    "original/bodyparts3d/FJ2817.obj": "625af13ef374a4df98eb5e51f9c2201a1436ca33168ce4deb277ce811c3fb8c8",
+    "original/bodyparts3d/FJ2818.obj": "773b11b267fd680f399e0dbc71217aef981c6f8ee2a2273723481edc5864ee8a",
+    "original/bodyparts3d/FJ2819.obj": "ba7174ecd641887a57116848661d56c2c377659cc3aca4235132e8f548bbd8b9",
+    "original/bodyparts3d/FJ2820.obj": "af49d0747496fb3008b7b33be23ea1c169bb4667ccfad0fa0208d42390737c22",
+    "original/bodyparts3d/FJ2821.obj": "13886d9c2d473e121e27083fa03218fe22e4a75aab3402dcf53754a1375948f9",
+    "original/bodyparts3d/FJ2822.obj": "8f64d0c177586089610214a5a32a189a6a659ca2770b15d193c9255667c8afd2",
+    "original/bodyparts3d/FJ2823.obj": "a89dd2a52ffee337e9777376d1235330463577331fc7f18a40ccf8bc6c99a8d0",
+    "original/bodyparts3d/FJ2824.obj": "2f5e34fceea6c8b718bd3f50a125bf24c434ae7eb3d925b9795b0585272c1349",
+    "original/bodyparts3d/FJ3071.obj": "818576ec6fe49301bb43a34df894f22b6e2af846c59ed5a41ba826e2e66dd0df",
+    "original/bodyparts3d/FJ3072.obj": "0e5ec3bfde87ac0924359c11e59f62a1559fc8692ac4c40c54049c3eb5f1c712",
+    "original/bodyparts3d/FJ3073.obj": "d5a6c22e5680ecf272e36b26bc387279e76d99ea7e6cd0637b69570b6da1159a",
+    "original/bodyparts3d/FJ3074.obj": "8de7ebf4db8679e5db99cdedceb59df6a43c4e33e4cf707e1e4666cd6e50679b",
+    "original/bodyparts3d/FJ3075.obj": "d0aa3b26c1866580abbfa1f9bf44b4d2bc9302ddda0838605b738a3eea912597",
+    "original/bodyparts3d/FJ3076.obj": "45223049350ffe29c9b4842c832efa9248fb60bc16955db35fbfd3b7953ba8da",
+    "original/bodyparts3d/FJ3077.obj": "67bd46a0f91ca9d635f6d7750e96452a72586dc7df2b592be7198ac3d28fe72b",
+    "original/bodyparts3d/FJ3081.obj": "bf69f9eb22bdde959860b0c2f13e00399126f69cc3e608dcf2fa364950d0a467",
+    "original/bodyparts3d/FJ3083.obj": "2d5997d5b9ac3ef4bc8461779eed5fe77feadcd0c3ef21bea43f9ee2cb73e90c",
+    "original/bodyparts3d/FJ3086.obj": "974e8d71edc4a0de74480bc4f4a3431082daf60922109f3a0f644d9f953b4af5",
+    "original/bodyparts3d/FJ3088.obj": "b4d46c97bc201e818a86f794a3d3342c99252770eb828465d3a39129adeec44c",
+    "original/bodyparts3d/FJ3089.obj": "8fcc701eabba3de0ed5c7796dc668d78286150901081abd44a69f1a0757de02f",
+    "original/bodyparts3d/FJ3090.obj": "08269713ea808adcc06cddeedfc5a6560e402518a7ea8feab456d2a6618656b4",
+    "original/bodyparts3d/FJ3091.obj": "e9d8c27658e99f33f81f8babae551404b526b5eec7814befd73157966dedd8e6",
+    "original/bodyparts3d/FJ3092.obj": "4e0facfaf6fcf60d1709143982ed5c40dc45fadbb39cc61262908bf12d2a2ac6",
+    "original/bodyparts3d/FJ3093.obj": "5eee760c2aec02f46a9976870c184f1ec61079155bf92f67b59cf962c3803a7f",
+    "original/bodyparts3d/FJ3095.obj": "e53e52448e647cb04154eb2f1f1ae1823c9672aa495d369a0dacf36408675f21",
+    "original/bodyparts3d/FJ3096.obj": "c4f34b49d7a1b657ac99631a0614b283ff3cff231bfcb4d41a5ed48b4c8ab15b",
+    "original/bodyparts3d/FJ3102.obj": "34942cd65cf922f32fdacf165ceab2f35a90f074a2bf3e342abe5d4b8b90ce80",
+    "original/bodyparts3d/FJ3103.obj": "651f3eea6af28fc2fc9ae0431260661bc9709b1bfda5d3cd56475fbb330bf3cd",
+    "original/bodyparts3d/FJ3104.obj": "8a78e25b0446fe08a18ae2c55c021951640274f8a5194205ee5d7d6ba691f7cf",
+    "original/bodyparts3d/FJ3105.obj": "ca3519645aec712c6f25749609888241124ca9047063a352b77279d19b61a47e",
+    "original/bodyparts3d/FJ3106.obj": "6a915804cff8434c4cddc3cb21ae643480fbee3eb6b0838037d51c4d1c1148e4",
+    "original/bodyparts3d/FJ3107.obj": "0cb461fc8492d383e8acfb946d9fbf568b011644b9855b1c65059253d66398b3",
+    "original/bodyparts3d/FJ3108.obj": "751c75af681299c75f8424a589e0aade0d1c15e31056ad2ed48d3ccd70a24c83",
+    "original/bodyparts3d/FJ3109.obj": "37a65eb6bdb90b815de604952b35649a4b7433c34dc2cb1b099889a83a4f4bc4",
+    "original/bodyparts3d/FJ3110.obj": "b562dd3f3bcf6a520d382ce41aa95536b37568949aec3c3ed23226a682f0743b",
+    "original/bodyparts3d/FJ3111.obj": "be81ba12835c12dcfc80ec9bff9afac3bfb0508b3cad4063de981caa60dfee0c",
+    "original/bodyparts3d/FJ3112.obj": "86d033cb87c87b08a0a387c9b40b94ae3507af62aa969ec9b3f81b2a827a513f",
+    "original/bodyparts3d/FJ3113.obj": "cf50d8358b5612e561d32099f85e46826a1e2eec087d6326adbbebc477bb1d19",
+    "original/bodyparts3d/FJ3114.obj": "a234049c9964ccf5042b9b20030c08824ac58ec80b758a2546f3027533c86706",
+    "original/bodyparts3d/FJ3115.obj": "0b91de2f1433e506092600fbc25ddca37b9c5254858196de31b3c9b69f9ba4e6",
+    "original/bodyparts3d/FJ3116.obj": "3fa2c973eb6a00e00972035a8926794f03e7b04cccf0ec4fa80ee30e85170f29",
+    "original/bodyparts3d/FJ3117.obj": "ba48e5808de07cdaf52ef051062651be5db56862f305f6648d0537938dd41b23",
+    "original/bodyparts3d/FJ3122.obj": "ff00a9830cf1ab18c4de3186ddce1920d62daffe57ec51d6adc6bd64cd13beab",
+    "original/bodyparts3d/FJ3123.obj": "67c97c70cce9aed074743d4b3ceba046d34e1d3b05bc5ca35e39a37499e7a66d",
+    "original/bodyparts3d/FJ3124.obj": "a5427ce74353d9c3a2eb535961c78e5aae25a6d57a1e35100c304b000b906403",
+    "original/bodyparts3d/FJ3125.obj": "adf3f9e59b7f0823541a33214fd1b0c127c7cb9d917b48a7fd3075522a74cd9d",
+    "original/bodyparts3d/FJ3126.obj": "c21b4c470358525f91162c4a0bff632f6bd25e09d2ad1b6df10ef2df09cb54b8",
+    "original/bodyparts3d/FJ3127.obj": "8e265e380cefb97c042957abc9c65180dcc59669dcd91888008483a2b601353f",
+    "original/bodyparts3d/FJ3128.obj": "c5586090113b7e556268612565d98737aca9eeceddd11c8d070110f883e00932",
+    "processed/appendix.vtp": "15ec3b47839b92292ee9f56c5539e27abdb28fd08d1cf45d6edc0793cbb1acf0",
+    "processed/cecum.vtp": "e43198c263d3461fbfe7b4a4d203628f482f25da8609ac45048397071ec19afc",
+    "processed/colon.vtp": "aedba2f5c2e25ce0cf1ee558f981a4fd319cf078c01ff6159625fb2a08532e17",
+    "processed/duodenum.vtp": "0b55efd0deb7167255ae3740caf6450333336a5d56959e44347cd6f231e909fc",
+    "processed/esophagus.vtp": "4a49122498b17bd97ea8e97a4223fa8eb0f989754c19ebb08e4fbd12b2231fa3",
+    "processed/gallbladder.vtp": "b85e5246c3cd96e01bce5c651b76dc242d678ff6888db3b1ad047a66a5ea4f8e",
+    "processed/ileum.vtp": "3437afd5f480138cf4bba8d1988180de2a6e9736e01d8e7699b89dd6b428d665",
+    "processed/jejunum.vtp": "08ef081007bf7f326a69bd2d35d4dadfc1b63312120e8904ed20e5b8d84cd4ab",
+    "processed/liver.vtp": "33b0513b7fcecf1b98586787f03c599ddde12537a2a3ed3f4ebe73d1df48fde3",
+    "processed/pancreas.vtp": "b02a84679f7024daac84f21a8bcef6596f7f2a508e4d705220a99b6125425140",
+    "processed/rectum.vtp": "7a0b81db030250122e2f8750b5226bd09e024b97271ad71215318db6530bef2a",
+    "processed/stomach.vtp": "32793ab38be6e2b3ea38972cd263d3c250529860333166ef19de6e37d24f4cf8",
+    "runtime/digestive_system.glb": "7717bba12da7a72fd83db985818feb91c622b969afcb08a9f16c87be7470cb32",
+    "runtime/digestive_system_low.glb": "0330f399056477562ae3de05800376a4319bc37d884561306e8b146a82fb56ad"
+  }
+}

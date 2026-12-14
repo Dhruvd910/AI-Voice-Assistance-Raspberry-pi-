@@ -1,0 +1,46 @@
+# mynobi.in serves the pages and the API from one place, so there is no
+# cross-site call and no second address to look up. Caddy gets and renews the
+# HTTPS certificates by itself once the domain points at this server.
+(site) {
+	encode zstd gzip
+	handle /api/* {
+		# Her reply streams sentence by sentence: pass every line on at once.
+		reverse_proxy api:8090 {
+			flush_interval -1
+		}
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+	# Everything is checked again on each visit (a 304 when unchanged), so a
+	# new mascot or page is seen at once; only the big 3D recordings and models
+	# are kept for a day without asking.
+	@media path /media3d/* *.mp4 *.glb *.gltf *.drc
+	header @media Cache-Control "public, max-age=86400"
+	@other not path /api/* /media3d/* *.mp4 *.glb *.gltf *.drc
+	header @other Cache-Control "no-cache"
+	header Permissions-Policy "microphone=(self), camera=(self)"
+	header X-Content-Type-Options nosniff
+}
+
+# 3-108-162-179.sslip.io is a free name that always means this server's
+# address: a real HTTPS certificate (so the microphone and camera work) while
+# mynobi.in is not pointing here yet.
+mynobi.in, www.mynobi.in, 3-108-162-179.sslip.io {
+	import site
+}
+
+# The bare address has no certificate, and browsers allow no microphone or
+# camera without one: send it to the HTTPS name.
+http://3.108.162.179 {
+	redir https://3-108-162-179.sslip.io{uri} permanent
+}
+
+# BhashaBuddy (its own container, bhashabuddy/web/aws in the BhashaBuddy repo).
+buddy.mynobi.in, buddy.3-108-162-179.sslip.io {
+	encode zstd gzip
+	reverse_proxy bhashabuddy:8000
+	header Permissions-Policy "microphone=(self)"
+	header X-Content-Type-Options nosniff
+}

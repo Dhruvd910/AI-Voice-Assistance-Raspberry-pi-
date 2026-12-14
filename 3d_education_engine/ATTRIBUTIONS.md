@@ -13,6 +13,22 @@ asset. Do not edit by hand: change the asset's manifest and rebuild.
   - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
   - Retrieved: 2026-09-25; modifications: extracted+converted+decimated
 
+### `biology.anatomy.digestive_system`
+
+- **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International**
+  - Source: BodyParts3D — [FMA7152 (+14 related FMA concepts)](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip)
+  - Creator: The Database Center for Life Science (DBCLS)
+  - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+  - Retrieved: 2026-10-15; modifications: extracted+converted+decimated
+
+### `biology.anatomy.eye`
+
+- **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International**
+  - Source: BodyParts3D — [FMA12514 (+7 related FMA concepts)](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip)
+  - Creator: The Database Center for Life Science (DBCLS)
+  - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+  - Retrieved: 2026-10-15; modifications: extracted+converted+decimated
+
 ### `biology.anatomy.heart`
 
 - **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International**
@@ -29,6 +45,14 @@ asset. Do not edit by hand: change the asset's manifest and rebuild.
   - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
   - Retrieved: 2026-09-25; modifications: extracted+converted+decimated
 
+### `biology.anatomy.respiratory_system`
+
+- **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International**
+  - Source: BodyParts3D — [FMA7158 (+9 related FMA concepts)](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip)
+  - Creator: The Database Center for Life Science (DBCLS)
+  - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+  - Retrieved: 2026-10-15; modifications: extracted+converted+decimated
+
 ### `biology.anatomy.skeleton`
 
 - **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International**
@@ -36,6 +60,14 @@ asset. Do not edit by hand: change the asset's manifest and rebuild.
   - Creator: The Database Center for Life Science (DBCLS)
   - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
   - Retrieved: 2026-09-25; modifications: extracted+converted+decimated
+
+### `biology.anatomy.urinary_system`
+
+- **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International**
+  - Source: BodyParts3D — [FMA7159 (+8 related FMA concepts)](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip)
+  - Creator: The Database Center for Life Science (DBCLS)
+  - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+  - Retrieved: 2026-10-15; modifications: extracted+converted+decimated
 
 ### `biology.protein.haemoglobin`
 

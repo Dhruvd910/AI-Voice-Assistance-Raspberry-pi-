@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "model_id": "solar_system_v1",
+ "topic_id": "solar_system",
+ "title": "Solar System",
+ "title_hi": "सौर मंडल",
+ "subject": "space science",
+ "topic": "the solar system",
+ "summary": "The Sun and the eight planets that orbit it.",
+ "aliases": [
+  "solar system",
+  "planets",
+  "the planets",
+  "sun and planets",
+  "सौर मंडल",
+  "ग्रह"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Teaching layout: sizes and distances cannot both be to scale on one screen. Tap 'True sizes' to see the planets' real sizes compared with each other.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "solar_system"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet)",
+ "components": [
+  {
+   "id": "sun",
+   "label": "Sun",
+   "label_hi": "सूर्य",
+   "mesh_names": [
+    "sun"
+   ],
+   "description": "Our star: a huge ball of hot gas that gives light and heat to all the planets.",
+   "function": "",
+   "facts": [
+    "It holds 99.8% of the Solar System's mass."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#FDB813",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "mercury",
+   "label": "Mercury",
+   "label_hi": "बुध",
+   "mesh_names": [
+    "mercury"
+   ],
+   "description": "The smallest planet and closest to the Sun. A year there is only 88 Earth days.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#9C9C9C",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "venus",
+   "label": "Venus",
+   "label_hi": "शुक्र",
+   "mesh_names": [
+    "venus"
+   ],
+   "description": "The hottest planet (about 465 °C), because its thick carbon dioxide air traps heat.",
+   "function": "",
+   "facts": [
+    "It spins backwards compared with most planets."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#E3BB76",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "earth",
+   "label": "Earth",
+   "label_hi": "पृथ्वी",
+   "mesh_names": [
+    "earth"
+   ],
+   "description": "Our home, the only planet known to have life and liquid water on its surface.",
+   "function": "",
+   "facts": [
+    "It has one Moon."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#3B7DD8",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "mars",
+   "label": "Mars",
+   "label_hi": "मंगल",
+   "mesh_names": [
+    "mars"
+   ],
+   "description": "The red planet: its soil has iron oxide (rust). It has the tallest volcano, Olympus Mons.",
+   "function": "",
+   "facts": [
+    "Perseverance rover is exploring it."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#C1440E",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "jupiter",
+   "label": "Jupiter",
+   "label_hi": "बृहस्पति",
+   "mesh_names": [
+    "jupiter"
+   ],
+   "description": "The largest planet, a gas giant. Its Great Red Spot is a storm bigger than Earth.",
+   "function": "",
+   "facts": [
+    "It has 95 known moons."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#C99E6A",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "saturn",
+   "label": "Saturn",
+   "label_hi": "शनि",
+   "mesh_names": [
+    "saturn"
+   ],
+   "description": "A gas giant famous for its bright rings of ice and rock.",
+   "function": "",
+   "facts": [
+    "It is less dense than water."
+   ],
+   "terms": [],
+   "aliases": [],
+   "color": "#E3D199",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "uranus",
+   "label": "Uranus",
+   "label_hi": "अरुण",
+   "mesh_names": [
+    "uranus"
+   ],
+   "description": "An ice giant that spins tipped on its side.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#9FD8E0",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "neptune",
+   "label": "Neptune",
+   "label_hi": "वरुण",
+   "mesh_names": [
+    "neptune"
+   ],
+   "description": "The farthest planet, an ice giant with the fastest winds in the Solar System.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#4166F5",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  }
+ ],
+ "groups": {
+  "inner_planets": [
+   "mercury",
+   "venus",
+   "earth",
+   "mars"
+  ],
+  "outer_planets": [
+   "jupiter",
+   "saturn",
+   "uranus",
+   "neptune"
+  ]
+ },
+ "guided": [
+  {
+   "component_id": "sun",
+   "say": "At the centre is the Sun."
+  },
+  {
+   "component_id": "earth",
+   "say": "Earth is the third planet."
+  },
+  {
+   "component_id": "jupiter",
+   "say": "Jupiter is the biggest."
+  },
+  {
+   "component_id": "saturn",
+   "say": "Saturn has the brightest rings."
+  },
+  {
+   "component_id": "neptune",
+   "say": "Neptune is farthest away."
+  }
+ ],
+ "cutaway": {},
+ "scale_note": "Two modes: 'teaching' (distances compressed, sizes enlarged) and 'true sizes' (planet sizes in true ratio to each other, distances still compressed).",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}

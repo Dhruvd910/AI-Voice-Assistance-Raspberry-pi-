@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "model_id": "trilobite_si_v1",
+ "topic_id": "trilobite",
+ "title": "Trilobite Fossil",
+ "title_hi": "ट्राइलोबाइट जीवाश्म",
+ "subject": "life science",
+ "topic": "fossils",
+ "summary": "Trilobites were sea animals with hard, jointed shells, related to insects and crabs. They lived for about 270 million years and died out 252 million years ago.",
+ "aliases": [
+  "trilobite",
+  "trilobites",
+  "fossil",
+  "fossils",
+  "जीवाश्म"
+ ],
+ "visualization_type": "interactive_3d",
+ "asset": {
+  "kind": "remote",
+  "format": "glb",
+  "url": "https://3d-api.si.edu/content/document/3d_package:fcec58e8-ac1f-425d-9d83-8b16ca72b60c/nmnh-116112_w9k-150k-1024-low.glb",
+  "size_bytes": 693144,
+  "sha256": "09385e0eee46a08deb4bc024c813b0adf8544564120330cc1d4c6ae21b1b540a",
+  "draco": true
+ },
+ "license": {
+  "id": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Smithsonian Institution (NMNH Paleobiology), Open Access, CC0. Record ld1-1643414734068-1643414743831-0.",
+  "source": "Smithsonian 3D (Open Access)",
+  "source_url": "https://3d.si.edu/"
+ },
+ "reference": "Smithsonian Open Access record ld1-1643414734068-1643414743831-0",
+ "components": [],
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "licence_checked": "Open Access record ld1-1643414734068-1643414743831-0: usage CC0"
+ },
+ "fidelity_note": "A 3D scan of the real museum object (Smithsonian). It is one piece: turn and zoom it to look closely."
+}

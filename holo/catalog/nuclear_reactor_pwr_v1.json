@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "model_id": "nuclear_reactor_pwr_v1",
+ "topic_id": "nuclear_reactor",
+ "title": "Nuclear Power Plant (PWR)",
+ "title_hi": "परमाणु बिजलीघर",
+ "subject": "physics",
+ "topic": "nuclear energy",
+ "summary": "A pressurised-water reactor: heat from splitting uranium makes steam, which spins a turbine to make electricity.",
+ "aliases": [
+  "nuclear reactor",
+  "nuclear power plant",
+  "nuclear power",
+  "nuclear energy",
+  "how does a nuclear reactor work",
+  "atomic power plant",
+  "परमाणु रिएक्टर"
+ ],
+ "visualization_type": "schematic_3d",
+ "fidelity_note": "Schematic cutaway of a pressurised-water reactor (the most common type). Not a model of any real plant; parts simplified and not to scale.",
+ "asset": {
+  "kind": "procedural",
+  "builder": "nuclear_reactor"
+ },
+ "license": {
+  "id": "original-work (part of Liza)",
+  "url": "",
+  "attribution": "Drawn in code for Liza",
+  "source": "procedural",
+  "source_url": ""
+ },
+ "reference": "NCERT Class 10 Science Ch. 14 'Sources of Energy'; US NRC 'Pressurized Water Reactors'",
+ "components": [
+  {
+   "id": "containment",
+   "label": "Containment building",
+   "label_hi": "",
+   "mesh_names": [
+    "containment"
+   ],
+   "description": "A thick steel-and-concrete dome around the reactor that keeps radiation in.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#A0AEC0",
+   "parent_id": null,
+   "major": false,
+   "outer": true
+  },
+  {
+   "id": "reactor_vessel",
+   "label": "Reactor pressure vessel",
+   "label_hi": "",
+   "mesh_names": [
+    "reactor_vessel"
+   ],
+   "description": "A thick steel tank holding the core and the water around it under very high pressure.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#718096",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "fuel_core",
+   "label": "Fuel core",
+   "label_hi": "",
+   "mesh_names": [
+    "fuel_core"
+   ],
+   "description": "Rods of uranium fuel. Uranium-235 nuclei split (fission), releasing a lot of heat.",
+   "function": "Makes heat by nuclear fission.",
+   "facts": [
+    "1 kg of uranium-235 can release about as much energy as burning ~2,700 tonnes of coal."
+   ],
+   "terms": [
+    "fission",
+    "chain reaction"
+   ],
+   "aliases": [
+    "fuel rods",
+    "core",
+    "uranium"
+   ],
+   "color": "#F6AD55",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "control_rods",
+   "label": "Control rods",
+   "label_hi": "",
+   "mesh_names": [
+    "control_rods"
+   ],
+   "description": "Rods that soak up neutrons. Lowering them slows the chain reaction; raising them speeds it up.",
+   "function": "Control the rate of fission.",
+   "facts": [],
+   "terms": [
+    "neutron absorber"
+   ],
+   "aliases": [
+    "control rod"
+   ],
+   "color": "#2D3748",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "primary_loop",
+   "label": "Primary coolant loop",
+   "label_hi": "",
+   "mesh_names": [
+    "primary_loop"
+   ],
+   "description": "Water pumped through the core takes the heat away. High pressure stops it boiling.",
+   "function": "Carries heat from the core.",
+   "facts": [],
+   "terms": [
+    "coolant",
+    "moderator"
+   ],
+   "aliases": [
+    "coolant",
+    "primary coolant"
+   ],
+   "color": "#E53E3E",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "pressurizer",
+   "label": "Pressuriser",
+   "label_hi": "",
+   "mesh_names": [
+    "pressurizer"
+   ],
+   "description": "Keeps the primary water at high pressure so it stays liquid even at about 300 °C.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#C53030",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "steam_generator",
+   "label": "Steam generator",
+   "label_hi": "",
+   "mesh_names": [
+    "steam_generator"
+   ],
+   "description": "Hot primary water passes through tubes and boils separate water into steam, without the two mixing.",
+   "function": "Makes steam.",
+   "facts": [],
+   "terms": [
+    "heat exchanger"
+   ],
+   "aliases": [
+    "boiler"
+   ],
+   "color": "#D69E2E",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "turbine",
+   "label": "Turbine",
+   "label_hi": "",
+   "mesh_names": [
+    "turbine"
+   ],
+   "description": "Steam pushes on blades and spins the turbine.",
+   "function": "Turns heat energy into motion.",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#4A5568",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "generator",
+   "label": "Generator",
+   "label_hi": "",
+   "mesh_names": [
+    "generator"
+   ],
+   "description": "The spinning turbine turns a generator, which makes electricity.",
+   "function": "Makes electricity.",
+   "facts": [],
+   "terms": [
+    "electromagnetic induction"
+   ],
+   "aliases": [],
+   "color": "#3182CE",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  },
+  {
+   "id": "condenser",
+   "label": "Condenser",
+   "label_hi": "",
+   "mesh_names": [
+    "condenser"
+   ],
+   "description": "Cools the used steam back into water so it can be pumped round again.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#63B3ED",
+   "parent_id": null,
+   "major": false,
+   "outer": false
+  },
+  {
+   "id": "cooling_tower",
+   "label": "Cooling tower",
+   "label_hi": "",
+   "mesh_names": [
+    "cooling_tower"
+   ],
+   "description": "Gets rid of waste heat. The cloud you see is water vapour, not smoke.",
+   "function": "",
+   "facts": [],
+   "terms": [],
+   "aliases": [],
+   "color": "#CBD5E0",
+   "parent_id": null,
+   "major": true,
+   "outer": false
+  }
+ ],
+ "groups": {},
+ "guided": [
+  {
+   "component_id": "whole",
+   "say": "This is a schematic of a pressurised-water nuclear power plant."
+  },
+  {
+   "component_id": "fuel_core",
+   "say": "In the core, uranium atoms split and release heat."
+  },
+  {
+   "component_id": "control_rods",
+   "say": "Control rods soak up neutrons to control the reaction."
+  },
+  {
+   "component_id": "primary_loop",
+   "say": "Water carries the heat away..."
+  },
+  {
+   "component_id": "steam_generator",
+   "say": "...and boils other water into steam."
+  },
+  {
+   "component_id": "turbine",
+   "say": "Steam spins the turbine..."
+  },
+  {
+   "component_id": "generator",
+   "say": "...which turns the generator to make electricity."
+  },
+  {
+   "component_id": "cooling_tower",
+   "say": "The cooling tower gets rid of leftover heat."
+  }
+ ],
+ "cutaway": {
+  "type": "transparent_outer"
+ },
+ "scale_note": "",
+ "verification": {
+  "status": "verified",
+  "checked_on": "2026-10-15",
+  "mesh_names_checked": "built by the viewer's procedural builder; self-test checks every component"
+ }
+}
