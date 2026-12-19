@@ -38,6 +38,8 @@ from PIL import Image, ImageDraw, ImageFilter
 import science
 # Worked solutions, step by step. A leaf of the same shape as science.
 import solution
+# Problem and difference cards, after Aristotle's board -- teach_card.py.
+import teach_card
 
 # The size everything is drawn at. The board shows it scaled down and the
 # full-screen view shows it nearly one-to-one, so one render serves both and the
@@ -3026,6 +3028,10 @@ KINDS = {
     # and never by an image model, for the reason science.py gives: a picture
     # of a sum can be wrong in a way the child cannot see.
     "solution": solution.board_image,
+    # A question dressed in what they like, and two look-alikes side by side.
+    # Live while up: the box she is saying lights, their answer is written in.
+    "problem": teach_card.board_image("problem"),
+    "difference": teach_card.board_image("difference"),
     # Not a picture of anything, just the words on a card. Never chosen by the
     # model -- render_visual falls back to it when nothing else can draw the
     # thing that was asked for.
@@ -3075,12 +3081,17 @@ KIND_ALIASES = {
     "worked_solution": "solution", "worked_example": "solution",
     "step_by_step": "solution", "stepwise": "solution", "working": "solution",
     "solutions": "solution", "solve": "solution", "solved": "solution",
+    "try_it": "problem", "practice": "problem", "question": "problem",
+    "word_problem": "problem", "your_turn": "problem",
+    "contrast": "difference", "spot_the_difference": "difference",
+    "whats_the_difference": "difference",
 }
 
 # Kinds whose failure must not fall back to a generated picture: an image model
 # gets a reaction, a force diagram or a circuit wrong in ways a student cannot
 # see. They fall back to the words on a card instead.
-NO_PICTURE_FALLBACK = {"reaction", "forces", "circuit", "report", "solution"}
+NO_PICTURE_FALLBACK = {"reaction", "forces", "circuit", "report", "solution",
+                       "problem", "difference"}
 
 
 # What a button that shows something says on it: the verb for the kind, in the

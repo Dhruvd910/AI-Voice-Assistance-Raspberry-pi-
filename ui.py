@@ -59,6 +59,7 @@ import google_auth
 import tekurious_auth
 import chatlog
 import solution
+import teach_card
 import store
 import visuals
 import geometry
@@ -1056,6 +1057,7 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
         # The picture currently on the board, at full render size, so the
         # enlarged view is the real thing rather than a blown-up thumbnail.
         self._visual_source = None
+        self._card = None             # a live teach_card on the board
         self._visual_steps = []       # the stages of the diagram on the board
         self._step_current = -1       # which of them she is talking about
         self._step_views = {}         # the pips, per view, so both can light up
@@ -2450,6 +2452,7 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
                 # lit, so the pip moves exactly when she says the word.
                 self._match_step(text)
                 self._wb_match_step(text)
+                self._card_heard(text, "liza")
         except Exception:
             # A caption is never worth taking the screen down for.
             pass
@@ -2568,6 +2571,7 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
         self._drop_geometry()
         app_state.current_graph = None
         self._visual_source = image
+        self._card = None             # set_card makes it live again
         self._visual_steps = list(steps or [])
         self._step_current = -1
         self._step_views = {}
@@ -2586,8 +2590,9 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
                          cx + fitted.width / 2 + 4, cy + fitted.height / 2 + 4,
                          10, fill="#FFFFFF", outline="#D8E0F0",
                          tags=self.VISUAL_TAG)
-        self.canvas.create_image(cx, cy, image=photo, anchor="center",
-                                 tags=self.VISUAL_TAG)
+        self._visual_item = self.canvas.create_image(cx, cy, image=photo, anchor="center",
+                                                     tags=self.VISUAL_TAG)
+        self._visual_fit = fitted.size
         # Drawn after the image so it sits on top of it, and inside VISUAL_TAG
         # so the tag_bind below makes it tappable and clear_visual sweeps it up.
         # The whole picture stays tappable too -- this marks the door, it does
@@ -2604,6 +2609,41 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
         if enlarge or (enlarge is None and self._wb_open):
             self._enlarge_visual()
         self._restack()
+
+    # ---- a live card: teach_card.py ----
+    # A problem for them to try, or two look-alikes side by side. The picture
+    # is the same as any other on the board; what makes it live is that it is
+    # drawn again when she names one of its boxes (it lights, and Liza moves
+    # under it with her question) or when they say a number (it goes in the
+    # empty box, green or red).
+    def set_card(self, card):
+        if self._visual_source is not None:
+            self._card = card
+
+    def _card_heard(self, text, who):
+        card = getattr(self, "_card", None)
+        if card is None or not text:
+            return
+        changed = (teach_card.follow(card, text) if who == "liza"
+                   else teach_card.answer(card, text))
+        if not changed:
+            return
+        if who != "liza":
+            # What she is told is on the board, before she answers them.
+            app_state.current_visual = {"kind": card["kind"], "steps": [],
+                                        "title": teach_card.describe(card)}
+            print(f"[CARD] They answered {card['given']}: "
+                  + ("right" if card["right"] else "not right"), flush=True)
+        image = teach_card.render(card)
+        self._visual_source = image
+        try:
+            photo = ImageTk.PhotoImage(image.resize(self._visual_fit, Image.LANCZOS))
+            self._visual_photos = [photo]
+            self.canvas.itemconfigure(self._visual_item, image=photo)
+        except Exception as exc:
+            print(f"[UI] Could not redraw the card ({exc}).", flush=True)
+        if self.canvas.find_withtag(self.BIG_VISUAL_TAG):
+            self._enlarge_visual()
 
     def _enlarge_visual(self, event=None):
         """The same picture, over the whole screen, until it is tapped again.
@@ -4715,6 +4755,7 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
         self._visual_photos = []
         self._big_visual_photos = []
         self._visual_source = None
+        self._card = None
         self._drop_graph()
         self._drop_geometry()
         self._visual_steps = []
@@ -6022,6 +6063,8 @@ class TutorUI(kg_workbook.WorkbookScreens, kg_path.TraceScreens, kg_games.GameSc
         text = (text or "").strip()
         if not text:
             return
+        if speaker == "user":
+            self._card_heard(text, "user")
         self._time_seen()
         # A NEW QUESTION USED TO TAKE THE DIAGRAM DOWN WITH IT, and that was
         # wrong for the question students actually ask next. "Can you explain

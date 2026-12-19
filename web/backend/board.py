@@ -34,6 +34,7 @@ if "assistant" not in sys.modules:
 
 import visuals   # noqa: E402
 import solution  # noqa: E402
+import teach_card  # noqa: E402
 import model3d   # noqa: E402
 import geometry  # noqa: E402
 import models3d  # noqa: E402
@@ -124,6 +125,12 @@ def show(param, hindi=False, lab=False):
     kind, payload = visuals.resolve_kind(kind.strip()), payload.strip()
     if kind == "solution":
         return _solution(payload, hindi)
+    if kind in teach_card.KINDS:
+        # Drawn by the page itself (teachcard.js), so it can follow the talk.
+        card = teach_card.parse(kind, payload)
+        if card is None:
+            return {"error": visuals.render_visual(kind, payload)[1] or "that did not come out right"}
+        return {"visual": {"kind": kind, "title": teach_card.describe(card), "steps": [], "card": card}}
     # A geometry solid or a flat figure goes to the lab, where it is turned
     # and its corners, edges and faces tapped and measured -- a cube asked for
     # "in 3D" included (actions.show_visual_action, _show_geometry).
@@ -211,6 +218,8 @@ def on_board_line(screen):
     kind = visual.get("kind")
     if not kind:
         return None
+    if kind in teach_card.KINDS:
+        return visual.get("title") or kind
     if kind == "solution":
         return f"{visual.get('title')} -- step by step, each step lit as you say it"
     steps = [s for s in visual.get("steps") or [] if isinstance(s, str)][:12]

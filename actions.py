@@ -30,6 +30,7 @@ import camera
 import friend_memory
 import geometry
 import solution
+import teach_card
 import store
 import visuals
 import whiteboard
@@ -1179,6 +1180,8 @@ def show_visual_action(param):
     kind = visuals.resolve_kind(kind)
     if kind == "solution":
         return _show_solution(payload)
+    if kind in teach_card.KINDS:
+        return _show_card(kind, payload)
     # A geometry solid or a flat figure goes to the lab, where it can be
     # turned and its corners, edges and faces tapped and measured -- a cube
     # asked for "in 3D" included. A solid asked for as a `shape` is still the
@@ -1314,6 +1317,24 @@ def _show_solution(payload):
     print(f"[SOLUTION] {worked.title!r}: {len(worked.steps)} step(s)"
           + (f", then {worked.see[0]}" if worked.see else ""), flush=True)
     return ("ok", "") if path else ("no_visual", why)
+
+
+def _show_card(kind, payload):
+    """A problem for them to try, or two look-alikes to compare -- teach_card.py.
+    Put on the board as a picture, then handed to the screen, which keeps it
+    live: lights the box she is saying, writes their answer in."""
+    card = teach_card.parse(kind, payload)
+    if card is None:
+        return "no_visual", visuals.render_visual(kind, payload)[1]
+    path, why = visuals.render_visual(kind, payload)
+    if not path:
+        return "no_visual", why
+    state.current_visual = {"kind": kind, "title": teach_card.describe(card), "steps": []}
+    state.current_graph = None
+    ui_invoke("show_visual", path, [])
+    ui_invoke("set_card", card)
+    print(f"[CARD] {kind}: {card['title']!r}", flush=True)
+    return "ok", ""
 
 
 # ---------- buttons instead of "would you like to see it?" ----------
@@ -1722,6 +1743,8 @@ def on_board_line():
         return ("your live camera view -- it stays until they want it off "
                 "(or the board wiped): then camera_off, never hide_visual")
     kind = visual["kind"]
+    if kind in teach_card.KINDS:
+        return visual.get("title") or kind
     if kind == "solution":
         return f"{visual['title']} -- step by step, each step lit as you say it"
     if visual["steps"]:

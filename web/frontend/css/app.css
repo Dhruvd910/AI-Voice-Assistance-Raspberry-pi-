@@ -1463,3 +1463,34 @@ button { font-family: var(--font); }
 .lesson-talk b { font-size: 24px; color: #1E293B; }
 .lesson-talk small { font-size: 16px; font-weight: 700; color: #059669; }
 .lesson-pick { box-sizing: border-box; border: 3px solid #BFDBFE; border-radius: 22px; background: #fff; font-size: 84px; line-height: 1; cursor: pointer; }
+
+/* ---------- a problem or difference card on the board (teachcard.js) ---------- */
+.tc-holder { position: relative; overflow: hidden; border-radius: 10px; background: #FFFBF3; }
+.tc-card { position: absolute; left: 0; top: 0; width: 760px; height: 420px; transform-origin: 0 0; font-family: var(--font); color: #1E2233; }
+.tc-title { position: absolute; left: 30px; right: 30px; top: 16px; text-align: center; font-weight: 800; font-size: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-tiles { position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: center; align-items: flex-start; gap: 8px; --s: 124px; }
+.tc-tiles.n6, .tc-tiles.n7 { --s: 100px; }
+.tc-tiles.n8, .tc-tiles.n9 { --s: 78px; }
+.tc-cell { width: var(--s); display: flex; flex-direction: column; align-items: center; }
+.tc-tile { box-sizing: border-box; width: var(--s); height: var(--s); border: 3px solid #CBD5E1; border-radius: 14px; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--s) * .44); transition: background .25s, border-color .25s; }
+.tc-tile.lit { background: #FDE68A; border: 4px solid #D97706; }
+.tc-tile.blank { background: #F8FAFC; border: 3px dashed #94A3B8; color: #94A3B8; }
+.tc-tile.good { background: #DCFCE7; border-color: #15803D; color: #15803D; }
+.tc-tile.bad { background: #FEE2E2; border-color: #B91C1C; color: #B91C1C; }
+.tc-op { width: calc(var(--s) * .55); height: var(--s); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--s) * .44); color: #5A6478; }
+.tc-label { margin-top: 10px; padding: 3px 6px; border-radius: 6px; background: #F3E8D2; color: #6B4F2A; font-weight: 800; font-size: 21px; line-height: 1.15; text-align: center; max-width: calc(var(--s) + 20px); }
+.tc-tiles.n8 .tc-label, .tc-tiles.n9 .tc-label { font-size: 17px; }
+.tc-sides { position: absolute; left: 20px; right: 20px; top: 78px; height: 214px; display: flex; gap: 40px; }
+.tc-side { flex: 1; border-radius: 18px; border: 3px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; transition: background .25s; }
+.tc-side + .tc-side { box-shadow: -22px 0 0 -19px #CBD5E1; }
+.tc-side.lit { background: #FFF7D6; border-color: #D97706; }
+.tc-math { font-size: 56px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.tc-frac { display: inline-flex; flex-direction: column; align-items: center; font-size: .62em; line-height: 1.05; }
+.tc-frac > span:first-child { border-bottom: 3px solid currentColor; padding: 0 4px; }
+.tc-note { font-size: 24px; color: #5A6478; text-align: center; padding: 0 12px; }
+.tc-liza { position: absolute; bottom: 4px; left: 150px; height: 128px; display: flex; align-items: center; transition: left .35s ease; }
+.tc-liza img { height: 128px; }
+.tc-bubble { position: relative; margin-left: 18px; max-width: 420px; padding: 9px 16px; border-radius: 16px; background: #3D2B1F; color: #fff; font-size: 27px; line-height: 1.2; }
+.tc-bubble::before { content: ""; position: absolute; left: -14px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right: 14px solid #3D2B1F; border-left: 0; }
+.bv-frame .tc-liza img, .bv-big .tc-liza img { padding: 0; border: 0; background: none; border-radius: 0; max-width: none; max-height: none; }

@@ -8,6 +8,7 @@ import { at, h } from "./ui.js";
 import { LiveGraph } from "./graphcard.js";
 import { Model3DView } from "./model3d.js";
 import { GeoLab } from "./geolab.js";
+import { TeachCard } from "./teachcard.js";
 
 const BOARD_X0 = 454, BOARD_Y0 = 109, BOARD_X1 = 783, BOARD_Y1 = 375;
 const VISUAL_BOX = [BOARD_X0 + 10, BOARD_Y0 + 56, BOARD_X1 - 10, BOARD_Y1 - 26];
@@ -56,6 +57,7 @@ export class BoardVisual {
     this.closeModel3d();
     this.visual = visual;
     this.graph = visual.graph ? new LiveGraph(visual.graph) : null;
+    this.card = visual.card ? new TeachCard(visual.card) : null;
     this.current = -1;
     this.still = null;
     if (visual.geometry) {
@@ -76,6 +78,9 @@ export class BoardVisual {
   // What she and they say, along the lab's bottom edge (_geo_set_caption).
   caption(text, who) {
     if (this.geo) this.geo.setCaption(text, who);
+    // A problem or difference card follows the talk (teachcard.js); what she
+    // is told is on the board follows the card.
+    if (this.card && this.card.heard(text, who) && this.visual) this.visual.title = this.card.describe();
   }
 
   dropGeometry() {
@@ -117,6 +122,15 @@ export class BoardVisual {
       // A formula is a live graph with sliders, not a picture (show_graph).
       this.layer.appendChild(at(h("div", { class: "bv-backing" }), x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8));
       this.graph.draw(this.layer, [x0, y0, x1, y1], "small", { onEnlarge: () => this.enlarge() });
+      return;
+    }
+    if (this.card) {
+      this.layer.appendChild(at(h("div", { class: "bv-backing" }), x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8));
+      const frame = h("div", { class: "bv-frame" });
+      frame.appendChild(this.card.mount(x1 - x0, y1 - y0));
+      frame.appendChild(h("div", { class: "bv-expand", html: expandIcon() }));
+      frame.addEventListener("click", () => this.enlarge());
+      this.layer.appendChild(at(frame, x0, y0, x1 - x0, y1 - y0));
       return;
     }
     const strip = v.steps && v.steps.length ? STEP_STRIP_H : 0;
@@ -236,7 +250,8 @@ export class BoardVisual {
     }
     const strip = this.visual.steps && this.visual.steps.length ? BIG_STEP_STRIP_H : 0;
     const big = h("div", { class: "bv-big" });
-    big.appendChild(at(h("img", { src: this.visual.image, alt: "", class: "bv-big-img", draggable: "false" }),
+    if (this.card) big.appendChild(at(this.card.mount(760, 412), 20, 14, 760, 412));
+    else big.appendChild(at(h("img", { src: this.visual.image, alt: "", class: "bv-big-img", draggable: "false" }),
       20, 14, 760, 480 - 54 - strip));
     if (strip) {
       this.stripBig = this.stepStrip(false);

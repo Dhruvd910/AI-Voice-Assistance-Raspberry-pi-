@@ -62,7 +62,7 @@ cp -r "$WEB/backend/fonts" "$OUT/server/"
 # everything that draws on the board (visuals, science, solution, models3d).
 # actions.py is only read (its button rules), never imported; viewer3d is
 # imported for build_scene, and draws nothing here.
-cp "$ROOT"/{prompts,spoken,kg_content,profiles,store,visuals,science,solution,models3d,geometry,whiteboard,config,kg,ui,actions,viewer3d,kg_story_stage,kg_workbook,languages,safety,tracing,games,game_bank,question_ai,pictures,chapter_pack,watching}.py "$OUT/server/liza/"
+cp "$ROOT"/{prompts,spoken,kg_content,profiles,store,visuals,science,solution,models3d,geometry,whiteboard,config,kg,ui,actions,viewer3d,kg_story_stage,kg_workbook,languages,safety,tracing,games,game_bank,question_ai,pictures,chapter_pack,watching,teach_card}.py "$OUT/server/liza/"
 cp "$WEB/backend/requirements.txt" "$OUT/requirements.txt"
 cp "$WEB/tools/vercel/index.py" "$OUT/index.py"
 cp "$WEB/tools/vercel/vercel.json" "$OUT/vercel.json"
